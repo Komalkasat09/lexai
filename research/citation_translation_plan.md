@@ -94,6 +94,19 @@ Plan fixed 26 Nov 2026 before running.
 - **Caveat:** sanhita's gold answers come from the same NCRB table as Dhara, so translation on its conversion questions is close to a table lookup. Report it, but weight the scenario and free-text questions. Statute Drift's offence table comes from two independent sources' agreement, so it is the fairer external test.
 - Dated questions (sanhita "2022 offence -> IPC", "2025 offence -> BNS") test the date rule.
 
+### E4a. Router on stored answers (no API calls)
+
+Added 26 Nov 2026 before running.
+
+- **Router:** for each question, LexAI's own `classify_query` (`retrieval/smart_retriever.py`, unchanged) decides:
+  - CASE_SEARCH or CITATION_LOOKUP: use NoRAG+T's answer.
+  - Anything else: use LexAI+T's answer.
+- **Classifier unchanged:** it is keyword-based and checks for a section number first, so "Landmark cases on cheque bounce Section 138" is routed as a section lookup. It is not tuned, because tuning it to this benchmark would overfit.
+- **Input:** the stored answers of the 393-query rerun, with E1's translation.
+- **Scoring:** the fixed rules (A full, A non-echo, B non-echo) on overall, statute, case-law and transition rows.
+- **Pre-specified comparisons:** Router vs NoRAG+T, Router vs LexAI+T, Router vs LexAI; exact McNemar.
+- **Also reported:** how the classifier's routes line up with the benchmark's target types (statute vs case), as a confusion table.
+
 ### E4. Structured citation slot and router (API calls, one run each)
 
 - **Structured slot:** prompt the model to emit its citations in a fixed slot so translation does not depend on parsing prose.
