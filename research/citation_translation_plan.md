@@ -64,7 +64,31 @@ Added 26 Nov 2026 before running, after E2b showed that on Qwen2.5-7B and Mistra
 - **Gate:** my recomputed untranslated accuracy for every run must match their published `bns_en_heldout` within 0.5 points, or the script stops.
 - **Pre-specified comparison:** each repair before vs after translation; exact McNemar.
 
-### E3. External benchmarks with translation (API calls)
+### E2d. Translation on sanhita's six published models (no API calls)
+
+Added 26 Nov 2026 before running.
+
+- **Input:** `bench/out/raw/*.jsonl`, the answers of sanhita's six local models (Gemma 3 1B, Llama 3.2 3B, Phi-4 mini, Qwen3 1.7B, Qwen3 1.7B + LoRA, Qwen3 8B) to all 740 questions.
+- **Grading:** sanhita's own classifier and citation parser, copied verbatim (`evaluation/external/sanhita_score.py`, `sanhita_cite.py`, MIT).
+- **Gate:** on untranslated answers the copied classifier must reproduce their published `llm_report.json` (every task's outcome rates, to 4 decimals) for every model, or nothing translated is read.
+- **Offence date:** sanhita's temporal questions state the year in the text (2022 or 2025), and that year is passed to the translator; other questions are undated.
+- **Pre-specified comparison:** per model and task, correct rate before vs after translation; exact McNemar. Convert questions are reported, but they are a table lookup for the translator.
+
+### E3. gpt-oss-120b on the external benchmarks (API calls, Groq keys from the Desktop `.env` only)
+
+Plan fixed 26 Nov 2026 before running.
+
+- **Questions:**
+  - Statute Drift: test split, English templates now_para_en, now_plain_en and post_edge_en (n=855; their Table 2 "bns_en_heldout").
+  - sanhita: the current (300), scenario (80) and temporal (60) tasks (n=440). Convert questions are excluded because they are a table lookup for the translator.
+- **Systems:** NoRAG and LexAI, with the same settings as the 393-query rerun (gpt-oss-120b, 4,096 output tokens, forced-answer, index v2). Translation is applied offline to both answer sets (NoRAG+T, LexAI+T), with the question's date as in E2b and E2d.
+- **Order, for quota:** NoRAG on both benchmarks, then LexAI on Statute Drift, then LexAI on sanhita. If the daily token quota runs out, the run resumes when it frees.
+- **Grading:** Statute Drift's parser (CORRECT on the 855) and sanhita's classifier (correct rate per task, temporal split by year).
+- **Pre-specified comparisons:**
+  1. NoRAG+T vs NoRAG.
+  2. NoRAG+T vs LexAI.
+  3. LexAI+T vs LexAI.
+  4. Per benchmark and sanhita task; exact McNemar. Comparison with Statute Drift's published repairs (Qwen2.5-7B, Mistral-7B) is descriptive only (different models).
 
 - NoRAG, NoRAG+T, LexAI and LexAI+T on the Statute Drift test questions and the sanhita questions.
 - **Caveat:** sanhita's gold answers come from the same NCRB table as Dhara, so translation on its conversion questions is close to a table lookup. Report it, but weight the scenario and free-text questions. Statute Drift's offence table comes from two independent sources' agreement, so it is the fairer external test.
