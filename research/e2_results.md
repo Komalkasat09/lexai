@@ -107,3 +107,37 @@ Graded with sanhita's own classifier and citation parser, copied verbatim (`back
 **Reading:**
 - **No losses anywhere.** The date rule behaves as intended: 2022 offences keep the IPC answer (unchanged), and 2025 offences are translated.
 - **Small gains in absolute terms.** These 1B to 8B models rarely cite even the right old section, which bounds what translation can fix.
+
+## E3: gpt-oss-120b on the external benchmarks (partial: NoRAG only)
+
+Recorded 26 Nov 2026, 16:40 IST. LexAI is still answering (85 of 855 Statute Drift questions; sanhita not started). The final grading by `run_e3_chain.sh` replaces these numbers with all four systems.
+
+### Statute Drift (test split, English, n=855; their parser)
+
+| Template | NoRAG | NoRAG+T | n |
+|---|---|---|---|
+| now_para_en | 0.0 | 37.9 | 285 |
+| now_plain_en | 0.0 | 40.0 | 285 |
+| post_edge_en | 0.0 | 39.6 | 285 |
+| **All** | **0.0** | **39.2** | 855 |
+
+McNemar: 335 questions gained, 0 lost (p < 0.001). Translation puts gpt-oss-120b just above the best of the 15 Statute Drift models in E2b (phi-4, 38.5).
+
+Why 520 translated answers are still not CORRECT (outcomes: 517 WRONG, 3 COLLISION, 335 CORRECT; reasons classified for the 517 WRONG):
+- 419 cite the wrong IPC section for the offence, so the translation is faithful to a wrong source.
+- 94 cite no section at all.
+- 4 cite a section in the right IPC family and are still graded wrong (translator or grader edge cases).
+
+So translation is the limiting step in under 1% of answers; the model's recall of the old section is the limit. This is what retrieval should fix, and the LexAI arm tests that.
+
+### sanhita (n=440; their classifier)
+
+| Task | NoRAG | NoRAG+T | n | gained / lost |
+|---|---|---|---|---|
+| current | 0.0 | 24.33 | 300 | 73 / 0 |
+| scenario | 0.0 | 73.75 | 80 | 59 / 0 |
+| temporal 2022 (IPC expected) | 76.67 | 76.67 | 30 | 0 / 0 |
+| temporal 2025 (BNS expected) | 0.0 | 66.67 | 30 | 20 / 0 |
+| **All** | **5.23** | **39.77** | 440 | 152 / 0 |
+
+The date rule holds: the 2022 offences keep their IPC answer and lose nothing.
