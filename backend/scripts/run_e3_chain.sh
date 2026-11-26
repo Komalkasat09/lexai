@@ -14,6 +14,9 @@ EXT=${EXT:-$HOME/legal-website/external_data}
 ENVF=${ENVF:-$HOME/Desktop/legal-website/backend/.env}
 PY=${PY:-$HOME/Desktop/legal-website/backend/venv/bin/python}
 export GROQ_MODEL=openai/gpt-oss-120b GROQ_MAX_TOKENS=4096
+# E3 was planned with LexAI as in the 393-query rerun: the hand-written transition
+# map and no built-in translation (translation is applied offline when grading).
+export LEXAI_TRANSITION_TABLE=hand LEXAI_CITATION_TRANSLATION=0
 SD_DATA="$EXT/statute_drift/statute_drift_benchmark/questions.parquet"
 SD_ARGS=(--benchmark statute_drift --data "$SD_DATA" --out evaluation/results_e3_statute_drift)
 SA_ARGS=(--benchmark sanhita --data "$EXT/sanhita/prompts.jsonl" --meta "$EXT/sanhita/tasks_meta.json" --out evaluation/results_e3_sanhita)
