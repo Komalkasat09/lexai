@@ -45,9 +45,22 @@ def translator(tmp_path_factory):
     ("charged u/s 420 IPC", "charged BNS Section 318 (formerly u/s 420 IPC)"),
     ("**Section 302 IPC** prescribes death", "**BNS Section 103 (formerly Section 302 IPC)** prescribes death"),
     ("IPC 302(1) applies", "BNS Section 103 (formerly IPC 302(1)) applies"),
+    ("charged under Section 498-A IPC", "charged under BNS Sections 85 and 86 (formerly Section 498-A IPC)"),
+    ("Indian Penal Code, Section 498-A", "BNS Sections 85 and 86 (formerly Indian Penal Code, Section 498-A)"),
 ])
 def test_rewrites_old_citations_in_place(translator, text, expected):
     assert translator.translate(text).text == expected
+
+
+def test_hyphenated_suffix_is_one_section_not_its_number(translator):
+    result = translator.translate("Section 498-A IPC")
+    assert [c.sections for c in result.changes] == [["498A"]]
+
+
+@pytest.mark.parametrize("text", ["IPC 302-and-something", "Section 302-like provisions of the IPC"])
+def test_hyphen_followed_by_a_word_is_not_a_suffix(translator, text):
+    result = translator.translate(text)
+    assert all(c.sections == ["302"] for c in result.changes)
 
 
 def test_omitted_section_is_annotated_not_mapped(translator):
