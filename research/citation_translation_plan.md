@@ -112,8 +112,28 @@ Added 26 Nov 2026 before running.
 - **Structured slot:** prompt the model to emit its citations in a fixed slot so translation does not depend on parsing prose.
 - **Router:** send case-law questions to the no-retrieval path using LexAI's existing query classifier, not the benchmark's category labels. Deciding when to retrieve is well studied (Self-Routing RAG, Adaptive-RAG), so this is an application, not a contribution.
 
+### E6. Rewrite in place vs flag-and-append vs drop (no API calls)
+
+Added 26 Nov 2026, 23:59 IST, before the script was written or run. It tests the one claim the related-work reviews leave us: that rewriting each old citation in place matters, compared with what concurrent tools do with the same table (sanhita suggests appending the new section; Dhara's verifier drops statements that present a repealed section as current; IPC2BNS-Verify vetoes).
+
+- **Variants**, all from the same translator output (same table, same date rule, same citations found), applied to the same stored answers:
+  1. **Original:** the answer as given.
+  2. **Rewrite (ours):** `CitationTranslator.translate` text.
+  3. **Append:** the original answer unchanged, plus one closing note listing, for each citation the translator would rewrite, exactly the text it would have put in place ("Note on current law: BNS Section 103 (formerly Section 302 IPC)."). Same information as Rewrite; only where it goes differs.
+  4. **Drop:** every sentence containing a citation the translator would rewrite for the law in force is deleted (pre-1 July 2024 offences keep their sentences, as the date rule keeps their citations). Models a verifier that removes statements presenting a repealed section as current.
+- **Answer sets:** Statute Drift's 15 models (test split, current and pre groups, English and Hindi), sanhita's six models (current, scenario and temporal tasks; convert excluded as in E3), our gpt-oss-120b NoRAG answers on both (E3), and the 393-query rerun's NoRAG, SimpleRAG and LexAI answers (non-echo statute and transition rows).
+- **Two readings of every grader**, because the graders disagree on which citation counts:
+  - **Strict (first citation):** Statute Drift's own outcome (it grades the first Act-section pair); sanhita graded on the first citation its own `find_citations` returns (gold new-act section, or the old section for 2022 offences); our rule B.
+  - **Lenient (any citation):** Statute Drift: any mention of the correct BNS number not labelled IPC (its own `mentions_correct`; for pre-commencement questions, any mention in the IPC family not labelled BNS); sanhita's own classifier; our rule A.
+- **Pre-specified comparisons:** Rewrite vs Append, Rewrite vs Drop, and each variant vs Original, per answer set and reading; exact McNemar, pooled over models within a benchmark.
+- **Expected beforehand:** under the lenient reading Append ties Rewrite (same information is present); under the strict reading Rewrite beats Append; Drop scores lowest under both, since it removes the citation. If Append ties Rewrite under both readings on a benchmark, that is reported as it is, and the claim narrows to properties graders do not score (one consistent answer, no statement of repealed law as current).
+
 ## Todo
 
+- [ ] E6: rewrite vs append vs drop (plan above; script `scripts/e6_rewrite_vs_flag.py`)
+- [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
+- [ ] Lawyer review: blind sample of rewritten vs appended answers for legal correctness and clarity
+- [ ] Paper draft and venue (Scopus-indexed)
 - [x] Verify related work and licences (sanhita, Statute Drift, Dhara, IEEE DataPort, Hu et al. 2025, RARR, CiteFix, Prior et al. 2026, Huang et al. 2026, Self-Routing RAG)
 - [x] Write this plan
 - [x] E1: download Dhara (pinned revision); build the table (`backend/transition/ncrb_correspondence.json`)
