@@ -4,7 +4,8 @@ A model may cite the Indian Penal Code, CrPC or Evidence Act from memory. This
 module looks each such citation up in NCRB's official correspondence table and
 rewrites it in place ("BNS Section 103 (formerly Section 302 IPC)"), notes
 sections that have no successor, and flags citations to BNS/BNSS/BSA sections
-that do not exist.
+that do not exist. Citations written in Hindi ("भारतीय दंड संहिता की धारा 302")
+are read too, and rewritten in Hindi.
 """
 import json
 import re
@@ -18,22 +19,41 @@ DEFAULT_TABLE = Path(__file__).resolve().parent.parent / "transition" / "ncrb_co
 # (BNS s.358, BNSS s.531, BSA s.170).
 COMMENCEMENT = date(2024, 7, 1)
 
+# Hindi names follow the English ones. The Indian Evidence Act and the Bharatiya
+# Sakshya Adhiniyam share the Hindi name भारतीय साक्ष्य अधिनियम, so in Hindi each
+# is recognised only with its year.
 OLD_ACT_ALIASES: Dict[str, List[str]] = {
-    "IPC": [r"Indian\s+Penal\s+Code(?:,?\s*(?:of\s+)?1860)?", r"Penal\s+Code", r"I\.\s?P\.\s?C\.?", r"IPC"],
+    "IPC": [r"Indian\s+Penal\s+Code(?:,?\s*(?:of\s+)?1860)?", r"Penal\s+Code", r"I\.\s?P\.\s?C\.?", r"IPC",
+            r"भारतीय\s*द(?:ं|ण्)ड\s*संहिता(?:\s*,?\s*1860)?", r"आईपीसी", r"आई\.\s?पी\.\s?सी\.?",
+            r"(?:ई|इ)ंडियन\s*पेनल\s*कोड(?:\s*,?\s*1860)?"],
     "CRPC": [r"Code\s+of\s+Criminal\s+Procedure(?:,?\s*(?:of\s+)?1973)?", r"Criminal\s+Procedure\s+Code",
-             r"Cr\.\s?P\.\s?C\.?", r"CrPC"],
-    "IEA": [r"Indian\s+Evidence\s+Act(?:,?\s*(?:of\s+)?1872)?", r"Evidence\s+Act(?:,?\s*1872)?", r"IEA"],
+             r"Cr\.\s?P\.\s?C\.?", r"CrPC",
+             r"द(?:ं|ण्)ड\s*प्रक्रिया\s*संहिता(?:\s*,?\s*1973)?", r"सीआरपीसी", r"सी\.\s?आर\.\s?पी\.\s?सी\.?"],
+    "IEA": [r"Indian\s+Evidence\s+Act(?:,?\s*(?:of\s+)?1872)?", r"Evidence\s+Act(?:,?\s*1872)?", r"IEA",
+            r"भारतीय\s*साक्ष्य\s*अधिनियम\s*,?\s*1872"],
 }
 NEW_ACT_ALIASES: Dict[str, List[str]] = {
-    "BNS": [r"Bharatiya\s+Nyaya\s+Sanhita(?:,?\s*2023)?", r"BNS"],
-    "BNSS": [r"Bharatiya\s+Nagarik\s+Suraksha\s+Sanhita(?:,?\s*2023)?", r"BNSS"],
-    "BSA": [r"Bharatiya\s+Sakshya\s+Adhiniyam(?:,?\s*2023)?", r"BSA"],
+    "BNS": [r"Bharatiya\s+Nyaya\s+Sanhita(?:,?\s*2023)?", r"BNS",
+            r"भारतीय\s*न्याय\s*संहिता(?:\s*,?\s*2023)?", r"बीएनएस", r"बी\.\s?एन\.\s?एस\.?"],
+    "BNSS": [r"Bharatiya\s+Nagarik\s+Suraksha\s+Sanhita(?:,?\s*2023)?", r"BNSS",
+             r"भारतीय\s*नागरिक\s*सुरक्षा\s*संहिता(?:\s*,?\s*2023)?", r"बीएनएसएस"],
+    "BSA": [r"Bharatiya\s+Sakshya\s+Adhiniyam(?:,?\s*2023)?", r"BSA",
+            r"भारतीय\s*साक्ष्य\s*अधिनियम\s*,?\s*2023", r"बीएसए"],
 }
+HINDI_NAMES: Dict[str, str] = {"BNS": "भारतीय न्याय संहिता", "BNSS": "भारतीय नागरिक सुरक्षा संहिता",
+                               "BSA": "भारतीय साक्ष्य अधिनियम, 2023", "IPC": "भारतीय दंड संहिता",
+                               "CRPC": "दंड प्रक्रिया संहिता", "IEA": "भारतीय साक्ष्य अधिनियम, 1872"}
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+DEVANAGARI_LETTER = re.compile(r"[ऀ-॥॰-ॿ]")
 # A section number with optional letters and sub-section brackets: 302, 498A, 2(1)(c).
 # Letter suffixes may be hyphenated ("120-B", "498-A"), a common Indian style.
 NUM = r"\d{1,3}(?!\d)(?:-?[A-Z]{1,2}(?![A-Za-z]))?(?:\s?\(\s?\d{1,2}\s?\))*(?:\s?\(\s?[a-z]{1,4}\s?\))*"
-MARKER = r"(?:Sections?|Secs?\.?|Ss?\.|§§?|u/s\.?|under\s+section)"
-NUM_LIST = rf"{NUM}(?:\s*(?:,|and|&|or)\s*{NUM})*"
+MARKER = r"(?:Sections?|Secs?\.?|Ss?\.|§§?|u/s\.?|under\s+section|धाराओं|धाराएँ|धाराएं|धारा|सेक्शन)"
+# "की धारा", "के धारा", "में धारा": Hindi words between an Act's name and the section.
+HINDI_OF = r"(?:(?:की|के|का|में)\s+)?"
+# "Indian Penal Code (IPC), Section 302": an abbreviation or gloss in brackets after the name.
+GLOSS = r"(?:\s*\([^()\n]{1,40}\))?"
+NUM_LIST = rf"{NUM}(?:\s*(?:,|and|&|or|और|तथा|या)\s*{NUM})*"
 # How far after a citation to look for the answer already giving the current section.
 ALREADY_CURRENT_WINDOW = 80
 
@@ -114,7 +134,9 @@ def _citation_patterns(aliases: Dict[str, List[str]]) -> List[Tuple[str, re.Patt
         boundary_l, boundary_r = r"(?<![A-Za-z])", r"(?![A-Za-z])"
         out += [
             (act, re.compile(rf"{boundary_l}{MARKER}\s*(?P<nums>{NUM_LIST})\s*,?\s*(?:of\s+)?(?:the\s+)?{alias}{boundary_r}")),
-            (act, re.compile(rf"{boundary_l}{alias}\s*,?\s*(?:{MARKER}\s*)?(?P<nums>{NUM_LIST})(?![\dA-Za-z])")),
+            # "<Indian Penal Code>, Section <302>": answers that fill a template's placeholders literally.
+            (act, re.compile(rf"{boundary_l}(?:<{alias}>?|[\"“](?:[Tt]he\s+)?{alias}[\"”]|{alias}>?){GLOSS}\s*,?\s*{HINDI_OF}(?:{MARKER}\s*:?\s*)?<?"
+                             rf"(?P<nums>{NUM_LIST})>?(?![\dA-Za-z])")),
             (act, re.compile(rf"(?<![\dA-Za-z(])(?P<nums>{NUM})\s+{alias}{boundary_r}")),
         ]
     return out
@@ -132,11 +154,14 @@ def find_citations(text: str, patterns) -> List[Tuple[int, int, str, List[str]]]
         patterns: OLD_PATTERNS or NEW_PATTERNS.
 
     Returns:
-        Citations sorted by position.
+        Citations sorted by position. Devanagari digits are read as digits; the
+        positions refer to the text as given.
     """
+    # Digit-for-digit replacement keeps every position the same as in the original.
+    normalised = text.translate(DEVANAGARI_DIGITS)
     found = []
     for act, pattern in patterns:
-        for m in pattern.finditer(text):
+        for m in pattern.finditer(normalised):
             found.append((m.start(), m.end(), act, _split_numbers(m.group("nums"))))
     found.sort(key=lambda c: (c[0], -(c[1] - c[0])))
     chosen, last_end = [], -1
@@ -188,6 +213,8 @@ class CitationTranslator:
         numbers = list(dict.fromkeys(t.split(":")[1] for t in targets))
         omitted = [s for s, rel, _ in resolved if rel == "omitted"]
         relation = "omitted" if omitted and not numbers else resolved[0][1]
+        if DEVANAGARI_LETTER.search(original):
+            return self._hindi_replacement(original, act, new_act, numbers, omitted, offence_date), relation
         new_text = (f"{new_act} Section{'s' if len(numbers) > 1 else ''} "
                     + (" and ".join(numbers) if len(numbers) <= 2 else ", ".join(numbers[:-1]) + " and " + numbers[-1])
                     ) if numbers else ""
@@ -201,6 +228,37 @@ class CitationTranslator:
             return f"{original} ({omitted_note})", relation
         tail = f"; {omitted_note}" if omitted_note else ""
         return f"{new_text} (formerly {original}{tail})", relation
+
+    @staticmethod
+    def _hindi_replacement(original: str, act: str, new_act: str, numbers: List[str], omitted: List[str],
+                           offence_date: Optional[date]) -> str:
+        """The Hindi rewrite of one citation that was written in Hindi.
+
+        Args:
+            original: The citation as written ("भारतीय दंड संहिता की धारा 302").
+            act: Its old act (IPC, CRPC or IEA).
+            new_act: The act that replaced it (BNS, BNSS or BSA).
+            numbers: Successor section numbers, in order.
+            omitted: Cited sections the new act dropped.
+            offence_date: The offence date, or None for the law in force today.
+
+        Returns:
+            "भारतीय न्याय संहिता की धारा 103 (पूर्व में भारतीय दंड संहिता की धारा 302)",
+            or the original with a Hindi note when the old law still governs or
+            no successor exists.
+        """
+        joined = " और ".join(numbers) if len(numbers) <= 2 else ", ".join(numbers[:-1]) + " और " + numbers[-1]
+        new_text = f"{HINDI_NAMES[new_act]} की {'धाराएँ' if len(numbers) > 1 else 'धारा'} {joined}" if numbers else ""
+        omitted_note = (f"{HINDI_NAMES[act]} की धारा {', '.join(omitted)} {HINDI_NAMES[new_act]} में हटा दी गई है, "
+                        "इसका कोई उत्तराधिकारी प्रावधान नहीं है") if omitted else ""
+        if offence_date is not None and offence_date < COMMENCEMENT:
+            note = "; ".join(x for x in [f"1 जुलाई 2024 से पहले के अपराधों पर लागू; अब {new_text}" if new_text else "",
+                                         omitted_note] if x)
+            return f"{original} ({note})"
+        if not numbers:
+            return f"{original} ({omitted_note})"
+        tail = f"; {omitted_note}" if omitted_note else ""
+        return f"{new_text} (पूर्व में {original}{tail})"
 
     def translate(self, text: str, offence_date: Optional[date] = None) -> TranslationResult:
         """Rewrite every old-code citation in text and check new-code citations exist.
