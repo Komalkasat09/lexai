@@ -30,7 +30,8 @@ NEW_ACT_ALIASES: Dict[str, List[str]] = {
     "BSA": [r"Bharatiya\s+Sakshya\s+Adhiniyam(?:,?\s*2023)?", r"BSA"],
 }
 # A section number with optional letters and sub-section brackets: 302, 498A, 2(1)(c).
-NUM = r"\d{1,3}(?!\d)[A-Z]{0,2}(?:\s?\(\s?\d{1,2}\s?\))*(?:\s?\(\s?[a-z]{1,4}\s?\))*"
+# Letter suffixes may be hyphenated ("120-B", "498-A"), a common Indian style.
+NUM = r"\d{1,3}(?!\d)(?:-?[A-Z]{1,2}(?![A-Za-z]))?(?:\s?\(\s?\d{1,2}\s?\))*(?:\s?\(\s?[a-z]{1,4}\s?\))*"
 MARKER = r"(?:Sections?|Secs?\.?|Ss?\.|§§?|u/s\.?|under\s+section)"
 NUM_LIST = rf"{NUM}(?:\s*(?:,|and|&|or)\s*{NUM})*"
 # How far after a citation to look for the answer already giving the current section.
@@ -62,8 +63,8 @@ def _alias_group(aliases: List[str]) -> str:
 
 
 def _base_section(token: str) -> str:
-    """'302 (1)' -> '302', '498a' -> '498A'."""
-    return re.sub(r"\s|\(.*$", "", token).upper()
+    """'302 (1)' -> '302', '498a' -> '498A', '120-B' -> '120B'."""
+    return re.sub(r"\s|-|\(.*$", "", token).upper()
 
 
 def _split_numbers(num_list: str) -> List[str]:
