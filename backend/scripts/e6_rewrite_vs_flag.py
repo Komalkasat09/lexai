@@ -214,23 +214,32 @@ def lexeval_summary(frame: pd.DataFrame) -> dict:
     return out
 
 
-def gate(sd_frame: pd.DataFrame, sa_frame: pd.DataFrame, lx_frame: pd.DataFrame) -> List[str]:
-    """Differences between E6's Original/Rewrite (strict) and the committed E1, E2b and E2d results."""
-    res = REPO / "research" / "results"
+def gate(sd_frame: pd.DataFrame, sa_frame: pd.DataFrame, lx_frame: pd.DataFrame, refs: Dict[str, Path]) -> List[str]:
+    """Differences between E6's Original/Rewrite (strict) and the committed E1, E2b and E2d results.
+
+    Args:
+        sd_frame: Statute Drift rows.
+        sa_frame: sanhita rows.
+        lx_frame: 393-query rows.
+        refs: {"e1", "e2b", "e2d"} -> report made with the same translator version.
+
+    Returns:
+        One line per mismatch; empty when everything reproduces.
+    """
     problems = []
-    e2b = json.loads((res / "e2b_v2" / "e2b_report.json").read_text())["test"]["pooled"]
+    e2b = json.loads(refs["e2b"].read_text())["test"]["pooled"]
     pub = sd_frame[sd_frame.set == "published"]
     for group, sub in pub.groupby("group"):
         ours = (round(100 * sub["original|strict"].mean(), 2), round(100 * sub["rewrite|strict"].mean(), 2))
         if ours != (e2b[group]["before"], e2b[group]["after"]) or len(sub) != e2b[group]["n"]:
             problems.append(f"E2b {group}: {ours} n={len(sub)} vs {e2b[group]}")
-    e2d = json.loads((res / "e2d" / "e2d_report.json").read_text())["pooled"]
+    e2d = json.loads(refs["e2d"].read_text())["pooled"]
     pub = sa_frame[sa_frame.set == "published"]
     for task, sub in pub.groupby("task"):
         ours = (round(100 * sub["original|lenient"].mean(), 2), round(100 * sub["rewrite|lenient"].mean(), 2))
         if ours != (e2d[task]["before"], e2d[task]["after"]) or len(sub) != e2d[task]["n"]:
             problems.append(f"E2d {task}: {ours} n={len(sub)} vs {e2d[task]}")
-    e1 = json.loads((res / "e1_translation_report_v2.json").read_text())["comparisons"]["statute (non-echo)"]["B_new"]
+    e1 = json.loads(refs["e1"].read_text())["comparisons"]["statute (non-echo)"]["B_new"]
     new = lx_frame[(~lx_frame.echo) & (lx_frame.type == "S")]
     for system in ("NoRAG", "LexAI"):
         stored = e1[f"{system}+T vs {system}"]
@@ -248,6 +257,11 @@ def main():
     ap.add_argument("--run", type=Path, default=BACKEND / "evaluation" / "results_rerun_full")
     ap.add_argument("--ground-truth", type=Path, default=BACKEND / "evaluation" / "ground_truth_lexeval_key_393.xlsx")
     ap.add_argument("--out", type=Path, default=BACKEND / "evaluation" / "results_e6_rewrite_vs_flag")
+    # The gate compares with results made by the same translator version.
+    results = REPO / "research" / "results"
+    ap.add_argument("--e1-ref", type=Path, default=results / "e1_translation_report_v2.json")
+    ap.add_argument("--e2b-ref", type=Path, default=results / "e2b_v2" / "e2b_report.json")
+    ap.add_argument("--e2d-ref", type=Path, default=results / "e2d" / "e2d_report.json")
     args = ap.parse_args()
 
     translator = CitationTranslator()
@@ -256,7 +270,7 @@ def main():
     lx = lexeval(translator, args.run, args.ground_truth)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    problems = gate(sd, sa, lx)
+    problems = gate(sd, sa, lx, {"e1": args.e1_ref, "e2b": args.e2b_ref, "e2d": args.e2d_ref})
     if problems:
         (args.out / "gate_failed.json").write_text(json.dumps(problems, indent=2), encoding="utf-8")
         raise SystemExit("gate failed (E6 does not reproduce committed results):\n" + "\n".join(problems))
