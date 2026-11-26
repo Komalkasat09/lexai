@@ -33,3 +33,20 @@ Transition rows by whether the queried section is in LexAI's hand-written map (r
 - **Agreement with the table:** the answer key's new-code targets probably agree with NCRB's table, so on transition questions translation partly amounts to a table lookup. The gain is bounded by whether the model cites the right old section.
 - **Echo analysis:** non-echo scoring excludes targets written in the question, but translation may convert an old section the question names into its new number. That is the intended use (the user asked about IPC 147; the answer gives BNS 191), but it should be stated.
 - **One model only** (gpt-oss-120b), one benchmark. E2 and E3 test the external benchmarks.
+
+# E4a results: router on stored answers
+
+Run 26 Nov 2026 after the plan and script were committed (`8a1fae8`). LexAI's unchanged classifier sent 49 questions to NoRAG+T and 344 to LexAI+T.
+
+**Routing vs target type:** of the 78 case questions, 45 went to the plain model and 33 went to LexAI. The classifier checks for a section number first, so "Landmark cases on Section 138" counts as a section lookup. Of the 300 statute questions, 1 went to the plain model.
+
+| Comparison | Full benchmark, rule A | Non-echo overall, rule A | Statute non-echo A / B | Case law non-echo | Transition A / B |
+|---|---|---|---|---|---|
+| Router vs NoRAG+T | 85.7 vs 85.7 (17/17) | 74.0 vs 74.9 (17/19, p=0.87) | 83.4 vs 82.8 / 54.6 vs 58.3 | 51.5 vs 55.9 (1/4) | 95.7 vs 93.5 / 78.3 vs 69.6 |
+| Router vs LexAI+T | 85.7 vs 83.1 (11/1, p=0.006) | 74.0 vs 69.3 (12/1, p=0.003) | equal | 51.5 vs 35.3 (12/1, p=0.003) | equal |
+| Router vs LexAI | 85.7 vs 82.5 (13/1, p=0.002) | 74.0 vs 63.2 (26/1, p<0.0001) | 83.4 vs 74.8 / 54.6 vs 41.1 | 51.5 vs 35.3 | 95.7 vs 76.1 / 78.3 vs 56.5 |
+
+**Reading:**
+- **The router fixes most of LexAI's case-law loss** (35.3 to 51.5%) and makes the combined system significantly better than LexAI with or without translation.
+- **It only ties NoRAG+T.** It misroutes 33 of 78 case questions because LexAI's keyword classifier checks for section numbers first, and on statute questions LexAI+T and NoRAG+T are about equal.
+- **The router is an application, not a contribution.** Its benefit here is bounded by an untuned classifier; a better classifier is future work and must be tested on external data, not tuned on this benchmark.
