@@ -144,7 +144,7 @@ The date rule holds: the 2022 offences keep their IPC answer and lose nothing.
 
 ## E2e: Hindi citations (translator v3)
 
-Run 27 Nov 2026, 01:00 IST. Plan: `citation_translation_plan.md`, section E2e (`05a66d8`, amended `7efa176` before the test run). Patterns written from the **dev** split's Hindi answers only, frozen in `1ecb328`, then evaluated once on the test split. Full numbers: `results/e2b_v3/`, `results/e2d_v3/`.
+Run 27 Nov 2026, 00:03 IST (commit time). Plan: `citation_translation_plan.md`, section E2e (`05a66d8`, amended `7efa176` before the test run). Patterns written from the **dev** split's Hindi answers only, frozen in `1ecb328`, then evaluated once on the test split. Full numbers: `results/e2b_v3/`, `results/e2d_v3/`.
 
 What changed in the translator:
 - Hindi act names (भारतीय दंड संहिता, आईपीसी, आई.पी.सी., इंडियन पेनल कोड, दंड प्रक्रिया संहिता, भारतीय न्याय संहिता, बीएनएस, ...), धारा/धाराएँ, की/के/का/में, और/तथा/या, and Devanagari digits.

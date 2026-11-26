@@ -1,6 +1,6 @@
 # E6 results: rewrite in place vs append a note vs drop
 
-Run 27 Nov 2026, 00:10 IST. Plan: `citation_translation_plan.md`, section E6 (`a3cf22d`), script `backend/scripts/e6_rewrite_vs_flag.py` (`7fe655b`), both committed before the run. No model calls. Full numbers: `results/e6/e6_report.json`.
+Run 26 Nov 2026, between 23:55 and 23:56 IST (commit times). Plan: `citation_translation_plan.md`, section E6 (`a3cf22d`), script `backend/scripts/e6_rewrite_vs_flag.py` (`7fe655b`), both committed before the run. No model calls. Full numbers: `results/e6/e6_report.json`.
 
 **Gate passed:** Original and Rewrite reproduce the committed E1 (rule B), E2b and E2d results exactly. The Statute Drift and sanhita stored answers were re-downloaded (Zenodo 23333395; sanhita commit a1439e8) and reproduce E2b and E2d byte for byte.
 
