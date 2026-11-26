@@ -58,10 +58,11 @@ Claimable contribution, provisional: deterministic inference-time translation of
 
 - [x] Verify related work and licences (sanhita, Statute Drift, Dhara, IEEE DataPort, Hu et al. 2025, RARR, CiteFix, Prior et al. 2026, Huang et al. 2026, Self-Routing RAG)
 - [x] Write this plan
-- [ ] E1: download Dhara; inspect format; build the resolver (splits, repeals, date)
-- [ ] E1: validate the resolver against index texts and the hand-written map
-- [ ] E1: implement in-place translation and the existence check; unit tests
-- [ ] E1: commit the E1 analysis script before running it; run on stored answers; report
+- [x] E1: download Dhara (pinned revision); build the table (`backend/transition/ncrb_correspondence.json`)
+- [x] E1: validate against the hand-written map (21 disagreements, all errors in our map)
+- [x] E1: in-place translation and existence check (`backend/llm/citation_translator.py`); 21 unit tests
+- [x] E1: analysis script committed before running; run; results in `e1_results.md`
+- [ ] Correct the 21 hand-map errors, or switch LexAI to the NCRB table (system change; needs a rerun)
 - [ ] E2: download the sanhita and Statute Drift benchmarks; echo analysis
 - [ ] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)
