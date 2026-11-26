@@ -156,8 +156,26 @@ Committed before any E5 call. Runs after E3 finishes, because both use the same 
   4. Control vs stored LexAI: run-to-run variation; the size of differences to expect by chance.
 - **Reading:** a difference in comparisons 1–3 smaller than the variation seen in 4 is reported as not distinguishable from run noise.
 
+### E7. Lawyer review: rewrite in place vs appended note (blind, two raters)
+
+Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal professionals with inter-annotator agreement, and E6 left one question that automatic graders cannot answer: does a lawyer prefer the rewritten answer, and does rewriting introduce legal errors?
+
+- **Items:** 60 answers whose citations the translator changed (law in force; no offence date), drawn with a fixed seed (`scripts/build_lawyer_review.py`):
+  - 30 from the 393-query rerun (NoRAG and LexAI, statute and transition rows);
+  - 15 from our gpt-oss-120b answers on sanhita (current and scenario tasks);
+  - 15 from our gpt-oss-120b answers on Statute Drift.
+  - Stratified so every relation type the translator handles (equivalent, merged, split, omitted) appears at least 5 times if the pool has that many; answers over 350 words are excluded so a rater can read both versions (the exclusion is reported).
+- **Each item shows the question and two versions of one answer:** the in-place rewrite and the appended note (E6's variants), in an order randomised per item, labelled A and B. The table, our method and which version is ours are not shown. The key is kept in a separate file the raters do not receive.
+- **Questions per item**, for each of A and B:
+  1. Is the law it presents as in force correct? (Correct / Partly correct / Incorrect)
+  2. Does it contain a legal error introduced by the citation update (wrong successor section, wrong act, misleading note)? (Yes / No, with a note)
+  - Then: which version would you rather give a client or court? (A / B / No preference)
+- **Raters:** two practising advocates, independently; names and dates recorded with the ratings, not published without consent.
+- **Analysis:** Cohen's kappa per question; preference for rewrite vs append (exact sign test, ties excluded and counted); share of items where each version was rated Correct; every item flagged as having an introduced error is listed and examined.
+
 ## Todo
 
+- [ ] E7: lawyer review (protocol above; needs two advocates)
 - [x] E2e: Hindi citations (`e2_results.md`: Statute Drift Hindi current law 0.76% -> 10.21%, 857 gained / 0 lost)
 - [x] E6: rewrite vs append vs drop (`e6_results.md`: rewrite beats append under first-citation grading, ties under any-citation)
 - [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
