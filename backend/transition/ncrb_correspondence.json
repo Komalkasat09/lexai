@@ -1,0 +1,9969 @@
+{
+ "source": "Dhara (AravArun/dhara-indian-criminal-law), built from NCRB's official correspondence tables",
+ "source_url": "https://huggingface.co/datasets/AravArun/dhara-indian-criminal-law",
+ "revision": "b72c54f2d24981777fd15b97c371e90d98a8139f",
+ "license": "CC-BY-4.0",
+ "old_to_new_act": {
+  "IPC": "BNS",
+  "CRPC": "BNSS",
+  "IEA": "BSA"
+ },
+ "mapping": {
+  "CRPC:1": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:1"
+   ]
+  },
+  "CRPC:10": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:100": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:103"
+   ]
+  },
+  "CRPC:101": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:104"
+   ]
+  },
+  "CRPC:102": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:106"
+   ]
+  },
+  "CRPC:103": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:108"
+   ]
+  },
+  "CRPC:104": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:109"
+   ]
+  },
+  "CRPC:105": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:110"
+   ]
+  },
+  "CRPC:105A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:111"
+   ]
+  },
+  "CRPC:105B": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:114"
+   ]
+  },
+  "CRPC:105C": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:115"
+   ]
+  },
+  "CRPC:105D": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:116"
+   ]
+  },
+  "CRPC:105E": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:117"
+   ]
+  },
+  "CRPC:105F": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:118"
+   ]
+  },
+  "CRPC:105G": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:119"
+   ]
+  },
+  "CRPC:105H": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:120"
+   ]
+  },
+  "CRPC:105I": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:121"
+   ]
+  },
+  "CRPC:105J": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:122"
+   ]
+  },
+  "CRPC:105K": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:123"
+   ]
+  },
+  "CRPC:105L": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:124"
+   ]
+  },
+  "CRPC:106": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:125"
+   ]
+  },
+  "CRPC:107": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:126"
+   ]
+  },
+  "CRPC:108": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:127"
+   ]
+  },
+  "CRPC:109": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:128"
+   ]
+  },
+  "CRPC:11": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:9"
+   ]
+  },
+  "CRPC:110": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:129"
+   ]
+  },
+  "CRPC:111": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:130"
+   ]
+  },
+  "CRPC:112": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:131"
+   ]
+  },
+  "CRPC:113": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:132"
+   ]
+  },
+  "CRPC:114": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:133"
+   ]
+  },
+  "CRPC:115": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:134"
+   ]
+  },
+  "CRPC:116": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:135"
+   ]
+  },
+  "CRPC:117": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:136"
+   ]
+  },
+  "CRPC:118": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:137"
+   ]
+  },
+  "CRPC:119": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:138"
+   ]
+  },
+  "CRPC:12": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:10"
+   ]
+  },
+  "CRPC:120": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:139"
+   ]
+  },
+  "CRPC:121": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:140"
+   ]
+  },
+  "CRPC:122": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:141"
+   ]
+  },
+  "CRPC:123": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:142"
+   ]
+  },
+  "CRPC:124": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:143"
+   ]
+  },
+  "CRPC:125": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:144"
+   ]
+  },
+  "CRPC:126": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:145"
+   ]
+  },
+  "CRPC:127": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:146"
+   ]
+  },
+  "CRPC:128": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:147"
+   ]
+  },
+  "CRPC:129": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:148"
+   ]
+  },
+  "CRPC:13": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:11"
+   ]
+  },
+  "CRPC:130": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:149"
+   ]
+  },
+  "CRPC:131": {
+   "relation": "merged",
+   "new": [
+    "BNSS:150"
+   ]
+  },
+  "CRPC:132": {
+   "relation": "split",
+   "new": [
+    "BNSS:151",
+    "BNSS:150"
+   ]
+  },
+  "CRPC:133": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:152"
+   ]
+  },
+  "CRPC:134": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:153"
+   ]
+  },
+  "CRPC:135": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:154"
+   ]
+  },
+  "CRPC:136": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:155"
+   ]
+  },
+  "CRPC:137": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:156"
+   ]
+  },
+  "CRPC:138": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:157"
+   ]
+  },
+  "CRPC:139": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:158"
+   ]
+  },
+  "CRPC:14": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:12"
+   ]
+  },
+  "CRPC:140": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:159"
+   ]
+  },
+  "CRPC:141": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:160"
+   ]
+  },
+  "CRPC:142": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:161"
+   ]
+  },
+  "CRPC:143": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:162"
+   ]
+  },
+  "CRPC:144": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:163"
+   ]
+  },
+  "CRPC:144A": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:145": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:164"
+   ]
+  },
+  "CRPC:146": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:165"
+   ]
+  },
+  "CRPC:147": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:166"
+   ]
+  },
+  "CRPC:148": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:167"
+   ]
+  },
+  "CRPC:149": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:168"
+   ]
+  },
+  "CRPC:15": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:13"
+   ]
+  },
+  "CRPC:150": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:169"
+   ]
+  },
+  "CRPC:151": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:170"
+   ]
+  },
+  "CRPC:152": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:171"
+   ]
+  },
+  "CRPC:153": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:154": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:173"
+   ]
+  },
+  "CRPC:155": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:174"
+   ]
+  },
+  "CRPC:156": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:175"
+   ]
+  },
+  "CRPC:157": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:176"
+   ]
+  },
+  "CRPC:158": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:177"
+   ]
+  },
+  "CRPC:159": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:178"
+   ]
+  },
+  "CRPC:16": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:160": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:179"
+   ]
+  },
+  "CRPC:161": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:180"
+   ]
+  },
+  "CRPC:162": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:181"
+   ]
+  },
+  "CRPC:163": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:182"
+   ]
+  },
+  "CRPC:164": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:183"
+   ]
+  },
+  "CRPC:164A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:184"
+   ]
+  },
+  "CRPC:165": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:185"
+   ]
+  },
+  "CRPC:166": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:186"
+   ]
+  },
+  "CRPC:166A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:112"
+   ]
+  },
+  "CRPC:166B": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:113"
+   ]
+  },
+  "CRPC:167": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:187"
+   ]
+  },
+  "CRPC:168": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:188"
+   ]
+  },
+  "CRPC:169": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:189"
+   ]
+  },
+  "CRPC:17": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:170": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:190"
+   ]
+  },
+  "CRPC:171": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:191"
+   ]
+  },
+  "CRPC:172": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:192"
+   ]
+  },
+  "CRPC:173": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:193"
+   ]
+  },
+  "CRPC:174": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:194"
+   ]
+  },
+  "CRPC:175": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:195"
+   ]
+  },
+  "CRPC:176": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:196"
+   ]
+  },
+  "CRPC:177": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:197"
+   ]
+  },
+  "CRPC:178": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:198"
+   ]
+  },
+  "CRPC:179": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:199"
+   ]
+  },
+  "CRPC:18": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:180": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:200"
+   ]
+  },
+  "CRPC:181": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:201"
+   ]
+  },
+  "CRPC:182": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:202"
+   ]
+  },
+  "CRPC:183": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:203"
+   ]
+  },
+  "CRPC:184": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:204"
+   ]
+  },
+  "CRPC:185": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:205"
+   ]
+  },
+  "CRPC:186": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:206"
+   ]
+  },
+  "CRPC:187": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:207"
+   ]
+  },
+  "CRPC:188": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:208"
+   ]
+  },
+  "CRPC:189": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:209"
+   ]
+  },
+  "CRPC:19": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:190": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:210"
+   ]
+  },
+  "CRPC:191": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:211"
+   ]
+  },
+  "CRPC:192": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:212"
+   ]
+  },
+  "CRPC:193": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:213"
+   ]
+  },
+  "CRPC:194": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:214"
+   ]
+  },
+  "CRPC:195": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:215"
+   ]
+  },
+  "CRPC:195A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:216"
+   ]
+  },
+  "CRPC:196": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:217"
+   ]
+  },
+  "CRPC:197": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:218"
+   ]
+  },
+  "CRPC:198": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:219"
+   ]
+  },
+  "CRPC:198A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:220"
+   ]
+  },
+  "CRPC:198B": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:221"
+   ]
+  },
+  "CRPC:199": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:222"
+   ]
+  },
+  "CRPC:2": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:2"
+   ]
+  },
+  "CRPC:20": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:14"
+   ]
+  },
+  "CRPC:200": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:223"
+   ]
+  },
+  "CRPC:201": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:224"
+   ]
+  },
+  "CRPC:202": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:225"
+   ]
+  },
+  "CRPC:203": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:226"
+   ]
+  },
+  "CRPC:204": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:227"
+   ]
+  },
+  "CRPC:205": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:228"
+   ]
+  },
+  "CRPC:206": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:229"
+   ]
+  },
+  "CRPC:207": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:230"
+   ]
+  },
+  "CRPC:208": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:231"
+   ]
+  },
+  "CRPC:209": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:232"
+   ]
+  },
+  "CRPC:21": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:15"
+   ]
+  },
+  "CRPC:210": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:233"
+   ]
+  },
+  "CRPC:211": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:234"
+   ]
+  },
+  "CRPC:212": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:235"
+   ]
+  },
+  "CRPC:213": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:236"
+   ]
+  },
+  "CRPC:214": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:237"
+   ]
+  },
+  "CRPC:215": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:238"
+   ]
+  },
+  "CRPC:216": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:239"
+   ]
+  },
+  "CRPC:217": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:240"
+   ]
+  },
+  "CRPC:218": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:241"
+   ]
+  },
+  "CRPC:219": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:242"
+   ]
+  },
+  "CRPC:22": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:16"
+   ]
+  },
+  "CRPC:220": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:243"
+   ]
+  },
+  "CRPC:221": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:244"
+   ]
+  },
+  "CRPC:222": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:245"
+   ]
+  },
+  "CRPC:223": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:246"
+   ]
+  },
+  "CRPC:224": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:247"
+   ]
+  },
+  "CRPC:225": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:248"
+   ]
+  },
+  "CRPC:226": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:249"
+   ]
+  },
+  "CRPC:227": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:250"
+   ]
+  },
+  "CRPC:228": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:251"
+   ]
+  },
+  "CRPC:229": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:252"
+   ]
+  },
+  "CRPC:23": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:17"
+   ]
+  },
+  "CRPC:230": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:253"
+   ]
+  },
+  "CRPC:231": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:254"
+   ]
+  },
+  "CRPC:232": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:255"
+   ]
+  },
+  "CRPC:233": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:256"
+   ]
+  },
+  "CRPC:234": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:257"
+   ]
+  },
+  "CRPC:235": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:258"
+   ]
+  },
+  "CRPC:236": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:259"
+   ]
+  },
+  "CRPC:237": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:260"
+   ]
+  },
+  "CRPC:238": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:261"
+   ]
+  },
+  "CRPC:239": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:262"
+   ]
+  },
+  "CRPC:24": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:18"
+   ]
+  },
+  "CRPC:240": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:263"
+   ]
+  },
+  "CRPC:241": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:264"
+   ]
+  },
+  "CRPC:242": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:265"
+   ]
+  },
+  "CRPC:243": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:266"
+   ]
+  },
+  "CRPC:244": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:267"
+   ]
+  },
+  "CRPC:245": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:268"
+   ]
+  },
+  "CRPC:246": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:269"
+   ]
+  },
+  "CRPC:247": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:270"
+   ]
+  },
+  "CRPC:248": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:271"
+   ]
+  },
+  "CRPC:249": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:272"
+   ]
+  },
+  "CRPC:25": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:19"
+   ]
+  },
+  "CRPC:250": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:273"
+   ]
+  },
+  "CRPC:251": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:274"
+   ]
+  },
+  "CRPC:252": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:275"
+   ]
+  },
+  "CRPC:253": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:276"
+   ]
+  },
+  "CRPC:254": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:277"
+   ]
+  },
+  "CRPC:255": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:278"
+   ]
+  },
+  "CRPC:256": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:279"
+   ]
+  },
+  "CRPC:257": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:280"
+   ]
+  },
+  "CRPC:258": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:281"
+   ]
+  },
+  "CRPC:259": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:282"
+   ]
+  },
+  "CRPC:25A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:20"
+   ]
+  },
+  "CRPC:26": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:21"
+   ]
+  },
+  "CRPC:260": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:283"
+   ]
+  },
+  "CRPC:261": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:284"
+   ]
+  },
+  "CRPC:262": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:285"
+   ]
+  },
+  "CRPC:263": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:286"
+   ]
+  },
+  "CRPC:264": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:287"
+   ]
+  },
+  "CRPC:265": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:288"
+   ]
+  },
+  "CRPC:265A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:289"
+   ]
+  },
+  "CRPC:265B": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:290"
+   ]
+  },
+  "CRPC:265C": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:291"
+   ]
+  },
+  "CRPC:265D": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:292"
+   ]
+  },
+  "CRPC:265E": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:293"
+   ]
+  },
+  "CRPC:265F": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:294"
+   ]
+  },
+  "CRPC:265G": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:295"
+   ]
+  },
+  "CRPC:265H": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:296"
+   ]
+  },
+  "CRPC:265I": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:297"
+   ]
+  },
+  "CRPC:265J": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:298"
+   ]
+  },
+  "CRPC:265K": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:299"
+   ]
+  },
+  "CRPC:265L": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:300"
+   ]
+  },
+  "CRPC:266": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:301"
+   ]
+  },
+  "CRPC:267": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:302"
+   ]
+  },
+  "CRPC:268": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:303"
+   ]
+  },
+  "CRPC:269": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:304"
+   ]
+  },
+  "CRPC:27": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:270": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:305"
+   ]
+  },
+  "CRPC:271": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:306"
+   ]
+  },
+  "CRPC:272": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:307"
+   ]
+  },
+  "CRPC:273": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:308"
+   ]
+  },
+  "CRPC:274": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:309"
+   ]
+  },
+  "CRPC:275": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:310"
+   ]
+  },
+  "CRPC:276": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:311"
+   ]
+  },
+  "CRPC:277": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:312"
+   ]
+  },
+  "CRPC:278": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:313"
+   ]
+  },
+  "CRPC:279": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:314"
+   ]
+  },
+  "CRPC:28": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:22"
+   ]
+  },
+  "CRPC:280": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:315"
+   ]
+  },
+  "CRPC:281": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:316"
+   ]
+  },
+  "CRPC:282": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:317"
+   ]
+  },
+  "CRPC:283": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:318"
+   ]
+  },
+  "CRPC:284": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:319"
+   ]
+  },
+  "CRPC:285": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:320"
+   ]
+  },
+  "CRPC:286": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:321"
+   ]
+  },
+  "CRPC:287": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:322"
+   ]
+  },
+  "CRPC:288": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:323"
+   ]
+  },
+  "CRPC:289": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:324"
+   ]
+  },
+  "CRPC:29": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:23"
+   ]
+  },
+  "CRPC:290": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:325"
+   ]
+  },
+  "CRPC:291": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:326"
+   ]
+  },
+  "CRPC:291A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:327"
+   ]
+  },
+  "CRPC:292": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:328"
+   ]
+  },
+  "CRPC:293": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:329"
+   ]
+  },
+  "CRPC:294": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:330"
+   ]
+  },
+  "CRPC:295": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:331"
+   ]
+  },
+  "CRPC:296": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:332"
+   ]
+  },
+  "CRPC:297": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:333"
+   ]
+  },
+  "CRPC:298": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:334"
+   ]
+  },
+  "CRPC:299": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:335"
+   ]
+  },
+  "CRPC:3": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:3"
+   ]
+  },
+  "CRPC:30": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:24"
+   ]
+  },
+  "CRPC:300": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:337"
+   ]
+  },
+  "CRPC:301": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:338"
+   ]
+  },
+  "CRPC:302": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:339"
+   ]
+  },
+  "CRPC:303": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:340"
+   ]
+  },
+  "CRPC:304": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:341"
+   ]
+  },
+  "CRPC:305": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:342"
+   ]
+  },
+  "CRPC:306": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:343"
+   ]
+  },
+  "CRPC:307": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:344"
+   ]
+  },
+  "CRPC:308": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:345"
+   ]
+  },
+  "CRPC:309": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:346"
+   ]
+  },
+  "CRPC:31": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:25"
+   ]
+  },
+  "CRPC:310": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:347"
+   ]
+  },
+  "CRPC:311": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:348"
+   ]
+  },
+  "CRPC:311A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:349"
+   ]
+  },
+  "CRPC:312": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:350"
+   ]
+  },
+  "CRPC:313": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:351"
+   ]
+  },
+  "CRPC:314": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:352"
+   ]
+  },
+  "CRPC:315": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:353"
+   ]
+  },
+  "CRPC:316": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:354"
+   ]
+  },
+  "CRPC:317": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:355"
+   ]
+  },
+  "CRPC:318": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:357"
+   ]
+  },
+  "CRPC:319": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:358"
+   ]
+  },
+  "CRPC:32": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:26"
+   ]
+  },
+  "CRPC:320": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:359"
+   ]
+  },
+  "CRPC:321": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:360"
+   ]
+  },
+  "CRPC:322": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:361"
+   ]
+  },
+  "CRPC:323": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:362"
+   ]
+  },
+  "CRPC:324": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:363"
+   ]
+  },
+  "CRPC:325": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:364"
+   ]
+  },
+  "CRPC:326": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:365"
+   ]
+  },
+  "CRPC:327": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:366"
+   ]
+  },
+  "CRPC:328": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:367"
+   ]
+  },
+  "CRPC:329": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:368"
+   ]
+  },
+  "CRPC:33": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:27"
+   ]
+  },
+  "CRPC:330": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:369"
+   ]
+  },
+  "CRPC:331": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:370"
+   ]
+  },
+  "CRPC:332": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:371"
+   ]
+  },
+  "CRPC:333": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:372"
+   ]
+  },
+  "CRPC:334": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:373"
+   ]
+  },
+  "CRPC:335": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:374"
+   ]
+  },
+  "CRPC:336": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:375"
+   ]
+  },
+  "CRPC:337": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:376"
+   ]
+  },
+  "CRPC:338": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:377"
+   ]
+  },
+  "CRPC:339": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:378"
+   ]
+  },
+  "CRPC:34": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:28"
+   ]
+  },
+  "CRPC:340": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:379"
+   ]
+  },
+  "CRPC:341": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:380"
+   ]
+  },
+  "CRPC:342": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:381"
+   ]
+  },
+  "CRPC:343": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:382"
+   ]
+  },
+  "CRPC:344": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:383"
+   ]
+  },
+  "CRPC:345": {
+   "relation": "partial",
+   "new": [
+    "BNSS:384",
+    "BNSS:390",
+    "BNSS:389"
+   ]
+  },
+  "CRPC:346": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:385"
+   ]
+  },
+  "CRPC:347": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:386"
+   ]
+  },
+  "CRPC:348": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:387"
+   ]
+  },
+  "CRPC:349": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:388"
+   ]
+  },
+  "CRPC:35": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:29"
+   ]
+  },
+  "CRPC:350": {
+   "relation": "partial",
+   "new": [
+    "BNSS:389",
+    "BNSS:390",
+    "BNSS:384"
+   ]
+  },
+  "CRPC:351": {
+   "relation": "partial",
+   "new": [
+    "BNSS:390",
+    "BNSS:384",
+    "BNSS:389"
+   ]
+  },
+  "CRPC:352": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:391"
+   ]
+  },
+  "CRPC:353": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:392"
+   ]
+  },
+  "CRPC:354": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:393"
+   ]
+  },
+  "CRPC:355": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:356": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:394"
+   ]
+  },
+  "CRPC:357": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:395"
+   ]
+  },
+  "CRPC:357A": {
+   "relation": "merged",
+   "new": [
+    "BNSS:396"
+   ]
+  },
+  "CRPC:357B": {
+   "relation": "merged",
+   "new": [
+    "BNSS:396"
+   ]
+  },
+  "CRPC:357C": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:397"
+   ]
+  },
+  "CRPC:358": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:399"
+   ]
+  },
+  "CRPC:359": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:400"
+   ]
+  },
+  "CRPC:36": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:30"
+   ]
+  },
+  "CRPC:360": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:401"
+   ]
+  },
+  "CRPC:361": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:402"
+   ]
+  },
+  "CRPC:362": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:403"
+   ]
+  },
+  "CRPC:363": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:404"
+   ]
+  },
+  "CRPC:364": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:405"
+   ]
+  },
+  "CRPC:365": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:406"
+   ]
+  },
+  "CRPC:366": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:407"
+   ]
+  },
+  "CRPC:367": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:408"
+   ]
+  },
+  "CRPC:368": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:409"
+   ]
+  },
+  "CRPC:369": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:410"
+   ]
+  },
+  "CRPC:37": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:31"
+   ]
+  },
+  "CRPC:370": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:411"
+   ]
+  },
+  "CRPC:371": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:412"
+   ]
+  },
+  "CRPC:372": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:413"
+   ]
+  },
+  "CRPC:373": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:414"
+   ]
+  },
+  "CRPC:374": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:415"
+   ]
+  },
+  "CRPC:375": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:416"
+   ]
+  },
+  "CRPC:376": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:417"
+   ]
+  },
+  "CRPC:377": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:418"
+   ]
+  },
+  "CRPC:378": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:419"
+   ]
+  },
+  "CRPC:379": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:420"
+   ]
+  },
+  "CRPC:38": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:32"
+   ]
+  },
+  "CRPC:380": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:421"
+   ]
+  },
+  "CRPC:381": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:422"
+   ]
+  },
+  "CRPC:382": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:423"
+   ]
+  },
+  "CRPC:383": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:424"
+   ]
+  },
+  "CRPC:384": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:425"
+   ]
+  },
+  "CRPC:385": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:426"
+   ]
+  },
+  "CRPC:386": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:427"
+   ]
+  },
+  "CRPC:387": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:428"
+   ]
+  },
+  "CRPC:388": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:429"
+   ]
+  },
+  "CRPC:389": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:430"
+   ]
+  },
+  "CRPC:39": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:33"
+   ]
+  },
+  "CRPC:390": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:431"
+   ]
+  },
+  "CRPC:391": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:432"
+   ]
+  },
+  "CRPC:392": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:433"
+   ]
+  },
+  "CRPC:393": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:434"
+   ]
+  },
+  "CRPC:394": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:435"
+   ]
+  },
+  "CRPC:395": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:436"
+   ]
+  },
+  "CRPC:396": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:437"
+   ]
+  },
+  "CRPC:397": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:438"
+   ]
+  },
+  "CRPC:398": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:439"
+   ]
+  },
+  "CRPC:399": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:440"
+   ]
+  },
+  "CRPC:4": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:4"
+   ]
+  },
+  "CRPC:40": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:34"
+   ]
+  },
+  "CRPC:400": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:441"
+   ]
+  },
+  "CRPC:401": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:442"
+   ]
+  },
+  "CRPC:402": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:443"
+   ]
+  },
+  "CRPC:403": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:444"
+   ]
+  },
+  "CRPC:404": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:405": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:445"
+   ]
+  },
+  "CRPC:406": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:446"
+   ]
+  },
+  "CRPC:407": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:447"
+   ]
+  },
+  "CRPC:408": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:448"
+   ]
+  },
+  "CRPC:409": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:449"
+   ]
+  },
+  "CRPC:41": {
+   "relation": "merged",
+   "new": [
+    "BNSS:35"
+   ]
+  },
+  "CRPC:410": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:450"
+   ]
+  },
+  "CRPC:411": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:451"
+   ]
+  },
+  "CRPC:412": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:452"
+   ]
+  },
+  "CRPC:413": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:453"
+   ]
+  },
+  "CRPC:414": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:454"
+   ]
+  },
+  "CRPC:415": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:455"
+   ]
+  },
+  "CRPC:416": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:456"
+   ]
+  },
+  "CRPC:417": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:457"
+   ]
+  },
+  "CRPC:418": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:458"
+   ]
+  },
+  "CRPC:419": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:459"
+   ]
+  },
+  "CRPC:41A": {
+   "relation": "merged",
+   "new": [
+    "BNSS:35"
+   ]
+  },
+  "CRPC:41B": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:36"
+   ]
+  },
+  "CRPC:41C": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:37"
+   ]
+  },
+  "CRPC:41D": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:38"
+   ]
+  },
+  "CRPC:42": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:39"
+   ]
+  },
+  "CRPC:420": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:460"
+   ]
+  },
+  "CRPC:421": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:461"
+   ]
+  },
+  "CRPC:422": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:462"
+   ]
+  },
+  "CRPC:423": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:463"
+   ]
+  },
+  "CRPC:424": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:464"
+   ]
+  },
+  "CRPC:425": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:465"
+   ]
+  },
+  "CRPC:426": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:466"
+   ]
+  },
+  "CRPC:427": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:467"
+   ]
+  },
+  "CRPC:428": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:468"
+   ]
+  },
+  "CRPC:429": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:469"
+   ]
+  },
+  "CRPC:43": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:40"
+   ]
+  },
+  "CRPC:430": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:470"
+   ]
+  },
+  "CRPC:431": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:471"
+   ]
+  },
+  "CRPC:432": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:473"
+   ]
+  },
+  "CRPC:433": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:474"
+   ]
+  },
+  "CRPC:433A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:475"
+   ]
+  },
+  "CRPC:434": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:476"
+   ]
+  },
+  "CRPC:435": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:477"
+   ]
+  },
+  "CRPC:436": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:478"
+   ]
+  },
+  "CRPC:436A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:479"
+   ]
+  },
+  "CRPC:437": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:480"
+   ]
+  },
+  "CRPC:437A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:481"
+   ]
+  },
+  "CRPC:438": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:482"
+   ]
+  },
+  "CRPC:439": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:483"
+   ]
+  },
+  "CRPC:44": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:41"
+   ]
+  },
+  "CRPC:440": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:484"
+   ]
+  },
+  "CRPC:441": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:485"
+   ]
+  },
+  "CRPC:441A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:486"
+   ]
+  },
+  "CRPC:442": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:487"
+   ]
+  },
+  "CRPC:443": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:488"
+   ]
+  },
+  "CRPC:444": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:489"
+   ]
+  },
+  "CRPC:445": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:490"
+   ]
+  },
+  "CRPC:446": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:491"
+   ]
+  },
+  "CRPC:446A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:492"
+   ]
+  },
+  "CRPC:447": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:493"
+   ]
+  },
+  "CRPC:448": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:494"
+   ]
+  },
+  "CRPC:449": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:495"
+   ]
+  },
+  "CRPC:45": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:42"
+   ]
+  },
+  "CRPC:450": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:496"
+   ]
+  },
+  "CRPC:451": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:497"
+   ]
+  },
+  "CRPC:452": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:498"
+   ]
+  },
+  "CRPC:453": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:499"
+   ]
+  },
+  "CRPC:454": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:500"
+   ]
+  },
+  "CRPC:455": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:501"
+   ]
+  },
+  "CRPC:456": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:502"
+   ]
+  },
+  "CRPC:457": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:503"
+   ]
+  },
+  "CRPC:458": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:504"
+   ]
+  },
+  "CRPC:459": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:505"
+   ]
+  },
+  "CRPC:46": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:43"
+   ]
+  },
+  "CRPC:460": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:506"
+   ]
+  },
+  "CRPC:461": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:507"
+   ]
+  },
+  "CRPC:462": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:508"
+   ]
+  },
+  "CRPC:463": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:509"
+   ]
+  },
+  "CRPC:464": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:510"
+   ]
+  },
+  "CRPC:465": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:511"
+   ]
+  },
+  "CRPC:466": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:512"
+   ]
+  },
+  "CRPC:467": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:513"
+   ]
+  },
+  "CRPC:468": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:514"
+   ]
+  },
+  "CRPC:469": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:515"
+   ]
+  },
+  "CRPC:47": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:44"
+   ]
+  },
+  "CRPC:470": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:516"
+   ]
+  },
+  "CRPC:471": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:517"
+   ]
+  },
+  "CRPC:472": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:518"
+   ]
+  },
+  "CRPC:473": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:519"
+   ]
+  },
+  "CRPC:474": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:520"
+   ]
+  },
+  "CRPC:475": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:521"
+   ]
+  },
+  "CRPC:476": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:522"
+   ]
+  },
+  "CRPC:477": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:523"
+   ]
+  },
+  "CRPC:478": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:524"
+   ]
+  },
+  "CRPC:479": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:525"
+   ]
+  },
+  "CRPC:48": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:45"
+   ]
+  },
+  "CRPC:480": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:526"
+   ]
+  },
+  "CRPC:481": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:527"
+   ]
+  },
+  "CRPC:482": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:528"
+   ]
+  },
+  "CRPC:483": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:529"
+   ]
+  },
+  "CRPC:484": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:531"
+   ]
+  },
+  "CRPC:49": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:46"
+   ]
+  },
+  "CRPC:5": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:5"
+   ]
+  },
+  "CRPC:50": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:47"
+   ]
+  },
+  "CRPC:50A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:48"
+   ]
+  },
+  "CRPC:51": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:49"
+   ]
+  },
+  "CRPC:52": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:50"
+   ]
+  },
+  "CRPC:53": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:51"
+   ]
+  },
+  "CRPC:53A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:52"
+   ]
+  },
+  "CRPC:54": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:53"
+   ]
+  },
+  "CRPC:54A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:54"
+   ]
+  },
+  "CRPC:55": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:55"
+   ]
+  },
+  "CRPC:55A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:56"
+   ]
+  },
+  "CRPC:56": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:57"
+   ]
+  },
+  "CRPC:57": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:58"
+   ]
+  },
+  "CRPC:58": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:59"
+   ]
+  },
+  "CRPC:59": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:60"
+   ]
+  },
+  "CRPC:6": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:6"
+   ]
+  },
+  "CRPC:60": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:61"
+   ]
+  },
+  "CRPC:60A": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:62"
+   ]
+  },
+  "CRPC:61": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:63"
+   ]
+  },
+  "CRPC:62": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:64"
+   ]
+  },
+  "CRPC:63": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:65"
+   ]
+  },
+  "CRPC:64": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:66"
+   ]
+  },
+  "CRPC:65": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:67"
+   ]
+  },
+  "CRPC:66": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:68"
+   ]
+  },
+  "CRPC:67": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:69"
+   ]
+  },
+  "CRPC:68": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:70"
+   ]
+  },
+  "CRPC:69": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:71"
+   ]
+  },
+  "CRPC:7": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:7"
+   ]
+  },
+  "CRPC:70": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:72"
+   ]
+  },
+  "CRPC:71": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:73"
+   ]
+  },
+  "CRPC:72": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:74"
+   ]
+  },
+  "CRPC:73": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:75"
+   ]
+  },
+  "CRPC:74": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:76"
+   ]
+  },
+  "CRPC:75": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:77"
+   ]
+  },
+  "CRPC:76": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:78"
+   ]
+  },
+  "CRPC:77": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:79"
+   ]
+  },
+  "CRPC:78": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:80"
+   ]
+  },
+  "CRPC:79": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:81"
+   ]
+  },
+  "CRPC:8": {
+   "relation": "omitted",
+   "new": []
+  },
+  "CRPC:80": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:82"
+   ]
+  },
+  "CRPC:81": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:83"
+   ]
+  },
+  "CRPC:82": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:84"
+   ]
+  },
+  "CRPC:83": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:85"
+   ]
+  },
+  "CRPC:84": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:87"
+   ]
+  },
+  "CRPC:85": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:88"
+   ]
+  },
+  "CRPC:86": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:89"
+   ]
+  },
+  "CRPC:87": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:90"
+   ]
+  },
+  "CRPC:88": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:91"
+   ]
+  },
+  "CRPC:89": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:92"
+   ]
+  },
+  "CRPC:9": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:8"
+   ]
+  },
+  "CRPC:90": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:93"
+   ]
+  },
+  "CRPC:91": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:94"
+   ]
+  },
+  "CRPC:92": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:95"
+   ]
+  },
+  "CRPC:93": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:96"
+   ]
+  },
+  "CRPC:94": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:97"
+   ]
+  },
+  "CRPC:95": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:98"
+   ]
+  },
+  "CRPC:96": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:99"
+   ]
+  },
+  "CRPC:97": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:100"
+   ]
+  },
+  "CRPC:98": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:101"
+   ]
+  },
+  "CRPC:99": {
+   "relation": "equivalent",
+   "new": [
+    "BNSS:102"
+   ]
+  },
+  "IEA:1": {
+   "relation": "merged",
+   "new": [
+    "BSA:1"
+   ]
+  },
+  "IEA:10": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:8"
+   ]
+  },
+  "IEA:100": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:103"
+   ]
+  },
+  "IEA:101": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:104"
+   ]
+  },
+  "IEA:102": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:105"
+   ]
+  },
+  "IEA:103": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:106"
+   ]
+  },
+  "IEA:104": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:107"
+   ]
+  },
+  "IEA:105": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:108"
+   ]
+  },
+  "IEA:106": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:109"
+   ]
+  },
+  "IEA:107": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:110"
+   ]
+  },
+  "IEA:108": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:111"
+   ]
+  },
+  "IEA:109": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:112"
+   ]
+  },
+  "IEA:11": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:9"
+   ]
+  },
+  "IEA:110": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:113"
+   ]
+  },
+  "IEA:111": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:114"
+   ]
+  },
+  "IEA:111A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:115"
+   ]
+  },
+  "IEA:112": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:116"
+   ]
+  },
+  "IEA:113": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IEA:113A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:117"
+   ]
+  },
+  "IEA:113B": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:118"
+   ]
+  },
+  "IEA:114": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:119"
+   ]
+  },
+  "IEA:114A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:120"
+   ]
+  },
+  "IEA:115": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:121"
+   ]
+  },
+  "IEA:116": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:122"
+   ]
+  },
+  "IEA:117": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:123"
+   ]
+  },
+  "IEA:118": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:124"
+   ]
+  },
+  "IEA:119": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:125"
+   ]
+  },
+  "IEA:12": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:10"
+   ]
+  },
+  "IEA:120": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:126"
+   ]
+  },
+  "IEA:121": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:127"
+   ]
+  },
+  "IEA:122": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:128"
+   ]
+  },
+  "IEA:123": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:129"
+   ]
+  },
+  "IEA:124": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:130"
+   ]
+  },
+  "IEA:125": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:131"
+   ]
+  },
+  "IEA:126": {
+   "relation": "merged",
+   "new": [
+    "BSA:132"
+   ]
+  },
+  "IEA:127": {
+   "relation": "merged",
+   "new": [
+    "BSA:132"
+   ]
+  },
+  "IEA:128": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:133"
+   ]
+  },
+  "IEA:129": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:134"
+   ]
+  },
+  "IEA:13": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:11"
+   ]
+  },
+  "IEA:130": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:135"
+   ]
+  },
+  "IEA:131": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:136"
+   ]
+  },
+  "IEA:132": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:137"
+   ]
+  },
+  "IEA:133": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:138"
+   ]
+  },
+  "IEA:134": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:139"
+   ]
+  },
+  "IEA:135": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:140"
+   ]
+  },
+  "IEA:136": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:141"
+   ]
+  },
+  "IEA:137": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:142"
+   ]
+  },
+  "IEA:138": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:143"
+   ]
+  },
+  "IEA:139": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:144"
+   ]
+  },
+  "IEA:14": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:12"
+   ]
+  },
+  "IEA:140": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:145"
+   ]
+  },
+  "IEA:141": {
+   "relation": "merged",
+   "new": [
+    "BSA:146"
+   ]
+  },
+  "IEA:142": {
+   "relation": "merged",
+   "new": [
+    "BSA:146"
+   ]
+  },
+  "IEA:143": {
+   "relation": "merged",
+   "new": [
+    "BSA:146"
+   ]
+  },
+  "IEA:144": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:147"
+   ]
+  },
+  "IEA:145": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:148"
+   ]
+  },
+  "IEA:146": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:149"
+   ]
+  },
+  "IEA:147": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:150"
+   ]
+  },
+  "IEA:148": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:151"
+   ]
+  },
+  "IEA:149": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:152"
+   ]
+  },
+  "IEA:15": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:13"
+   ]
+  },
+  "IEA:150": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:153"
+   ]
+  },
+  "IEA:151": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:154"
+   ]
+  },
+  "IEA:152": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:155"
+   ]
+  },
+  "IEA:153": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:156"
+   ]
+  },
+  "IEA:154": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:157"
+   ]
+  },
+  "IEA:155": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:158"
+   ]
+  },
+  "IEA:156": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:159"
+   ]
+  },
+  "IEA:157": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:160"
+   ]
+  },
+  "IEA:158": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:161"
+   ]
+  },
+  "IEA:159": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:162"
+   ]
+  },
+  "IEA:16": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:14"
+   ]
+  },
+  "IEA:160": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:163"
+   ]
+  },
+  "IEA:161": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:164"
+   ]
+  },
+  "IEA:162": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:165"
+   ]
+  },
+  "IEA:163": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:166"
+   ]
+  },
+  "IEA:164": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:167"
+   ]
+  },
+  "IEA:165": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:168"
+   ]
+  },
+  "IEA:166": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IEA:167": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:169"
+   ]
+  },
+  "IEA:17": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:15"
+   ]
+  },
+  "IEA:18": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:16"
+   ]
+  },
+  "IEA:19": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:17"
+   ]
+  },
+  "IEA:2": {
+   "relation": "merged",
+   "new": [
+    "BSA:1"
+   ]
+  },
+  "IEA:20": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:18"
+   ]
+  },
+  "IEA:21": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:19"
+   ]
+  },
+  "IEA:22": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:20"
+   ]
+  },
+  "IEA:22A": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IEA:23": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:21"
+   ]
+  },
+  "IEA:24": {
+   "relation": "merged",
+   "new": [
+    "BSA:22"
+   ]
+  },
+  "IEA:25": {
+   "relation": "merged",
+   "new": [
+    "BSA:23"
+   ]
+  },
+  "IEA:26": {
+   "relation": "merged",
+   "new": [
+    "BSA:23"
+   ]
+  },
+  "IEA:27": {
+   "relation": "merged",
+   "new": [
+    "BSA:23"
+   ]
+  },
+  "IEA:28": {
+   "relation": "merged",
+   "new": [
+    "BSA:22"
+   ]
+  },
+  "IEA:29": {
+   "relation": "merged",
+   "new": [
+    "BSA:22"
+   ]
+  },
+  "IEA:3": {
+   "relation": "merged",
+   "new": [
+    "BSA:2"
+   ]
+  },
+  "IEA:30": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:24"
+   ]
+  },
+  "IEA:31": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:25"
+   ]
+  },
+  "IEA:32": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:26"
+   ]
+  },
+  "IEA:33": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:27"
+   ]
+  },
+  "IEA:34": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:28"
+   ]
+  },
+  "IEA:35": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:29"
+   ]
+  },
+  "IEA:36": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:30"
+   ]
+  },
+  "IEA:37": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:31"
+   ]
+  },
+  "IEA:38": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:32"
+   ]
+  },
+  "IEA:39": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:33"
+   ]
+  },
+  "IEA:4": {
+   "relation": "merged",
+   "new": [
+    "BSA:2"
+   ]
+  },
+  "IEA:40": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:34"
+   ]
+  },
+  "IEA:41": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:35"
+   ]
+  },
+  "IEA:42": {
+   "relation": "split",
+   "new": [
+    "BSA:36",
+    "BSA:37"
+   ]
+  },
+  "IEA:43": {
+   "relation": "merged",
+   "new": [
+    "BSA:37"
+   ]
+  },
+  "IEA:44": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:38"
+   ]
+  },
+  "IEA:45": {
+   "relation": "merged",
+   "new": [
+    "BSA:39"
+   ]
+  },
+  "IEA:45A": {
+   "relation": "merged",
+   "new": [
+    "BSA:39"
+   ]
+  },
+  "IEA:46": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:40"
+   ]
+  },
+  "IEA:47": {
+   "relation": "merged",
+   "new": [
+    "BSA:41"
+   ]
+  },
+  "IEA:47A": {
+   "relation": "merged",
+   "new": [
+    "BSA:41"
+   ]
+  },
+  "IEA:48": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:42"
+   ]
+  },
+  "IEA:49": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:43"
+   ]
+  },
+  "IEA:5": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:3"
+   ]
+  },
+  "IEA:50": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:44"
+   ]
+  },
+  "IEA:51": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:45"
+   ]
+  },
+  "IEA:52": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:46"
+   ]
+  },
+  "IEA:53": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:47"
+   ]
+  },
+  "IEA:53A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:48"
+   ]
+  },
+  "IEA:54": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:49"
+   ]
+  },
+  "IEA:55": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:50"
+   ]
+  },
+  "IEA:56": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:51"
+   ]
+  },
+  "IEA:57": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:52"
+   ]
+  },
+  "IEA:58": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:53"
+   ]
+  },
+  "IEA:59": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:54"
+   ]
+  },
+  "IEA:6": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:4"
+   ]
+  },
+  "IEA:60": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:55"
+   ]
+  },
+  "IEA:61": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:56"
+   ]
+  },
+  "IEA:62": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:57"
+   ]
+  },
+  "IEA:63": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:58"
+   ]
+  },
+  "IEA:64": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:59"
+   ]
+  },
+  "IEA:65": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:60"
+   ]
+  },
+  "IEA:65A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:62"
+   ]
+  },
+  "IEA:65B": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:63"
+   ]
+  },
+  "IEA:66": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:64"
+   ]
+  },
+  "IEA:67": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:65"
+   ]
+  },
+  "IEA:67A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:66"
+   ]
+  },
+  "IEA:68": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:67"
+   ]
+  },
+  "IEA:69": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:68"
+   ]
+  },
+  "IEA:7": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:5"
+   ]
+  },
+  "IEA:70": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:69"
+   ]
+  },
+  "IEA:71": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:70"
+   ]
+  },
+  "IEA:72": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:71"
+   ]
+  },
+  "IEA:73": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:72"
+   ]
+  },
+  "IEA:73A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:73"
+   ]
+  },
+  "IEA:74": {
+   "relation": "merged",
+   "new": [
+    "BSA:74"
+   ]
+  },
+  "IEA:75": {
+   "relation": "merged",
+   "new": [
+    "BSA:74"
+   ]
+  },
+  "IEA:76": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:75"
+   ]
+  },
+  "IEA:77": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:76"
+   ]
+  },
+  "IEA:78": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:77"
+   ]
+  },
+  "IEA:79": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:78"
+   ]
+  },
+  "IEA:8": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:6"
+   ]
+  },
+  "IEA:80": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:79"
+   ]
+  },
+  "IEA:81": {
+   "relation": "merged",
+   "new": [
+    "BSA:80"
+   ]
+  },
+  "IEA:81A": {
+   "relation": "merged",
+   "new": [
+    "BSA:81"
+   ]
+  },
+  "IEA:82": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IEA:83": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:82"
+   ]
+  },
+  "IEA:84": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:83"
+   ]
+  },
+  "IEA:85": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:84"
+   ]
+  },
+  "IEA:85A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:85"
+   ]
+  },
+  "IEA:85B": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:86"
+   ]
+  },
+  "IEA:85C": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:87"
+   ]
+  },
+  "IEA:86": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:88"
+   ]
+  },
+  "IEA:87": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:89"
+   ]
+  },
+  "IEA:88": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IEA:88A": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:90"
+   ]
+  },
+  "IEA:89": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:91"
+   ]
+  },
+  "IEA:9": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:7"
+   ]
+  },
+  "IEA:90": {
+   "relation": "split",
+   "new": [
+    "BSA:80",
+    "BSA:92"
+   ]
+  },
+  "IEA:90A": {
+   "relation": "split",
+   "new": [
+    "BSA:81",
+    "BSA:93"
+   ]
+  },
+  "IEA:91": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:94"
+   ]
+  },
+  "IEA:92": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:95"
+   ]
+  },
+  "IEA:93": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:96"
+   ]
+  },
+  "IEA:94": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:97"
+   ]
+  },
+  "IEA:95": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:98"
+   ]
+  },
+  "IEA:96": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:99"
+   ]
+  },
+  "IEA:97": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:100"
+   ]
+  },
+  "IEA:98": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:101"
+   ]
+  },
+  "IEA:99": {
+   "relation": "equivalent",
+   "new": [
+    "BSA:102"
+   ]
+  },
+  "IPC:1": {
+   "relation": "merged",
+   "new": [
+    "BNS:1"
+   ]
+  },
+  "IPC:10": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:100": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:38"
+   ]
+  },
+  "IPC:101": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:39"
+   ]
+  },
+  "IPC:102": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:40"
+   ]
+  },
+  "IPC:103": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:41"
+   ]
+  },
+  "IPC:104": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:42"
+   ]
+  },
+  "IPC:105": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:43"
+   ]
+  },
+  "IPC:106": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:44"
+   ]
+  },
+  "IPC:107": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:45"
+   ]
+  },
+  "IPC:108": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:46"
+   ]
+  },
+  "IPC:108A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:47"
+   ]
+  },
+  "IPC:109": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:49"
+   ]
+  },
+  "IPC:11": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:110": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:50"
+   ]
+  },
+  "IPC:111": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:51"
+   ]
+  },
+  "IPC:112": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:52"
+   ]
+  },
+  "IPC:113": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:53"
+   ]
+  },
+  "IPC:114": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:54"
+   ]
+  },
+  "IPC:115": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:55"
+   ]
+  },
+  "IPC:116": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:56"
+   ]
+  },
+  "IPC:117": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:57"
+   ]
+  },
+  "IPC:118": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:58"
+   ]
+  },
+  "IPC:119": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:59"
+   ]
+  },
+  "IPC:12": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:120": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:60"
+   ]
+  },
+  "IPC:120A": {
+   "relation": "merged",
+   "new": [
+    "BNS:61"
+   ]
+  },
+  "IPC:120B": {
+   "relation": "merged",
+   "new": [
+    "BNS:61"
+   ]
+  },
+  "IPC:121": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:147"
+   ]
+  },
+  "IPC:121A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:148"
+   ]
+  },
+  "IPC:122": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:149"
+   ]
+  },
+  "IPC:123": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:150"
+   ]
+  },
+  "IPC:124": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:151"
+   ]
+  },
+  "IPC:124A": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:125": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:153"
+   ]
+  },
+  "IPC:126": {
+   "relation": "partial",
+   "new": [
+    "BNS:154",
+    "BNS:155"
+   ]
+  },
+  "IPC:127": {
+   "relation": "partial",
+   "new": [
+    "BNS:155",
+    "BNS:154"
+   ]
+  },
+  "IPC:128": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:156"
+   ]
+  },
+  "IPC:129": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:157"
+   ]
+  },
+  "IPC:130": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:158"
+   ]
+  },
+  "IPC:131": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:159"
+   ]
+  },
+  "IPC:132": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:160"
+   ]
+  },
+  "IPC:133": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:161"
+   ]
+  },
+  "IPC:134": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:162"
+   ]
+  },
+  "IPC:135": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:163"
+   ]
+  },
+  "IPC:136": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:164"
+   ]
+  },
+  "IPC:137": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:165"
+   ]
+  },
+  "IPC:138": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:166"
+   ]
+  },
+  "IPC:139": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:167"
+   ]
+  },
+  "IPC:14": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:140": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:168"
+   ]
+  },
+  "IPC:141": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:142": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:143": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:144": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:145": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:146": {
+   "relation": "merged",
+   "new": [
+    "BNS:191"
+   ]
+  },
+  "IPC:147": {
+   "relation": "merged",
+   "new": [
+    "BNS:191"
+   ]
+  },
+  "IPC:148": {
+   "relation": "merged",
+   "new": [
+    "BNS:191"
+   ]
+  },
+  "IPC:149": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:190"
+   ]
+  },
+  "IPC:150": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:151": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:152": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:195"
+   ]
+  },
+  "IPC:153": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:192"
+   ]
+  },
+  "IPC:153A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:196"
+   ]
+  },
+  "IPC:153AA": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:153B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:197"
+   ]
+  },
+  "IPC:154": {
+   "relation": "merged",
+   "new": [
+    "BNS:193"
+   ]
+  },
+  "IPC:155": {
+   "relation": "merged",
+   "new": [
+    "BNS:193"
+   ]
+  },
+  "IPC:156": {
+   "relation": "merged",
+   "new": [
+    "BNS:193"
+   ]
+  },
+  "IPC:157": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:158": {
+   "relation": "merged",
+   "new": [
+    "BNS:189"
+   ]
+  },
+  "IPC:159": {
+   "relation": "merged",
+   "new": [
+    "BNS:194"
+   ]
+  },
+  "IPC:160": {
+   "relation": "merged",
+   "new": [
+    "BNS:194"
+   ]
+  },
+  "IPC:166": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:198"
+   ]
+  },
+  "IPC:166A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:199"
+   ]
+  },
+  "IPC:166B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:200"
+   ]
+  },
+  "IPC:167": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:201"
+   ]
+  },
+  "IPC:168": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:202"
+   ]
+  },
+  "IPC:169": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:203"
+   ]
+  },
+  "IPC:17": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:170": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:204"
+   ]
+  },
+  "IPC:171": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:205"
+   ]
+  },
+  "IPC:171A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:169"
+   ]
+  },
+  "IPC:171B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:170"
+   ]
+  },
+  "IPC:171C": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:171"
+   ]
+  },
+  "IPC:171D": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:172"
+   ]
+  },
+  "IPC:171E": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:173"
+   ]
+  },
+  "IPC:171F": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:174"
+   ]
+  },
+  "IPC:171G": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:175"
+   ]
+  },
+  "IPC:171H": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:176"
+   ]
+  },
+  "IPC:171I": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:177"
+   ]
+  },
+  "IPC:172": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:206"
+   ]
+  },
+  "IPC:173": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:207"
+   ]
+  },
+  "IPC:174": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:208"
+   ]
+  },
+  "IPC:174A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:209"
+   ]
+  },
+  "IPC:175": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:210"
+   ]
+  },
+  "IPC:176": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:211"
+   ]
+  },
+  "IPC:177": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:212"
+   ]
+  },
+  "IPC:178": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:213"
+   ]
+  },
+  "IPC:179": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:214"
+   ]
+  },
+  "IPC:18": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:180": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:215"
+   ]
+  },
+  "IPC:181": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:216"
+   ]
+  },
+  "IPC:182": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:217"
+   ]
+  },
+  "IPC:183": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:218"
+   ]
+  },
+  "IPC:184": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:219"
+   ]
+  },
+  "IPC:185": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:220"
+   ]
+  },
+  "IPC:186": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:221"
+   ]
+  },
+  "IPC:187": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:222"
+   ]
+  },
+  "IPC:188": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:223"
+   ]
+  },
+  "IPC:189": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:224"
+   ]
+  },
+  "IPC:19": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:190": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:225"
+   ]
+  },
+  "IPC:191": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:227"
+   ]
+  },
+  "IPC:192": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:228"
+   ]
+  },
+  "IPC:193": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:229"
+   ]
+  },
+  "IPC:194": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:230"
+   ]
+  },
+  "IPC:195": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:231"
+   ]
+  },
+  "IPC:195A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:232"
+   ]
+  },
+  "IPC:196": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:233"
+   ]
+  },
+  "IPC:197": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:234"
+   ]
+  },
+  "IPC:198": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:235"
+   ]
+  },
+  "IPC:199": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:236"
+   ]
+  },
+  "IPC:2": {
+   "relation": "merged",
+   "new": [
+    "BNS:1"
+   ]
+  },
+  "IPC:20": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:200": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:237"
+   ]
+  },
+  "IPC:201": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:238"
+   ]
+  },
+  "IPC:202": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:239"
+   ]
+  },
+  "IPC:203": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:240"
+   ]
+  },
+  "IPC:204": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:241"
+   ]
+  },
+  "IPC:205": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:242"
+   ]
+  },
+  "IPC:206": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:243"
+   ]
+  },
+  "IPC:207": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:244"
+   ]
+  },
+  "IPC:208": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:245"
+   ]
+  },
+  "IPC:209": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:246"
+   ]
+  },
+  "IPC:21": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:210": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:247"
+   ]
+  },
+  "IPC:211": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:248"
+   ]
+  },
+  "IPC:212": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:249"
+   ]
+  },
+  "IPC:213": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:250"
+   ]
+  },
+  "IPC:214": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:251"
+   ]
+  },
+  "IPC:215": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:252"
+   ]
+  },
+  "IPC:216": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:253"
+   ]
+  },
+  "IPC:216A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:254"
+   ]
+  },
+  "IPC:217": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:255"
+   ]
+  },
+  "IPC:218": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:256"
+   ]
+  },
+  "IPC:219": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:257"
+   ]
+  },
+  "IPC:22": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:220": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:258"
+   ]
+  },
+  "IPC:221": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:259"
+   ]
+  },
+  "IPC:222": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:260"
+   ]
+  },
+  "IPC:223": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:261"
+   ]
+  },
+  "IPC:224": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:262"
+   ]
+  },
+  "IPC:225": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:263"
+   ]
+  },
+  "IPC:225A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:264"
+   ]
+  },
+  "IPC:225B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:265"
+   ]
+  },
+  "IPC:227": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:266"
+   ]
+  },
+  "IPC:228": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:267"
+   ]
+  },
+  "IPC:228A": {
+   "relation": "split",
+   "new": [
+    "BNS:72",
+    "BNS:73"
+   ]
+  },
+  "IPC:229": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:268"
+   ]
+  },
+  "IPC:229A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:269"
+   ]
+  },
+  "IPC:23": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:230": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:231": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:232": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:233": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:234": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:235": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:236": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:237": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:238": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:239": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:24": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:240": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:241": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:242": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:243": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:244": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:187"
+   ]
+  },
+  "IPC:245": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:188"
+   ]
+  },
+  "IPC:246": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:247": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:248": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:249": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:25": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:250": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:251": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:252": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:253": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:254": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:255": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:256": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:257": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:258": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:259": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:26": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:260": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:261": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:183"
+   ]
+  },
+  "IPC:262": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:184"
+   ]
+  },
+  "IPC:263": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:185"
+   ]
+  },
+  "IPC:263A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:186"
+   ]
+  },
+  "IPC:264": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:265": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:266": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:267": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:268": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:270"
+   ]
+  },
+  "IPC:269": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:271"
+   ]
+  },
+  "IPC:27": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:270": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:272"
+   ]
+  },
+  "IPC:271": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:273"
+   ]
+  },
+  "IPC:272": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:274"
+   ]
+  },
+  "IPC:273": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:275"
+   ]
+  },
+  "IPC:274": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:276"
+   ]
+  },
+  "IPC:275": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:277"
+   ]
+  },
+  "IPC:276": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:278"
+   ]
+  },
+  "IPC:277": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:279"
+   ]
+  },
+  "IPC:278": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:280"
+   ]
+  },
+  "IPC:279": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:281"
+   ]
+  },
+  "IPC:28": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:280": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:282"
+   ]
+  },
+  "IPC:281": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:283"
+   ]
+  },
+  "IPC:282": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:284"
+   ]
+  },
+  "IPC:283": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:285"
+   ]
+  },
+  "IPC:284": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:286"
+   ]
+  },
+  "IPC:285": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:287"
+   ]
+  },
+  "IPC:286": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:288"
+   ]
+  },
+  "IPC:287": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:289"
+   ]
+  },
+  "IPC:288": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:290"
+   ]
+  },
+  "IPC:289": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:291"
+   ]
+  },
+  "IPC:29": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:290": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:292"
+   ]
+  },
+  "IPC:291": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:293"
+   ]
+  },
+  "IPC:292": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:294"
+   ]
+  },
+  "IPC:293": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:295"
+   ]
+  },
+  "IPC:294": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:296"
+   ]
+  },
+  "IPC:294A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:297"
+   ]
+  },
+  "IPC:295": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:298"
+   ]
+  },
+  "IPC:295A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:299"
+   ]
+  },
+  "IPC:296": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:300"
+   ]
+  },
+  "IPC:297": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:301"
+   ]
+  },
+  "IPC:298": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:302"
+   ]
+  },
+  "IPC:299": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:100"
+   ]
+  },
+  "IPC:29A": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:3": {
+   "relation": "merged",
+   "new": [
+    "BNS:1"
+   ]
+  },
+  "IPC:30": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:300": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:101"
+   ]
+  },
+  "IPC:301": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:102"
+   ]
+  },
+  "IPC:302": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:103"
+   ]
+  },
+  "IPC:303": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:104"
+   ]
+  },
+  "IPC:304": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:105"
+   ]
+  },
+  "IPC:304A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:106"
+   ]
+  },
+  "IPC:304B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:80"
+   ]
+  },
+  "IPC:305": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:107"
+   ]
+  },
+  "IPC:306": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:108"
+   ]
+  },
+  "IPC:307": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:109"
+   ]
+  },
+  "IPC:308": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:110"
+   ]
+  },
+  "IPC:309": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:31": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:310": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:311": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:312": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:88"
+   ]
+  },
+  "IPC:313": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:89"
+   ]
+  },
+  "IPC:314": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:90"
+   ]
+  },
+  "IPC:315": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:91"
+   ]
+  },
+  "IPC:316": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:92"
+   ]
+  },
+  "IPC:317": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:93"
+   ]
+  },
+  "IPC:318": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:94"
+   ]
+  },
+  "IPC:319": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:114"
+   ]
+  },
+  "IPC:32": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:320": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:116"
+   ]
+  },
+  "IPC:321": {
+   "relation": "merged",
+   "new": [
+    "BNS:115"
+   ]
+  },
+  "IPC:322": {
+   "relation": "merged",
+   "new": [
+    "BNS:117"
+   ]
+  },
+  "IPC:323": {
+   "relation": "merged",
+   "new": [
+    "BNS:115"
+   ]
+  },
+  "IPC:324": {
+   "relation": "merged",
+   "new": [
+    "BNS:118"
+   ]
+  },
+  "IPC:325": {
+   "relation": "merged",
+   "new": [
+    "BNS:117"
+   ]
+  },
+  "IPC:326": {
+   "relation": "merged",
+   "new": [
+    "BNS:118"
+   ]
+  },
+  "IPC:326A": {
+   "relation": "merged",
+   "new": [
+    "BNS:124"
+   ]
+  },
+  "IPC:326B": {
+   "relation": "merged",
+   "new": [
+    "BNS:124"
+   ]
+  },
+  "IPC:327": {
+   "relation": "merged",
+   "new": [
+    "BNS:119"
+   ]
+  },
+  "IPC:328": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:123"
+   ]
+  },
+  "IPC:329": {
+   "relation": "merged",
+   "new": [
+    "BNS:119"
+   ]
+  },
+  "IPC:33": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:330": {
+   "relation": "merged",
+   "new": [
+    "BNS:120"
+   ]
+  },
+  "IPC:331": {
+   "relation": "merged",
+   "new": [
+    "BNS:120"
+   ]
+  },
+  "IPC:332": {
+   "relation": "merged",
+   "new": [
+    "BNS:121"
+   ]
+  },
+  "IPC:333": {
+   "relation": "merged",
+   "new": [
+    "BNS:121"
+   ]
+  },
+  "IPC:334": {
+   "relation": "merged",
+   "new": [
+    "BNS:122"
+   ]
+  },
+  "IPC:335": {
+   "relation": "merged",
+   "new": [
+    "BNS:122"
+   ]
+  },
+  "IPC:336": {
+   "relation": "merged",
+   "new": [
+    "BNS:125"
+   ]
+  },
+  "IPC:337": {
+   "relation": "merged",
+   "new": [
+    "BNS:125"
+   ]
+  },
+  "IPC:338": {
+   "relation": "merged",
+   "new": [
+    "BNS:125"
+   ]
+  },
+  "IPC:339": {
+   "relation": "merged",
+   "new": [
+    "BNS:126"
+   ]
+  },
+  "IPC:34": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:340": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:341": {
+   "relation": "merged",
+   "new": [
+    "BNS:126"
+   ]
+  },
+  "IPC:342": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:343": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:344": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:345": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:346": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:347": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:348": {
+   "relation": "merged",
+   "new": [
+    "BNS:127"
+   ]
+  },
+  "IPC:349": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:128"
+   ]
+  },
+  "IPC:35": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:350": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:129"
+   ]
+  },
+  "IPC:351": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:130"
+   ]
+  },
+  "IPC:352": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:131"
+   ]
+  },
+  "IPC:353": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:132"
+   ]
+  },
+  "IPC:354": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:74"
+   ]
+  },
+  "IPC:354A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:75"
+   ]
+  },
+  "IPC:354B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:76"
+   ]
+  },
+  "IPC:354C": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:77"
+   ]
+  },
+  "IPC:354D": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:78"
+   ]
+  },
+  "IPC:355": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:133"
+   ]
+  },
+  "IPC:356": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:134"
+   ]
+  },
+  "IPC:357": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:135"
+   ]
+  },
+  "IPC:358": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:136"
+   ]
+  },
+  "IPC:359": {
+   "relation": "merged",
+   "new": [
+    "BNS:137"
+   ]
+  },
+  "IPC:36": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:360": {
+   "relation": "merged",
+   "new": [
+    "BNS:137"
+   ]
+  },
+  "IPC:361": {
+   "relation": "merged",
+   "new": [
+    "BNS:137"
+   ]
+  },
+  "IPC:362": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:138"
+   ]
+  },
+  "IPC:363": {
+   "relation": "merged",
+   "new": [
+    "BNS:137"
+   ]
+  },
+  "IPC:363A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:139"
+   ]
+  },
+  "IPC:364": {
+   "relation": "merged",
+   "new": [
+    "BNS:140"
+   ]
+  },
+  "IPC:364A": {
+   "relation": "merged",
+   "new": [
+    "BNS:140"
+   ]
+  },
+  "IPC:365": {
+   "relation": "merged",
+   "new": [
+    "BNS:140"
+   ]
+  },
+  "IPC:366": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:87"
+   ]
+  },
+  "IPC:366A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:96"
+   ]
+  },
+  "IPC:366B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:141"
+   ]
+  },
+  "IPC:367": {
+   "relation": "merged",
+   "new": [
+    "BNS:140"
+   ]
+  },
+  "IPC:368": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:142"
+   ]
+  },
+  "IPC:369": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:97"
+   ]
+  },
+  "IPC:37": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:370": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:143"
+   ]
+  },
+  "IPC:370A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:144"
+   ]
+  },
+  "IPC:371": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:145"
+   ]
+  },
+  "IPC:372": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:98"
+   ]
+  },
+  "IPC:373": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:99"
+   ]
+  },
+  "IPC:374": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:146"
+   ]
+  },
+  "IPC:375": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:63"
+   ]
+  },
+  "IPC:376": {
+   "relation": "split",
+   "new": [
+    "BNS:64",
+    "BNS:65"
+   ]
+  },
+  "IPC:376A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:66"
+   ]
+  },
+  "IPC:376AB": {
+   "relation": "merged",
+   "new": [
+    "BNS:65"
+   ]
+  },
+  "IPC:376B": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:67"
+   ]
+  },
+  "IPC:376C": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:68"
+   ]
+  },
+  "IPC:376D": {
+   "relation": "merged",
+   "new": [
+    "BNS:70"
+   ]
+  },
+  "IPC:376DA": {
+   "relation": "merged",
+   "new": [
+    "BNS:70"
+   ]
+  },
+  "IPC:376DB": {
+   "relation": "merged",
+   "new": [
+    "BNS:70"
+   ]
+  },
+  "IPC:376E": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:71"
+   ]
+  },
+  "IPC:377": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:378": {
+   "relation": "merged",
+   "new": [
+    "BNS:303"
+   ]
+  },
+  "IPC:379": {
+   "relation": "merged",
+   "new": [
+    "BNS:303"
+   ]
+  },
+  "IPC:38": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:380": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:305"
+   ]
+  },
+  "IPC:381": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:306"
+   ]
+  },
+  "IPC:382": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:307"
+   ]
+  },
+  "IPC:383": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:384": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:385": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:386": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:387": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:388": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:389": {
+   "relation": "merged",
+   "new": [
+    "BNS:308"
+   ]
+  },
+  "IPC:39": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:390": {
+   "relation": "merged",
+   "new": [
+    "BNS:309"
+   ]
+  },
+  "IPC:391": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:392": {
+   "relation": "merged",
+   "new": [
+    "BNS:309"
+   ]
+  },
+  "IPC:393": {
+   "relation": "merged",
+   "new": [
+    "BNS:309"
+   ]
+  },
+  "IPC:394": {
+   "relation": "merged",
+   "new": [
+    "BNS:309"
+   ]
+  },
+  "IPC:395": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:396": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:397": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:311"
+   ]
+  },
+  "IPC:398": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:312"
+   ]
+  },
+  "IPC:399": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:4": {
+   "relation": "merged",
+   "new": [
+    "BNS:1"
+   ]
+  },
+  "IPC:40": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:400": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:401": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:313"
+   ]
+  },
+  "IPC:402": {
+   "relation": "merged",
+   "new": [
+    "BNS:310"
+   ]
+  },
+  "IPC:403": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:314"
+   ]
+  },
+  "IPC:404": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:315"
+   ]
+  },
+  "IPC:405": {
+   "relation": "merged",
+   "new": [
+    "BNS:316"
+   ]
+  },
+  "IPC:406": {
+   "relation": "merged",
+   "new": [
+    "BNS:316"
+   ]
+  },
+  "IPC:407": {
+   "relation": "merged",
+   "new": [
+    "BNS:316"
+   ]
+  },
+  "IPC:408": {
+   "relation": "merged",
+   "new": [
+    "BNS:316"
+   ]
+  },
+  "IPC:409": {
+   "relation": "merged",
+   "new": [
+    "BNS:316"
+   ]
+  },
+  "IPC:41": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:410": {
+   "relation": "merged",
+   "new": [
+    "BNS:317"
+   ]
+  },
+  "IPC:411": {
+   "relation": "merged",
+   "new": [
+    "BNS:317"
+   ]
+  },
+  "IPC:412": {
+   "relation": "merged",
+   "new": [
+    "BNS:317"
+   ]
+  },
+  "IPC:413": {
+   "relation": "merged",
+   "new": [
+    "BNS:317"
+   ]
+  },
+  "IPC:414": {
+   "relation": "merged",
+   "new": [
+    "BNS:317"
+   ]
+  },
+  "IPC:415": {
+   "relation": "merged",
+   "new": [
+    "BNS:318"
+   ]
+  },
+  "IPC:416": {
+   "relation": "merged",
+   "new": [
+    "BNS:319"
+   ]
+  },
+  "IPC:417": {
+   "relation": "merged",
+   "new": [
+    "BNS:318"
+   ]
+  },
+  "IPC:418": {
+   "relation": "merged",
+   "new": [
+    "BNS:318"
+   ]
+  },
+  "IPC:419": {
+   "relation": "merged",
+   "new": [
+    "BNS:319"
+   ]
+  },
+  "IPC:42": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:420": {
+   "relation": "merged",
+   "new": [
+    "BNS:318"
+   ]
+  },
+  "IPC:421": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:320"
+   ]
+  },
+  "IPC:422": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:321"
+   ]
+  },
+  "IPC:423": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:322"
+   ]
+  },
+  "IPC:424": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:323"
+   ]
+  },
+  "IPC:425": {
+   "relation": "merged",
+   "new": [
+    "BNS:324"
+   ]
+  },
+  "IPC:426": {
+   "relation": "merged",
+   "new": [
+    "BNS:324"
+   ]
+  },
+  "IPC:427": {
+   "relation": "merged",
+   "new": [
+    "BNS:324"
+   ]
+  },
+  "IPC:428": {
+   "relation": "merged",
+   "new": [
+    "BNS:325"
+   ]
+  },
+  "IPC:429": {
+   "relation": "merged",
+   "new": [
+    "BNS:325"
+   ]
+  },
+  "IPC:43": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:430": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:431": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:432": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:433": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:434": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:435": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:436": {
+   "relation": "merged",
+   "new": [
+    "BNS:326"
+   ]
+  },
+  "IPC:437": {
+   "relation": "merged",
+   "new": [
+    "BNS:327"
+   ]
+  },
+  "IPC:438": {
+   "relation": "merged",
+   "new": [
+    "BNS:327"
+   ]
+  },
+  "IPC:439": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:328"
+   ]
+  },
+  "IPC:44": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:440": {
+   "relation": "merged",
+   "new": [
+    "BNS:324"
+   ]
+  },
+  "IPC:441": {
+   "relation": "merged",
+   "new": [
+    "BNS:329"
+   ]
+  },
+  "IPC:442": {
+   "relation": "merged",
+   "new": [
+    "BNS:329"
+   ]
+  },
+  "IPC:443": {
+   "relation": "merged",
+   "new": [
+    "BNS:330"
+   ]
+  },
+  "IPC:444": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:445": {
+   "relation": "merged",
+   "new": [
+    "BNS:330"
+   ]
+  },
+  "IPC:446": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:447": {
+   "relation": "merged",
+   "new": [
+    "BNS:329"
+   ]
+  },
+  "IPC:448": {
+   "relation": "merged",
+   "new": [
+    "BNS:329"
+   ]
+  },
+  "IPC:449": {
+   "relation": "merged",
+   "new": [
+    "BNS:332"
+   ]
+  },
+  "IPC:45": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:450": {
+   "relation": "merged",
+   "new": [
+    "BNS:332"
+   ]
+  },
+  "IPC:451": {
+   "relation": "merged",
+   "new": [
+    "BNS:332"
+   ]
+  },
+  "IPC:452": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:333"
+   ]
+  },
+  "IPC:453": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:454": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:455": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:456": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:457": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:458": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:459": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:46": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:460": {
+   "relation": "merged",
+   "new": [
+    "BNS:331"
+   ]
+  },
+  "IPC:461": {
+   "relation": "merged",
+   "new": [
+    "BNS:334"
+   ]
+  },
+  "IPC:462": {
+   "relation": "merged",
+   "new": [
+    "BNS:334"
+   ]
+  },
+  "IPC:463": {
+   "relation": "merged",
+   "new": [
+    "BNS:336"
+   ]
+  },
+  "IPC:464": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:335"
+   ]
+  },
+  "IPC:465": {
+   "relation": "merged",
+   "new": [
+    "BNS:336"
+   ]
+  },
+  "IPC:466": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:337"
+   ]
+  },
+  "IPC:467": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:338"
+   ]
+  },
+  "IPC:468": {
+   "relation": "merged",
+   "new": [
+    "BNS:336"
+   ]
+  },
+  "IPC:469": {
+   "relation": "merged",
+   "new": [
+    "BNS:336"
+   ]
+  },
+  "IPC:47": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:470": {
+   "relation": "merged",
+   "new": [
+    "BNS:340"
+   ]
+  },
+  "IPC:471": {
+   "relation": "merged",
+   "new": [
+    "BNS:340"
+   ]
+  },
+  "IPC:472": {
+   "relation": "merged",
+   "new": [
+    "BNS:341"
+   ]
+  },
+  "IPC:473": {
+   "relation": "merged",
+   "new": [
+    "BNS:341"
+   ]
+  },
+  "IPC:474": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:339"
+   ]
+  },
+  "IPC:475": {
+   "relation": "merged",
+   "new": [
+    "BNS:342"
+   ]
+  },
+  "IPC:476": {
+   "relation": "merged",
+   "new": [
+    "BNS:342"
+   ]
+  },
+  "IPC:477": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:343"
+   ]
+  },
+  "IPC:477A": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:344"
+   ]
+  },
+  "IPC:479": {
+   "relation": "merged",
+   "new": [
+    "BNS:345"
+   ]
+  },
+  "IPC:48": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:481": {
+   "relation": "merged",
+   "new": [
+    "BNS:345"
+   ]
+  },
+  "IPC:482": {
+   "relation": "merged",
+   "new": [
+    "BNS:345"
+   ]
+  },
+  "IPC:483": {
+   "relation": "merged",
+   "new": [
+    "BNS:347"
+   ]
+  },
+  "IPC:484": {
+   "relation": "merged",
+   "new": [
+    "BNS:347"
+   ]
+  },
+  "IPC:485": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:348"
+   ]
+  },
+  "IPC:486": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:349"
+   ]
+  },
+  "IPC:487": {
+   "relation": "merged",
+   "new": [
+    "BNS:350"
+   ]
+  },
+  "IPC:488": {
+   "relation": "merged",
+   "new": [
+    "BNS:350"
+   ]
+  },
+  "IPC:489": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:346"
+   ]
+  },
+  "IPC:489A": {
+   "relation": "merged",
+   "new": [
+    "BNS:178"
+   ]
+  },
+  "IPC:489B": {
+   "relation": "merged",
+   "new": [
+    "BNS:179"
+   ]
+  },
+  "IPC:489C": {
+   "relation": "merged",
+   "new": [
+    "BNS:180"
+   ]
+  },
+  "IPC:489D": {
+   "relation": "merged",
+   "new": [
+    "BNS:181"
+   ]
+  },
+  "IPC:489E": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:182"
+   ]
+  },
+  "IPC:49": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:491": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:357"
+   ]
+  },
+  "IPC:493": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:81"
+   ]
+  },
+  "IPC:494": {
+   "relation": "merged",
+   "new": [
+    "BNS:82"
+   ]
+  },
+  "IPC:495": {
+   "relation": "merged",
+   "new": [
+    "BNS:82"
+   ]
+  },
+  "IPC:496": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:83"
+   ]
+  },
+  "IPC:497": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:498": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:84"
+   ]
+  },
+  "IPC:498A": {
+   "relation": "split",
+   "new": [
+    "BNS:85",
+    "BNS:86"
+   ]
+  },
+  "IPC:499": {
+   "relation": "merged",
+   "new": [
+    "BNS:356"
+   ]
+  },
+  "IPC:5": {
+   "relation": "merged",
+   "new": [
+    "BNS:1"
+   ]
+  },
+  "IPC:50": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:500": {
+   "relation": "merged",
+   "new": [
+    "BNS:356"
+   ]
+  },
+  "IPC:501": {
+   "relation": "merged",
+   "new": [
+    "BNS:356"
+   ]
+  },
+  "IPC:502": {
+   "relation": "merged",
+   "new": [
+    "BNS:356"
+   ]
+  },
+  "IPC:503": {
+   "relation": "merged",
+   "new": [
+    "BNS:351"
+   ]
+  },
+  "IPC:504": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:352"
+   ]
+  },
+  "IPC:505": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:353"
+   ]
+  },
+  "IPC:506": {
+   "relation": "merged",
+   "new": [
+    "BNS:351"
+   ]
+  },
+  "IPC:507": {
+   "relation": "merged",
+   "new": [
+    "BNS:351"
+   ]
+  },
+  "IPC:508": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:354"
+   ]
+  },
+  "IPC:509": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:79"
+   ]
+  },
+  "IPC:51": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:510": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:355"
+   ]
+  },
+  "IPC:511": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:62"
+   ]
+  },
+  "IPC:52": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:52A": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:53": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:4"
+   ]
+  },
+  "IPC:53A": {
+   "relation": "omitted",
+   "new": []
+  },
+  "IPC:54": {
+   "relation": "merged",
+   "new": [
+    "BNS:5"
+   ]
+  },
+  "IPC:55": {
+   "relation": "merged",
+   "new": [
+    "BNS:5"
+   ]
+  },
+  "IPC:55A": {
+   "relation": "merged",
+   "new": [
+    "BNS:5"
+   ]
+  },
+  "IPC:57": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:6"
+   ]
+  },
+  "IPC:6": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:60": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:7"
+   ]
+  },
+  "IPC:63": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:64": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:65": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:66": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:67": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:68": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:69": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:7": {
+   "relation": "merged",
+   "new": [
+    "BNS:3"
+   ]
+  },
+  "IPC:70": {
+   "relation": "merged",
+   "new": [
+    "BNS:8"
+   ]
+  },
+  "IPC:71": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:9"
+   ]
+  },
+  "IPC:72": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:10"
+   ]
+  },
+  "IPC:73": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:11"
+   ]
+  },
+  "IPC:74": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:12"
+   ]
+  },
+  "IPC:75": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:13"
+   ]
+  },
+  "IPC:76": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:14"
+   ]
+  },
+  "IPC:77": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:15"
+   ]
+  },
+  "IPC:78": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:16"
+   ]
+  },
+  "IPC:79": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:17"
+   ]
+  },
+  "IPC:8": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:80": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:18"
+   ]
+  },
+  "IPC:81": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:19"
+   ]
+  },
+  "IPC:82": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:20"
+   ]
+  },
+  "IPC:83": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:21"
+   ]
+  },
+  "IPC:84": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:22"
+   ]
+  },
+  "IPC:85": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:23"
+   ]
+  },
+  "IPC:86": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:24"
+   ]
+  },
+  "IPC:87": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:25"
+   ]
+  },
+  "IPC:88": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:26"
+   ]
+  },
+  "IPC:89": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:27"
+   ]
+  },
+  "IPC:9": {
+   "relation": "merged",
+   "new": [
+    "BNS:2"
+   ]
+  },
+  "IPC:90": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:28"
+   ]
+  },
+  "IPC:91": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:29"
+   ]
+  },
+  "IPC:92": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:30"
+   ]
+  },
+  "IPC:93": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:31"
+   ]
+  },
+  "IPC:94": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:32"
+   ]
+  },
+  "IPC:95": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:33"
+   ]
+  },
+  "IPC:96": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:34"
+   ]
+  },
+  "IPC:97": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:35"
+   ]
+  },
+  "IPC:98": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:36"
+   ]
+  },
+  "IPC:99": {
+   "relation": "equivalent",
+   "new": [
+    "BNS:37"
+   ]
+  }
+ },
+ "sections": {
+  "BNS": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167",
+   "168",
+   "169",
+   "170",
+   "171",
+   "172",
+   "173",
+   "174",
+   "175",
+   "176",
+   "177",
+   "178",
+   "179",
+   "180",
+   "181",
+   "182",
+   "183",
+   "184",
+   "185",
+   "186",
+   "187",
+   "188",
+   "189",
+   "190",
+   "191",
+   "192",
+   "193",
+   "194",
+   "195",
+   "196",
+   "197",
+   "198",
+   "199",
+   "200",
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "206",
+   "207",
+   "208",
+   "209",
+   "210",
+   "211",
+   "212",
+   "213",
+   "214",
+   "215",
+   "216",
+   "217",
+   "218",
+   "219",
+   "220",
+   "221",
+   "222",
+   "223",
+   "224",
+   "225",
+   "226",
+   "227",
+   "228",
+   "229",
+   "230",
+   "231",
+   "232",
+   "233",
+   "234",
+   "235",
+   "236",
+   "237",
+   "238",
+   "239",
+   "240",
+   "241",
+   "242",
+   "243",
+   "244",
+   "245",
+   "246",
+   "247",
+   "248",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254",
+   "255",
+   "256",
+   "257",
+   "258",
+   "259",
+   "260",
+   "261",
+   "262",
+   "263",
+   "264",
+   "265",
+   "266",
+   "267",
+   "268",
+   "269",
+   "270",
+   "271",
+   "272",
+   "273",
+   "274",
+   "275",
+   "276",
+   "277",
+   "278",
+   "279",
+   "280",
+   "281",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
+   "292",
+   "293",
+   "294",
+   "295",
+   "296",
+   "297",
+   "298",
+   "299",
+   "300",
+   "301",
+   "302",
+   "303",
+   "304",
+   "305",
+   "306",
+   "307",
+   "308",
+   "309",
+   "310",
+   "311",
+   "312",
+   "313",
+   "314",
+   "315",
+   "316",
+   "317",
+   "318",
+   "319",
+   "320",
+   "321",
+   "322",
+   "323",
+   "324",
+   "325",
+   "326",
+   "327",
+   "328",
+   "329",
+   "330",
+   "331",
+   "332",
+   "333",
+   "334",
+   "335",
+   "336",
+   "337",
+   "338",
+   "339",
+   "340",
+   "341",
+   "342",
+   "343",
+   "344",
+   "345",
+   "346",
+   "347",
+   "348",
+   "349",
+   "350",
+   "351",
+   "352",
+   "353",
+   "354",
+   "355",
+   "356",
+   "357",
+   "358"
+  ],
+  "BNSS": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167",
+   "168",
+   "169",
+   "170",
+   "171",
+   "172",
+   "173",
+   "174",
+   "175",
+   "176",
+   "177",
+   "178",
+   "179",
+   "180",
+   "181",
+   "182",
+   "183",
+   "184",
+   "185",
+   "186",
+   "187",
+   "188",
+   "189",
+   "190",
+   "191",
+   "192",
+   "193",
+   "194",
+   "195",
+   "196",
+   "197",
+   "198",
+   "199",
+   "200",
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "206",
+   "207",
+   "208",
+   "209",
+   "210",
+   "211",
+   "212",
+   "213",
+   "214",
+   "215",
+   "216",
+   "217",
+   "218",
+   "219",
+   "220",
+   "221",
+   "222",
+   "223",
+   "224",
+   "225",
+   "226",
+   "227",
+   "228",
+   "229",
+   "230",
+   "231",
+   "232",
+   "233",
+   "234",
+   "235",
+   "236",
+   "237",
+   "238",
+   "239",
+   "240",
+   "241",
+   "242",
+   "243",
+   "244",
+   "245",
+   "246",
+   "247",
+   "248",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254",
+   "255",
+   "256",
+   "257",
+   "258",
+   "259",
+   "260",
+   "261",
+   "262",
+   "263",
+   "264",
+   "265",
+   "266",
+   "267",
+   "268",
+   "269",
+   "270",
+   "271",
+   "272",
+   "273",
+   "274",
+   "275",
+   "276",
+   "277",
+   "278",
+   "279",
+   "280",
+   "281",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
+   "292",
+   "293",
+   "294",
+   "295",
+   "296",
+   "297",
+   "298",
+   "299",
+   "300",
+   "301",
+   "302",
+   "303",
+   "304",
+   "305",
+   "306",
+   "307",
+   "308",
+   "309",
+   "310",
+   "311",
+   "312",
+   "313",
+   "314",
+   "315",
+   "316",
+   "317",
+   "318",
+   "319",
+   "320",
+   "321",
+   "322",
+   "323",
+   "324",
+   "325",
+   "326",
+   "327",
+   "328",
+   "329",
+   "330",
+   "331",
+   "332",
+   "333",
+   "334",
+   "335",
+   "336",
+   "337",
+   "338",
+   "339",
+   "340",
+   "341",
+   "342",
+   "343",
+   "344",
+   "345",
+   "346",
+   "347",
+   "348",
+   "349",
+   "350",
+   "351",
+   "352",
+   "353",
+   "354",
+   "355",
+   "356",
+   "357",
+   "358",
+   "359",
+   "360",
+   "361",
+   "362",
+   "363",
+   "364",
+   "365",
+   "366",
+   "367",
+   "368",
+   "369",
+   "370",
+   "371",
+   "372",
+   "373",
+   "374",
+   "375",
+   "376",
+   "377",
+   "378",
+   "379",
+   "380",
+   "381",
+   "382",
+   "383",
+   "384",
+   "385",
+   "386",
+   "387",
+   "388",
+   "389",
+   "390",
+   "391",
+   "392",
+   "393",
+   "394",
+   "395",
+   "396",
+   "397",
+   "398",
+   "399",
+   "400",
+   "401",
+   "402",
+   "403",
+   "404",
+   "405",
+   "406",
+   "407",
+   "408",
+   "409",
+   "410",
+   "411",
+   "412",
+   "413",
+   "414",
+   "415",
+   "416",
+   "417",
+   "418",
+   "419",
+   "420",
+   "421",
+   "422",
+   "423",
+   "424",
+   "425",
+   "426",
+   "427",
+   "428",
+   "429",
+   "430",
+   "431",
+   "432",
+   "433",
+   "434",
+   "435",
+   "436",
+   "437",
+   "438",
+   "439",
+   "440",
+   "441",
+   "442",
+   "443",
+   "444",
+   "445",
+   "446",
+   "447",
+   "448",
+   "449",
+   "450",
+   "451",
+   "452",
+   "453",
+   "454",
+   "455",
+   "456",
+   "457",
+   "458",
+   "459",
+   "460",
+   "461",
+   "462",
+   "463",
+   "464",
+   "465",
+   "466",
+   "467",
+   "468",
+   "469",
+   "470",
+   "471",
+   "472",
+   "473",
+   "474",
+   "475",
+   "476",
+   "477",
+   "478",
+   "479",
+   "480",
+   "481",
+   "482",
+   "483",
+   "484",
+   "485",
+   "486",
+   "487",
+   "488",
+   "489",
+   "490",
+   "491",
+   "492",
+   "493",
+   "494",
+   "495",
+   "496",
+   "497",
+   "498",
+   "499",
+   "500",
+   "501",
+   "502",
+   "503",
+   "504",
+   "505",
+   "506",
+   "507",
+   "508",
+   "509",
+   "510",
+   "511",
+   "512",
+   "513",
+   "514",
+   "515",
+   "516",
+   "517",
+   "518",
+   "519",
+   "520",
+   "521",
+   "522",
+   "523",
+   "524",
+   "525",
+   "526",
+   "527",
+   "528",
+   "529",
+   "530",
+   "531"
+  ],
+  "BSA": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167",
+   "168",
+   "169",
+   "170"
+  ],
+  "CRPC": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "25A",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "41A",
+   "41B",
+   "41C",
+   "41D",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "50A",
+   "51",
+   "52",
+   "53",
+   "53A",
+   "54",
+   "54A",
+   "55",
+   "55A",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "60A",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "105A",
+   "105B",
+   "105C",
+   "105D",
+   "105E",
+   "105F",
+   "105G",
+   "105H",
+   "105I",
+   "105J",
+   "105K",
+   "105L",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "164A",
+   "165",
+   "166",
+   "166A",
+   "166B",
+   "167",
+   "168",
+   "169",
+   "170",
+   "171",
+   "172",
+   "173",
+   "174",
+   "175",
+   "176",
+   "177",
+   "178",
+   "179",
+   "180",
+   "181",
+   "182",
+   "183",
+   "184",
+   "185",
+   "186",
+   "187",
+   "188",
+   "189",
+   "190",
+   "191",
+   "192",
+   "193",
+   "194",
+   "195",
+   "195A",
+   "196",
+   "197",
+   "198",
+   "198A",
+   "198B",
+   "199",
+   "200",
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "206",
+   "207",
+   "208",
+   "209",
+   "210",
+   "211",
+   "212",
+   "213",
+   "214",
+   "215",
+   "216",
+   "217",
+   "218",
+   "219",
+   "220",
+   "221",
+   "222",
+   "223",
+   "224",
+   "225",
+   "226",
+   "227",
+   "228",
+   "229",
+   "230",
+   "231",
+   "232",
+   "233",
+   "234",
+   "235",
+   "236",
+   "237",
+   "238",
+   "239",
+   "240",
+   "241",
+   "242",
+   "243",
+   "244",
+   "245",
+   "246",
+   "247",
+   "248",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254",
+   "255",
+   "256",
+   "257",
+   "258",
+   "259",
+   "260",
+   "261",
+   "262",
+   "263",
+   "264",
+   "265",
+   "265A",
+   "265B",
+   "265C",
+   "265D",
+   "265E",
+   "265F",
+   "265G",
+   "265H",
+   "265I",
+   "265J",
+   "265K",
+   "265L",
+   "266",
+   "267",
+   "268",
+   "269",
+   "270",
+   "271",
+   "272",
+   "273",
+   "274",
+   "275",
+   "276",
+   "277",
+   "278",
+   "279",
+   "280",
+   "281",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
+   "291A",
+   "292",
+   "293",
+   "294",
+   "295",
+   "296",
+   "297",
+   "298",
+   "299",
+   "300",
+   "301",
+   "302",
+   "303",
+   "304",
+   "305",
+   "306",
+   "307",
+   "308",
+   "309",
+   "310",
+   "311",
+   "311A",
+   "312",
+   "313",
+   "314",
+   "315",
+   "316",
+   "317",
+   "318",
+   "319",
+   "320",
+   "321",
+   "322",
+   "323",
+   "324",
+   "325",
+   "326",
+   "327",
+   "328",
+   "329",
+   "330",
+   "331",
+   "332",
+   "333",
+   "334",
+   "335",
+   "336",
+   "337",
+   "338",
+   "339",
+   "340",
+   "341",
+   "342",
+   "343",
+   "344",
+   "345",
+   "346",
+   "347",
+   "348",
+   "349",
+   "350",
+   "351",
+   "352",
+   "353",
+   "354",
+   "355",
+   "356",
+   "357",
+   "357A",
+   "357B",
+   "357C",
+   "358",
+   "359",
+   "360",
+   "361",
+   "362",
+   "363",
+   "364",
+   "365",
+   "366",
+   "367",
+   "368",
+   "369",
+   "370",
+   "371",
+   "372",
+   "373",
+   "374",
+   "375",
+   "376",
+   "377",
+   "378",
+   "379",
+   "380",
+   "381",
+   "382",
+   "383",
+   "384",
+   "385",
+   "386",
+   "387",
+   "388",
+   "389",
+   "390",
+   "391",
+   "392",
+   "393",
+   "394",
+   "395",
+   "396",
+   "397",
+   "398",
+   "399",
+   "400",
+   "401",
+   "402",
+   "403",
+   "404",
+   "405",
+   "406",
+   "407",
+   "408",
+   "409",
+   "410",
+   "411",
+   "412",
+   "413",
+   "414",
+   "415",
+   "416",
+   "417",
+   "418",
+   "419",
+   "420",
+   "421",
+   "422",
+   "423",
+   "424",
+   "425",
+   "426",
+   "427",
+   "428",
+   "429",
+   "430",
+   "431",
+   "432",
+   "433",
+   "433A",
+   "434",
+   "435",
+   "436",
+   "436A",
+   "437",
+   "437A",
+   "438",
+   "439",
+   "440",
+   "441",
+   "441A",
+   "442",
+   "443",
+   "444",
+   "445",
+   "446",
+   "446A",
+   "447",
+   "448",
+   "449",
+   "450",
+   "451",
+   "452",
+   "453",
+   "454",
+   "455",
+   "456",
+   "457",
+   "458",
+   "459",
+   "460",
+   "461",
+   "462",
+   "463",
+   "464",
+   "465",
+   "466",
+   "467",
+   "468",
+   "469",
+   "470",
+   "471",
+   "472",
+   "473",
+   "474",
+   "475",
+   "476",
+   "477",
+   "478",
+   "479",
+   "480",
+   "481",
+   "482",
+   "483",
+   "484"
+  ],
+  "IEA": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "22A",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "45A",
+   "46",
+   "47",
+   "47A",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "53A",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "65A",
+   "65B",
+   "66",
+   "67",
+   "67A",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "73A",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "81A",
+   "82",
+   "83",
+   "84",
+   "85",
+   "85A",
+   "85B",
+   "85C",
+   "86",
+   "87",
+   "88",
+   "88A",
+   "89",
+   "90",
+   "90A",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "111A",
+   "112",
+   "113",
+   "113A",
+   "113B",
+   "114",
+   "114A",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167"
+  ],
+  "IPC": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "29A",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "52A",
+   "53",
+   "53A",
+   "54",
+   "55",
+   "55A",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "108A",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "120A",
+   "120B",
+   "121",
+   "121A",
+   "122",
+   "123",
+   "124",
+   "124A",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "138",
+   "138A",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "150",
+   "151",
+   "152",
+   "153",
+   "153A",
+   "153AA",
+   "153B",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "165A",
+   "166",
+   "166A",
+   "166B",
+   "167",
+   "168",
+   "169",
+   "170",
+   "171",
+   "171A",
+   "171B",
+   "171C",
+   "171D",
+   "171E",
+   "171F",
+   "171G",
+   "171H",
+   "171I",
+   "172",
+   "173",
+   "174",
+   "174A",
+   "175",
+   "176",
+   "177",
+   "178",
+   "179",
+   "180",
+   "181",
+   "182",
+   "183",
+   "184",
+   "185",
+   "186",
+   "187",
+   "188",
+   "189",
+   "190",
+   "191",
+   "192",
+   "193",
+   "194",
+   "195",
+   "195A",
+   "196",
+   "197",
+   "198",
+   "199",
+   "200",
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "206",
+   "207",
+   "208",
+   "209",
+   "210",
+   "211",
+   "212",
+   "213",
+   "214",
+   "215",
+   "216",
+   "216A",
+   "216B",
+   "217",
+   "218",
+   "219",
+   "220",
+   "221",
+   "222",
+   "223",
+   "224",
+   "225",
+   "225A",
+   "225B",
+   "226",
+   "227",
+   "228",
+   "228A",
+   "229",
+   "229A",
+   "230",
+   "231",
+   "232",
+   "233",
+   "234",
+   "235",
+   "236",
+   "237",
+   "238",
+   "239",
+   "240",
+   "241",
+   "242",
+   "243",
+   "244",
+   "245",
+   "246",
+   "247",
+   "248",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254",
+   "255",
+   "256",
+   "257",
+   "258",
+   "259",
+   "260",
+   "261",
+   "262",
+   "263",
+   "263A",
+   "264",
+   "265",
+   "266",
+   "267",
+   "268",
+   "269",
+   "270",
+   "271",
+   "272",
+   "273",
+   "274",
+   "275",
+   "276",
+   "277",
+   "278",
+   "279",
+   "280",
+   "281",
+   "282",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "290",
+   "291",
+   "292",
+   "293",
+   "294",
+   "294A",
+   "295",
+   "295A",
+   "296",
+   "297",
+   "298",
+   "299",
+   "300",
+   "301",
+   "302",
+   "303",
+   "304",
+   "304A",
+   "304B",
+   "305",
+   "306",
+   "307",
+   "308",
+   "309",
+   "310",
+   "311",
+   "312",
+   "313",
+   "314",
+   "315",
+   "316",
+   "317",
+   "318",
+   "319",
+   "320",
+   "321",
+   "322",
+   "323",
+   "324",
+   "325",
+   "326",
+   "326A",
+   "326B",
+   "327",
+   "328",
+   "329",
+   "330",
+   "331",
+   "332",
+   "333",
+   "334",
+   "335",
+   "336",
+   "337",
+   "338",
+   "339",
+   "340",
+   "341",
+   "342",
+   "343",
+   "344",
+   "345",
+   "346",
+   "347",
+   "348",
+   "349",
+   "350",
+   "351",
+   "352",
+   "353",
+   "354",
+   "354A",
+   "354B",
+   "354C",
+   "354D",
+   "355",
+   "356",
+   "357",
+   "358",
+   "359",
+   "360",
+   "361",
+   "362",
+   "363",
+   "363A",
+   "364",
+   "364A",
+   "365",
+   "366",
+   "366A",
+   "366B",
+   "367",
+   "368",
+   "369",
+   "370",
+   "370A",
+   "371",
+   "372",
+   "373",
+   "374",
+   "375",
+   "376",
+   "376A",
+   "376AB",
+   "376B",
+   "376C",
+   "376D",
+   "376DA",
+   "376DB",
+   "376E",
+   "377",
+   "378",
+   "379",
+   "380",
+   "381",
+   "382",
+   "383",
+   "384",
+   "385",
+   "386",
+   "387",
+   "388",
+   "389",
+   "390",
+   "391",
+   "392",
+   "393",
+   "394",
+   "395",
+   "396",
+   "397",
+   "398",
+   "399",
+   "400",
+   "401",
+   "402",
+   "403",
+   "404",
+   "405",
+   "406",
+   "407",
+   "408",
+   "409",
+   "410",
+   "411",
+   "412",
+   "413",
+   "414",
+   "415",
+   "416",
+   "417",
+   "418",
+   "419",
+   "420",
+   "421",
+   "422",
+   "423",
+   "424",
+   "425",
+   "426",
+   "427",
+   "428",
+   "429",
+   "430",
+   "431",
+   "432",
+   "433",
+   "434",
+   "435",
+   "436",
+   "437",
+   "438",
+   "439",
+   "440",
+   "441",
+   "442",
+   "443",
+   "444",
+   "445",
+   "446",
+   "447",
+   "448",
+   "449",
+   "450",
+   "451",
+   "452",
+   "453",
+   "454",
+   "455",
+   "456",
+   "457",
+   "458",
+   "459",
+   "460",
+   "461",
+   "462",
+   "463",
+   "464",
+   "465",
+   "466",
+   "467",
+   "468",
+   "469",
+   "470",
+   "471",
+   "472",
+   "473",
+   "474",
+   "475",
+   "476",
+   "477",
+   "477A",
+   "478",
+   "479",
+   "480",
+   "481",
+   "482",
+   "483",
+   "484",
+   "485",
+   "486",
+   "487",
+   "488",
+   "489",
+   "489A",
+   "489B",
+   "489C",
+   "489D",
+   "489E",
+   "490",
+   "491",
+   "492",
+   "493",
+   "494",
+   "495",
+   "496",
+   "497",
+   "498",
+   "498A",
+   "499",
+   "500",
+   "501",
+   "502",
+   "503",
+   "504",
+   "505",
+   "506",
+   "507",
+   "508",
+   "509",
+   "510",
+   "511"
+  ]
+ }
+}
