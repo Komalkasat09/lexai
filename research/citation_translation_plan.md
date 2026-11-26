@@ -128,9 +128,19 @@ Added 26 Nov 2026, 23:59 IST, before the script was written or run. It tests the
 - **Pre-specified comparisons:** Rewrite vs Append, Rewrite vs Drop, and each variant vs Original, per answer set and reading; exact McNemar, pooled over models within a benchmark.
 - **Expected beforehand:** under the lenient reading Append ties Rewrite (same information is present); under the strict reading Rewrite beats Append; Drop scores lowest under both, since it removes the citation. If Append ties Rewrite under both readings on a benchmark, that is reported as it is, and the claim narrows to properties graders do not score (one consistent answer, no statement of repealed law as current).
 
+### E2e. Hindi (Devanagari) citations (no API calls)
+
+Added 27 Nov 2026, 00:15 IST, before any Hindi pattern was written. In E2b, translation lifted Statute Drift's Hindi current-law accuracy only from 0.19% to 0.76% (English: 1.1% to 17.7%), because the translator reads only English citations.
+
+- **Development on the dev split only:** Hindi citation forms (e.g. "भारतीय दंड संहिता की धारा 302", "आईपीसी की धारा 302", "धारा 302 आईपीसी", Devanagari digits) are taken from the 15 models' answers to Statute Drift **dev**-split Hindi questions. sanhita's Hindi prompts and the test split are not looked at while writing patterns.
+- **Rewrite in Hindi:** a Devanagari citation is rewritten in Hindi ("भारतीय न्याय संहिता की धारा 103 (पूर्व में भारतीय दंड संहिता की धारा 302)"); CrPC/BNSS and IEA/BSA likewise. English behaviour must not change: all existing unit tests pass and E2b English results are unchanged.
+- **Frozen, then evaluated once** on the test split: E2b re-run (Hindi current and pre groups, Statute Drift's parser, which reads Devanagari) and E2d (sanhita, whose classifier reads Devanagari). Report Hindi before/after and the change from the English-only translator; exact McNemar.
+- **Any regression** in English or in pre-commencement (IPC-expected) questions is reported, not tuned away on the test split.
+
 ## Todo
 
-- [ ] E6: rewrite vs append vs drop (plan above; script `scripts/e6_rewrite_vs_flag.py`)
+- [ ] E2e: Hindi citations (plan above)
+- [x] E6: rewrite vs append vs drop (`e6_results.md`: rewrite beats append under first-citation grading, ties under any-citation)
 - [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
 - [ ] Lawyer review: blind sample of rewritten vs appended answers for legal correctness and clarity
 - [ ] Paper draft and venue (Scopus-indexed)
