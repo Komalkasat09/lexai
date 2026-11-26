@@ -145,3 +145,15 @@ Added 26 Nov 2026 before running.
 - Huang et al., "When Do LLMs Apply the Wrong Law?", arXiv 2608.14610
 - Wu et al., "Self-Routing RAG", arXiv 2504.01018; Jeong et al., "Adaptive-RAG", 2024
 - Temporal legal benchmarks: NitiBench+ (arXiv 2611.03576), LexKairos (arXiv 2608.09106), French tax versioned RAG (arXiv 2608.09393)
+
+## Status, 26 Nov 2026 afternoon
+
+- **E4a (router):** done (`e1_results.md`).
+- **LexAI v3:** NCRB table in the middleware (`e54970f`) and built-in translation (`1fd0810`), both switchable. Its evaluation is planned as E5, after E3, because both draw on the same Groq quota:
+  - Questions: the 90 transition and punishment queries.
+  - Compared with: stored LexAI and offline LexAI+T.
+  - Scoring: the fixed rules.
+- **Case-law corpus (deferred):** Dhara's `judgments.parquet` holds metadata only (title, date, law-report citation, source PDF name) and no judgment text. Building a text corpus means fetching and extracting the source PDFs from the AWS Indian Supreme Court Judgments dataset. Even then:
+  - It would not cover the benchmark's constitutional key cases (Dhara is criminal-only).
+  - It gives no signal for which judgments are "landmark".
+  Deferred beyond the 7 December deadline; the router covers the case-law gap for now.
