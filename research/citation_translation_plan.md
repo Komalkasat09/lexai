@@ -54,6 +54,16 @@ Added 26 Nov 2026 before running, after seeing that Statute Drift publishes ever
 - **Pre-specified comparison:** per model, accuracy (outcome CORRECT) before vs after translation on the **test split** (285 offences), by question group: current law ("now"/"post", expect new), pre-July-2024 ("pre", expect old) and mapping ("map"). Exact McNemar per model; pooled over models as well. Dev split reported separately.
 - **Expected limitation:** the translator reads Latin-script citations only, so Hindi answers in Devanagari are left untranslated; report English and Hindi separately.
 
+### E2c. Translation on top of Statute Drift's repairs (no API calls)
+
+Added 26 Nov 2026 before running, after E2b showed that on Qwen2.5-7B and Mistral-7B translation alone (20.4% and 28.0%) is well below their BM25 RAG (77.4%, 71.9%) and temporal LoRA (79.8%, 96.7%), and that their repair-run answers are published (`results/repairs/<model>/<method>/gen.parquet`).
+
+- **Question:** does translation add to each repair?
+- **Input:** the stored answers of every repair run of both models: prompt_date, prompt_notice, steer, rag, lora_naive, lora_temporal, lora_transfer.
+- **Metric:** their Table 2 "bns_en_heldout", i.e. outcome CORRECT on the English "now" templates (now_en, now_para_en, now_plain_en) of the test split, n=855 per run; and the pre-July-2024 group on the test split, to check for harm.
+- **Gate:** my recomputed untranslated accuracy for every run must match their published `bns_en_heldout` within 0.5 points, or the script stops.
+- **Pre-specified comparison:** each repair before vs after translation; exact McNemar.
+
 ### E3. External benchmarks with translation (API calls)
 
 - NoRAG, NoRAG+T, LexAI and LexAI+T on the Statute Drift test questions and the sanhita questions.
