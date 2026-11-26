@@ -129,10 +129,15 @@ def main():
         "NoRAG": lambda q: baselines.run_no_rag(q, eval_mode=eval_mode),
         "SimpleRAG": lambda q: baselines.run_simple_rag(q, eval_mode=eval_mode),
     }
+    # The values the modules loaded, so a run records which LexAI build answered.
+    from llm.legal_llm import USE_CITATION_TRANSLATION
+    from retrieval.smart_retriever import TRANSITION_TABLE
+
     meta = {"ground_truth": args.ground_truth, "index": os.environ["LEXAI_CHROMA_PATH"],
             "eval_regime": args.eval_regime, "model": os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
             "max_tokens": os.getenv("GROQ_MAX_TOKENS", "2048"), "lexai_variant": args.lexai_variant,
-            "categories": args.categories,
+            "categories": args.categories, "transition_table": TRANSITION_TABLE,
+            "citation_translation": USE_CITATION_TRANSLATION,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (args.out / "run_config.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
