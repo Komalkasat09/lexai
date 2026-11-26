@@ -78,3 +78,32 @@ Pre-July-2024 accuracy (their pre_change): no change for any run except Qwen2.5-
 2. **Translation alone is limited by what the model knows.** On these 1.5B to 14B models it reaches 0 to 38%, bounded by how often the model knows the right IPC section. With gpt-oss-120b on LexEval-India (E1), where the model knows the IPC well, translation alone beats retrieval.
 3. **LoRA runs are unaffected:** they already answer in BNS numbering.
 4. **Hindi is a gap:** the translator reads Latin-script citations only.
+
+## E2d: translation on sanhita's six published models
+
+Graded with sanhita's own classifier and citation parser, copied verbatim (`backend/evaluation/external/sanhita_score.py`, `sanhita_cite.py`). **Gate:** on untranslated answers they reproduce sanhita's published `llm_report.json` exactly, for every model and task. The year stated in a temporal question is passed to the translator as the offence date.
+
+### Pooled over six models
+
+| Task | n | Before | After | Gained / lost |
+|---|---|---|---|---|
+| convert | 1800 | 1.89 | 4.56 | 48/0 |
+| current | 1800 | 0.06 | 1.67 | 29/0 |
+| scenario | 480 | 0.0 | 12.71 | 61/0 |
+| temporal_2022 | 180 | 13.33 | 13.33 | 0/0 |
+| temporal_2025 | 180 | 0.0 | 10.0 | 18/0 |
+
+### Per model (scenario, temporal 2025)
+
+| Model | Scenario before -> after | Temporal 2025 before -> after |
+|---|---|---|
+| gemma-3-1b-it | 0.0 -> 1.25 | 0.0 -> 0.0 |
+| llama-3.2-3b-instruct | 0.0 -> 17.5 | 0.0 -> 16.67 |
+| phi-4-mini-instruct | 0.0 -> 12.5 | 0.0 -> 10.0 |
+| qwen3-1.7b | 0.0 -> 2.5 | 0.0 -> 0.0 |
+| qwen3-1.7b+lora-adapters-qwen3-1.7b | 0.0 -> 0.0 | 0.0 -> 0.0 |
+| qwen3-8b | 0.0 -> 42.5 | 0.0 -> 33.33 |
+
+**Reading:**
+- **No losses anywhere.** The date rule behaves as intended: 2022 offences keep the IPC answer (unchanged), and 2025 offences are translated.
+- **Small gains in absolute terms.** These 1B to 8B models rarely cite even the right old section, which bounds what translation can fix.

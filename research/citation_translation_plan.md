@@ -111,6 +111,8 @@ Plan fixed 26 Nov 2026 before running.
 - [x] E2: download the sanhita and Statute Drift benchmarks; echo analysis (sanhita 2/740, Statute Drift 0/4,884: the echo problem is specific to our benchmark)
 - [x] E2b: translation on Statute Drift's stored answers of 15 models, scored with their parser (results in `e2_results.md`)
 - [x] E2c: translation on top of Statute Drift's repairs (RAG+T 92.6% on Qwen2.5-7B, above their best LoRA)
+- [x] E2d: translation on sanhita's six published models (no losses; scenario 0 -> 12.7%)
+- [ ] E3: gpt-oss-120b on Statute Drift (855) and sanhita (440): running
 - [ ] Translator: Devanagari (Hindi) citations
 - [ ] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)
