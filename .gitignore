@@ -35,4 +35,4 @@ backend/evaluation/results/figures/*
 !backend/evaluation/results/figures/*.provenance.json
 
 # Optional evaluation result trees
-backend/evaluation/results_*/
+backend/evaluation/results_*/external_data/
