@@ -43,6 +43,17 @@ Claimable contribution, provisional: deterministic inference-time translation of
 - Download the sanhita benchmark (740 questions; MIT code, CC-BY data) and the Statute Drift test split (CC BY 4.0).
 - Measure the share of questions whose gold answer is already written in the question, and the share of conversion versus scenario questions.
 
+### E2b. Translation on Statute Drift's stored answers of 15 models (no API calls)
+
+Added 26 Nov 2026 before running, after seeing that Statute Drift publishes every answer of its 15 open-weight models (`results/baseline/<model>/gen.parquet`).
+
+- **Input:** each model's raw answers to the 4,884 questions.
+- **Translation:** `llm/citation_translator.py` with the question's own date as the offence date (pre-July-2024 questions keep the IPC and add the current section; undated questions resolve to today's law).
+- **Scoring:** Statute Drift's own parser and classifier (`extract_mentions`, `classify`, copied verbatim from their `reanalyse.py`, MIT), which grade the first (Act, section) pair of each answer.
+- **Validity gate:** the copied parser must reproduce their published `parsed.parquet` outcomes on the untranslated answers (at least 99% agreement) before any translated result is read.
+- **Pre-specified comparison:** per model, accuracy (outcome CORRECT) before vs after translation on the **test split** (285 offences), by question group: current law ("now"/"post", expect new), pre-July-2024 ("pre", expect old) and mapping ("map"). Exact McNemar per model; pooled over models as well. Dev split reported separately.
+- **Expected limitation:** the translator reads Latin-script citations only, so Hindi answers in Devanagari are left untranslated; report English and Hindi separately.
+
 ### E3. External benchmarks with translation (API calls)
 
 - NoRAG, NoRAG+T, LexAI and LexAI+T on the Statute Drift test questions and the sanhita questions.
@@ -63,7 +74,8 @@ Claimable contribution, provisional: deterministic inference-time translation of
 - [x] E1: in-place translation and existence check (`backend/llm/citation_translator.py`); 21 unit tests
 - [x] E1: analysis script committed before running; run; results in `e1_results.md`
 - [ ] Correct the 21 hand-map errors, or switch LexAI to the NCRB table (system change; needs a rerun)
-- [ ] E2: download the sanhita and Statute Drift benchmarks; echo analysis
+- [x] E2: download the sanhita and Statute Drift benchmarks; echo analysis (sanhita 2/740, Statute Drift 0/4,884: the echo problem is specific to our benchmark)
+- [ ] E2b: translation on Statute Drift's stored answers of 15 models, scored with their parser
 - [ ] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)
 - [ ] Related-work section citing everything above
