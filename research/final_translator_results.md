@@ -1,6 +1,6 @@
 # All offline results with the final translator (v3)
 
-The translator changed during E2e (Hindi, literal template placeholders, bracketed glosses; frozen in `1ecb328`). So that the paper reports every offline result from one translator, E1, E2c and E6 were re-run with v3 on 27 Nov 2026; E2b and E2d were run with v3 in E2e. E3 grading and E5's built-in translation use v3 too. Earlier-version results stay in `results/` (`*_v2`, `e2b_v1`, `e6`) for the record.
+The translator changed during E2e (Hindi, literal template placeholders, bracketed glosses; frozen in `1ecb328`). So that the paper reports every offline result from one translator, E1, E2c, E4a and E6 were re-run with v3 on 27 Nov 2026; E2b and E2d were run with v3 in E2e. E3 grading and E5's built-in translation use v3 too. Earlier-version results stay in `results/` (`*_v2`, `e2b_v1`, `e6`) for the record.
 
 Every v3 run passed its gate: copied graders reproduce the published grades (E2b, E2d), untranslated accuracy matches Statute Drift's published repair table within 0.5 points (E2c), and E6's Original/Rewrite reproduce E1, E2b and E2d with v3.
 
@@ -17,6 +17,7 @@ Every v3 run passed its gate: copied graders reproduce the published grades (E2b
 | E2c, Mistral-7B, date line / steering + translation | 18.4 / 12.9 | 31.0 / 28.2 |
 | E2c, Qwen2.5-7B (all runs) | | unchanged (RAG + T 92.6) |
 | E2d, sanhita temporal 2025 | 10.0 | 13.33 |
+| E4a router, statute non-echo, rule B | 54.6 | 55.2 (all other cells unchanged) |
 
 Mistral-7B often answers in the literal form "<Indian Penal Code>, Section <N>", which v2 did not read.
 

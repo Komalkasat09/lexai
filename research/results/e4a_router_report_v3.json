@@ -1,0 +1,206 @@
+{
+  "routes": {
+    "LexAI+T": 344,
+    "NoRAG+T": 49
+  },
+  "routing_vs_target_type": {
+    "C -> LexAI+T": 33,
+    "C -> NoRAG+T": 45,
+    "S -> LexAI+T": 299,
+    "S -> NoRAG+T": 1
+  },
+  "comparisons": {
+    "overall (full benchmark)": {
+      "A_full": {
+        "Router vs NoRAG+T": {
+          "n": 378,
+          "Router": 85.7,
+          "NoRAG+T": 85.7,
+          "Router_only": 17,
+          "NoRAG+T_only": 17,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI+T": {
+          "n": 378,
+          "Router": 85.7,
+          "LexAI+T": 83.1,
+          "Router_only": 11,
+          "LexAI+T_only": 1,
+          "mcnemar_p": 0.0063
+        },
+        "Router vs LexAI": {
+          "n": 378,
+          "Router": 85.7,
+          "LexAI": 82.5,
+          "Router_only": 13,
+          "LexAI_only": 1,
+          "mcnemar_p": 0.0018
+        }
+      }
+    },
+    "overall (non-echo)": {
+      "A_new": {
+        "Router vs NoRAG+T": {
+          "n": 231,
+          "Router": 74.0,
+          "NoRAG+T": 74.9,
+          "Router_only": 17,
+          "NoRAG+T_only": 19,
+          "mcnemar_p": 0.8679
+        },
+        "Router vs LexAI+T": {
+          "n": 231,
+          "Router": 74.0,
+          "LexAI+T": 69.3,
+          "Router_only": 12,
+          "LexAI+T_only": 1,
+          "mcnemar_p": 0.0034
+        },
+        "Router vs LexAI": {
+          "n": 231,
+          "Router": 74.0,
+          "LexAI": 63.2,
+          "Router_only": 26,
+          "LexAI_only": 1,
+          "mcnemar_p": 0.0
+        }
+      }
+    },
+    "statute (non-echo)": {
+      "A_new": {
+        "Router vs NoRAG+T": {
+          "n": 163,
+          "Router": 83.4,
+          "NoRAG+T": 82.8,
+          "Router_only": 16,
+          "NoRAG+T_only": 15,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI+T": {
+          "n": 163,
+          "Router": 83.4,
+          "LexAI+T": 83.4,
+          "Router_only": 0,
+          "LexAI+T_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI": {
+          "n": 163,
+          "Router": 83.4,
+          "LexAI": 74.8,
+          "Router_only": 14,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0001
+        }
+      },
+      "B_new": {
+        "Router vs NoRAG+T": {
+          "n": 163,
+          "Router": 55.2,
+          "NoRAG+T": 58.9,
+          "Router_only": 29,
+          "NoRAG+T_only": 35,
+          "mcnemar_p": 0.5323
+        },
+        "Router vs LexAI+T": {
+          "n": 163,
+          "Router": 55.2,
+          "LexAI+T": 55.2,
+          "Router_only": 0,
+          "LexAI+T_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI": {
+          "n": 163,
+          "Router": 55.2,
+          "LexAI": 41.1,
+          "Router_only": 25,
+          "LexAI_only": 2,
+          "mcnemar_p": 0.0
+        }
+      }
+    },
+    "case law (non-echo)": {
+      "A_new": {
+        "Router vs NoRAG+T": {
+          "n": 68,
+          "Router": 51.5,
+          "NoRAG+T": 55.9,
+          "Router_only": 1,
+          "NoRAG+T_only": 4,
+          "mcnemar_p": 0.375
+        },
+        "Router vs LexAI+T": {
+          "n": 68,
+          "Router": 51.5,
+          "LexAI+T": 35.3,
+          "Router_only": 12,
+          "LexAI+T_only": 1,
+          "mcnemar_p": 0.0034
+        },
+        "Router vs LexAI": {
+          "n": 68,
+          "Router": 51.5,
+          "LexAI": 35.3,
+          "Router_only": 12,
+          "LexAI_only": 1,
+          "mcnemar_p": 0.0034
+        }
+      }
+    },
+    "IPC to BNS transition (non-echo)": {
+      "A_new": {
+        "Router vs NoRAG+T": {
+          "n": 46,
+          "Router": 95.7,
+          "NoRAG+T": 93.5,
+          "Router_only": 2,
+          "NoRAG+T_only": 1,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI+T": {
+          "n": 46,
+          "Router": 95.7,
+          "LexAI+T": 95.7,
+          "Router_only": 0,
+          "LexAI+T_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI": {
+          "n": 46,
+          "Router": 95.7,
+          "LexAI": 76.1,
+          "Router_only": 9,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0039
+        }
+      },
+      "B_new": {
+        "Router vs NoRAG+T": {
+          "n": 46,
+          "Router": 78.3,
+          "NoRAG+T": 69.6,
+          "Router_only": 11,
+          "NoRAG+T_only": 7,
+          "mcnemar_p": 0.4807
+        },
+        "Router vs LexAI+T": {
+          "n": 46,
+          "Router": 78.3,
+          "LexAI+T": 78.3,
+          "Router_only": 0,
+          "LexAI+T_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "Router vs LexAI": {
+          "n": 46,
+          "Router": 78.3,
+          "LexAI": 56.5,
+          "Router_only": 10,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.002
+        }
+      }
+    }
+  }
+}
