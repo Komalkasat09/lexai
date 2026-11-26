@@ -1,0 +1,210 @@
+"""Rewrites old Indian criminal-code citations in an answer into the law now in force.
+
+A model may cite the Indian Penal Code, CrPC or Evidence Act from memory. This
+module looks each such citation up in NCRB's official correspondence table and
+rewrites it in place ("BNS Section 103 (formerly Section 302 IPC)"), notes
+sections that have no successor, and flags citations to BNS/BNSS/BSA sections
+that do not exist.
+"""
+import json
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+DEFAULT_TABLE = Path(__file__).resolve().parent.parent / "transition" / "ncrb_correspondence.json"
+# Offences committed before this date are still governed by the old codes
+# (BNS s.358, BNSS s.531, BSA s.170).
+COMMENCEMENT = date(2024, 7, 1)
+
+OLD_ACT_ALIASES: Dict[str, List[str]] = {
+    "IPC": [r"Indian\s+Penal\s+Code(?:,?\s*(?:of\s+)?1860)?", r"Penal\s+Code", r"I\.\s?P\.\s?C\.?", r"IPC"],
+    "CRPC": [r"Code\s+of\s+Criminal\s+Procedure(?:,?\s*(?:of\s+)?1973)?", r"Criminal\s+Procedure\s+Code",
+             r"Cr\.\s?P\.\s?C\.?", r"CrPC"],
+    "IEA": [r"Indian\s+Evidence\s+Act(?:,?\s*(?:of\s+)?1872)?", r"Evidence\s+Act(?:,?\s*1872)?", r"IEA"],
+}
+NEW_ACT_ALIASES: Dict[str, List[str]] = {
+    "BNS": [r"Bharatiya\s+Nyaya\s+Sanhita(?:,?\s*2023)?", r"BNS"],
+    "BNSS": [r"Bharatiya\s+Nagarik\s+Suraksha\s+Sanhita(?:,?\s*2023)?", r"BNSS"],
+    "BSA": [r"Bharatiya\s+Sakshya\s+Adhiniyam(?:,?\s*2023)?", r"BSA"],
+}
+# A section number with optional letters and sub-section brackets: 302, 498A, 2(1)(c).
+NUM = r"\d{1,3}(?!\d)[A-Z]{0,2}(?:\s?\(\s?\d{1,2}\s?\))*(?:\s?\(\s?[a-z]{1,4}\s?\))*"
+MARKER = r"(?:Sections?|Secs?\.?|Ss?\.|§§?|u/s\.?|under\s+section)"
+NUM_LIST = rf"{NUM}(?:\s*(?:,|and|&|or)\s*{NUM})*"
+# How far after a citation to look for the answer already giving the current section.
+ALREADY_CURRENT_WINDOW = 80
+
+
+@dataclass
+class Change:
+    """One rewritten old-code citation."""
+    original: str
+    act: str
+    sections: List[str]
+    relation: str
+    replacement: str
+
+
+@dataclass
+class TranslationResult:
+    """The rewritten text and what was done to it."""
+    text: str
+    changes: List[Change] = field(default_factory=list)
+    already_current: int = 0
+    unknown: List[str] = field(default_factory=list)
+    nonexistent: List[str] = field(default_factory=list)
+
+
+def _alias_group(aliases: List[str]) -> str:
+    return "(?:" + "|".join(aliases) + ")"
+
+
+def _base_section(token: str) -> str:
+    """'302 (1)' -> '302', '498a' -> '498A'."""
+    return re.sub(r"\s|\(.*$", "", token).upper()
+
+
+def _split_numbers(num_list: str) -> List[str]:
+    return [_base_section(n) for n in re.findall(NUM, num_list)]
+
+
+def _citation_patterns(aliases: Dict[str, List[str]]) -> List[Tuple[str, re.Pattern]]:
+    """(act, compiled pattern) pairs; each pattern captures the number list as group 'nums'."""
+    out = []
+    for act, names in aliases.items():
+        alias = _alias_group(names)
+        boundary_l, boundary_r = r"(?<![A-Za-z])", r"(?![A-Za-z])"
+        out += [
+            (act, re.compile(rf"{boundary_l}{MARKER}\s*(?P<nums>{NUM_LIST})\s*,?\s*(?:of\s+)?(?:the\s+)?{alias}{boundary_r}")),
+            (act, re.compile(rf"{boundary_l}{alias}\s*,?\s*(?:{MARKER}\s*)?(?P<nums>{NUM_LIST})(?![\dA-Za-z])")),
+            (act, re.compile(rf"(?<![\dA-Za-z(])(?P<nums>{NUM})\s+{alias}{boundary_r}")),
+        ]
+    return out
+
+
+OLD_PATTERNS = _citation_patterns(OLD_ACT_ALIASES)
+NEW_PATTERNS = _citation_patterns(NEW_ACT_ALIASES)
+
+
+def find_citations(text: str, patterns) -> List[Tuple[int, int, str, List[str]]]:
+    """Non-overlapping (start, end, act, sections) citations, leftmost and longest first.
+
+    Args:
+        text: Text to search.
+        patterns: OLD_PATTERNS or NEW_PATTERNS.
+
+    Returns:
+        Citations sorted by position.
+    """
+    found = []
+    for act, pattern in patterns:
+        for m in pattern.finditer(text):
+            found.append((m.start(), m.end(), act, _split_numbers(m.group("nums"))))
+    found.sort(key=lambda c: (c[0], -(c[1] - c[0])))
+    chosen, last_end = [], -1
+    for citation in found:
+        if citation[0] >= last_end:
+            chosen.append(citation)
+            last_end = citation[1]
+    return chosen
+
+
+class CitationTranslator:
+    """Translates old-code citations using NCRB's official correspondence table."""
+
+    def __init__(self, table_path: Path = DEFAULT_TABLE):
+        """Load the correspondence table.
+
+        Args:
+            table_path: JSON written by scripts/build_correspondence_table.py.
+
+        Raises:
+            FileNotFoundError: if the table file does not exist.
+            KeyError: if the file lacks the 'mapping', 'sections' or 'old_to_new_act' keys.
+        """
+        data = json.loads(Path(table_path).read_text(encoding="utf-8"))
+        self.mapping: Dict[str, Dict] = data["mapping"]
+        self.sections: Dict[str, set] = {act: set(nums) for act, nums in data["sections"].items()}
+        self.new_act: Dict[str, str] = data["old_to_new_act"]
+
+    def resolve(self, act: str, section: str) -> Tuple[str, List[str]]:
+        """(relation, ["BNS:103", ...]) for one old section; ('unknown', []) if not in the table."""
+        entry = self.mapping.get(f"{act}:{section}")
+        if entry is None:
+            return "unknown", []
+        return entry["relation"], list(entry["new"])
+
+    def section_exists(self, act: str, section: str) -> bool:
+        """True when the section number is a real section of the act."""
+        return section in self.sections.get(act, set())
+
+    def _already_current(self, text: str, end: int, targets: List[str]) -> bool:
+        window = text[end:end + ALREADY_CURRENT_WINDOW]
+        cited = {f"{act}:{s}" for _, _, act, secs in find_citations(window, NEW_PATTERNS) for s in secs}
+        return bool(targets) and set(targets) <= cited
+
+    def _replacement(self, original: str, act: str, resolved: List[Tuple[str, str, List[str]]],
+                     offence_date: Optional[date]) -> Tuple[str, str]:
+        new_act = self.new_act[act]
+        targets = [t for _, _, ts in resolved for t in ts]
+        numbers = list(dict.fromkeys(t.split(":")[1] for t in targets))
+        omitted = [s for s, rel, _ in resolved if rel == "omitted"]
+        relation = "omitted" if omitted and not numbers else resolved[0][1]
+        new_text = (f"{new_act} Section{'s' if len(numbers) > 1 else ''} "
+                    + (" and ".join(numbers) if len(numbers) <= 2 else ", ".join(numbers[:-1]) + " and " + numbers[-1])
+                    ) if numbers else ""
+        omitted_note = (f"{act if act != 'CRPC' else 'CrPC'} {', '.join(omitted)} omitted in the {new_act}, "
+                        "no successor provision") if omitted else ""
+        if offence_date is not None and offence_date < COMMENCEMENT:
+            note = "; ".join(x for x in [f"governs offences before 1 July 2024; now {new_text}" if new_text else "",
+                                         omitted_note] if x)
+            return f"{original} ({note})", relation
+        if not numbers:
+            return f"{original} ({omitted_note})", relation
+        tail = f"; {omitted_note}" if omitted_note else ""
+        return f"{new_text} (formerly {original}{tail})", relation
+
+    def translate(self, text: str, offence_date: Optional[date] = None) -> TranslationResult:
+        """Rewrite every old-code citation in text and check new-code citations exist.
+
+        Args:
+            text: An answer.
+            offence_date: When the offence was committed, if the question says. None
+                means the law in force today (the BNS, BNSS and BSA).
+
+        Returns:
+            TranslationResult with the rewritten text, each change, citations left
+            alone because the answer already gives the current section, old
+            sections missing from the table, and nonexistent new-code citations
+            (checked on the original text).
+        """
+        result = TranslationResult(text=text)
+        for _, _, act, secs in find_citations(text, NEW_PATTERNS):
+            result.nonexistent += [f"{act} {s}" for s in secs if not self.section_exists(act, s)]
+
+        pieces, cursor = [], 0
+        for start, end, act, secs in find_citations(text, OLD_PATTERNS):
+            resolved = []
+            for s in secs:
+                relation, targets = self.resolve(act, s)
+                if relation == "unknown":
+                    result.unknown.append(f"{act} {s}")
+                else:
+                    resolved.append((s, relation, targets))
+            if not resolved:
+                continue
+            targets = [t for _, _, ts in resolved for t in ts]
+            if offence_date is None and self._already_current(text, end, targets):
+                result.already_current += 1
+                continue
+            original = text[start:end]
+            replacement, relation = self._replacement(original, act, resolved, offence_date)
+            pieces.append(text[cursor:start])
+            pieces.append(replacement)
+            cursor = end
+            result.changes.append(Change(original, act, [s for s, _, _ in resolved], relation, replacement))
+        pieces.append(text[cursor:])
+        result.text = "".join(pieces)
+        return result
