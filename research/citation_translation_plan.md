@@ -85,7 +85,9 @@ Added 26 Nov 2026 before running, after E2b showed that on Qwen2.5-7B and Mistra
 - [x] E1: analysis script committed before running; run; results in `e1_results.md`
 - [ ] Correct the 21 hand-map errors, or switch LexAI to the NCRB table (system change; needs a rerun)
 - [x] E2: download the sanhita and Statute Drift benchmarks; echo analysis (sanhita 2/740, Statute Drift 0/4,884: the echo problem is specific to our benchmark)
-- [ ] E2b: translation on Statute Drift's stored answers of 15 models, scored with their parser
+- [x] E2b: translation on Statute Drift's stored answers of 15 models, scored with their parser (results in `e2_results.md`)
+- [x] E2c: translation on top of Statute Drift's repairs (RAG+T 92.6% on Qwen2.5-7B, above their best LoRA)
+- [ ] Translator: Devanagari (Hindi) citations
 - [ ] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)
 - [ ] Related-work section citing everything above

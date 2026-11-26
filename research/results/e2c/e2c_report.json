@@ -1,0 +1,314 @@
+{
+  "gate": {
+    "mistral-7b/lora_naive": {
+      "published": 86.7,
+      "recomputed": 86.7
+    },
+    "mistral-7b/lora_temporal": {
+      "published": 96.7,
+      "recomputed": 96.7
+    },
+    "mistral-7b/lora_transfer": {
+      "published": 16.1,
+      "recomputed": 16.1
+    },
+    "mistral-7b/prompt_date": {
+      "published": 0.0,
+      "recomputed": 0.0
+    },
+    "mistral-7b/prompt_notice": {
+      "published": 0.0,
+      "recomputed": 0.0
+    },
+    "mistral-7b/rag": {
+      "published": 71.9,
+      "recomputed": 71.9
+    },
+    "mistral-7b/steer": {
+      "published": 0.0,
+      "recomputed": 0.0
+    },
+    "qwen2.5-7b/lora_naive": {
+      "published": 54.6,
+      "recomputed": 54.6
+    },
+    "qwen2.5-7b/lora_temporal": {
+      "published": 79.8,
+      "recomputed": 79.8
+    },
+    "qwen2.5-7b/lora_transfer": {
+      "published": 15.3,
+      "recomputed": 15.3
+    },
+    "qwen2.5-7b/prompt_date": {
+      "published": 0.0,
+      "recomputed": 0.0
+    },
+    "qwen2.5-7b/prompt_notice": {
+      "published": 0.1,
+      "recomputed": 0.1
+    },
+    "qwen2.5-7b/rag": {
+      "published": 77.4,
+      "recomputed": 77.4
+    },
+    "qwen2.5-7b/steer": {
+      "published": 0.0,
+      "recomputed": 0.0
+    }
+  },
+  "runs": {
+    "mistral-7b/lora_naive": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 86.67,
+        "after": 86.67,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/lora_temporal": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 96.73,
+        "after": 96.73,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 60.35,
+        "after": 60.35,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/lora_transfer": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 16.14,
+        "after": 16.14,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/prompt_date": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.0,
+        "after": 18.36,
+        "gained": 157,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 27.89,
+        "after": 27.89,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/prompt_notice": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.0,
+        "after": 23.16,
+        "gained": 198,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 22.28,
+        "after": 22.28,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/rag": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 71.93,
+        "after": 75.44,
+        "gained": 30,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 60.88,
+        "after": 60.88,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mistral-7b/steer": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.0,
+        "after": 12.87,
+        "gained": 110,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 22.63,
+        "after": 22.63,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/lora_naive": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 54.62,
+        "after": 54.62,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/lora_temporal": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 79.77,
+        "after": 79.77,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 3.86,
+        "after": 3.86,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/lora_transfer": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 15.32,
+        "after": 15.32,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/prompt_date": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.0,
+        "after": 20.23,
+        "gained": 173,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 12.63,
+        "after": 12.28,
+        "gained": 0,
+        "lost": 2,
+        "mcnemar_p": 0.5
+      }
+    },
+    "qwen2.5-7b/prompt_notice": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.12,
+        "after": 0.23,
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 9.12,
+        "after": 9.12,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/rag": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 77.43,
+        "after": 92.63,
+        "gained": 130,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 32.98,
+        "after": 32.98,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen2.5-7b/steer": {
+      "current_en_heldout": {
+        "n": 855,
+        "before": 0.0,
+        "after": 20.47,
+        "gained": 175,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre_test": {
+        "n": 570,
+        "before": 10.88,
+        "after": 10.7,
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  }
+}
