@@ -1,0 +1,34 @@
+{
+  "seed": 20261127,
+  "pools": {
+    "lexeval": {
+      "answers": 546,
+      "changed_and_short": 91,
+      "changed_but_over_350_words": 195
+    },
+    "sanhita": {
+      "answers": 380,
+      "changed_and_short": 300,
+      "changed_but_over_350_words": 17
+    },
+    "statute_drift": {
+      "answers": 855,
+      "changed_and_short": 765,
+      "changed_but_over_350_words": 0
+    }
+  },
+  "items": 60,
+  "by_source": {
+    "sanhita": 15,
+    "statute_drift": 15,
+    "lexeval": 30
+  },
+  "by_primary_relation": {
+    "equivalent": 16,
+    "split": 14,
+    "merged": 18,
+    "omitted": 11,
+    "partial": 1
+  },
+  "rewrite_shown_as_A": 31
+}

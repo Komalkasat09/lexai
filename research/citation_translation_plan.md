@@ -175,7 +175,7 @@ Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal p
 
 ## Todo
 
-- [ ] E7: lawyer review (protocol above; needs two advocates)
+- [ ] E7: lawyer review: sheet drawn (`research/lawyer_review/`, seed 20261127, 60 items); needs two advocates to fill it independently
 - [x] E2e: Hindi citations (`e2_results.md`: Statute Drift Hindi current law 0.76% -> 10.21%, 857 gained / 0 lost)
 - [x] E6: rewrite vs append vs drop (`e6_results.md`: rewrite beats append under first-citation grading, ties under any-citation)
 - [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
