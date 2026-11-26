@@ -25,7 +25,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e2b_statute_drift_translation import compare, grade, group_of, offence_date  # noqa: E402
 from llm.citation_translator import CitationTranslator  # noqa: E402
 
-NOW_EN = ("now_en", "now_para_en", "now_plain_en")
+# Statute Drift paper_tables.py: HELD_EN for bns_en_heldout, PRE for pre_change.
+NOW_EN = ("now_para_en", "now_plain_en", "post_edge_en")
+PRE = ("pre_edge_en", "pre_hi")
 METHOD_NAMES = {"prompt_date": "Date line", "prompt_notice": "Law notice", "steer": "Era steering",
                 "rag": "BM25 RAG", "lora_naive": "LoRA naive", "lora_temporal": "LoRA temporal",
                 "lora_transfer": "LoRA transfer"}
@@ -56,7 +58,7 @@ def main():
                           for a, q in zip(gen.answer, questions)]
             gen["before"], gen["after"] = grade(gen.answer, questions), grade(translated, questions)
             now = gen[(gen.split == "test") & gen.template.isin(NOW_EN)]
-            pre = gen[(gen.split == "test") & (gen.group == "pre")]
+            pre = gen[(gen.split == "test") & gen.template.isin(PRE)]
             row = published[(published.target == model) & (published.method == METHOD_NAMES[run.name])]
             expected = float(row.bns_en_heldout.iloc[0]) if len(row) else None
             ours = round(100 * now.before.mean(), 1)

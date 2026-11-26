@@ -60,7 +60,7 @@ Added 26 Nov 2026 before running, after E2b showed that on Qwen2.5-7B and Mistra
 
 - **Question:** does translation add to each repair?
 - **Input:** the stored answers of every repair run of both models: prompt_date, prompt_notice, steer, rag, lora_naive, lora_temporal, lora_transfer.
-- **Metric:** their Table 2 "bns_en_heldout", i.e. outcome CORRECT on the English "now" templates (now_en, now_para_en, now_plain_en) of the test split, n=855 per run; and the pre-July-2024 group on the test split, to check for harm.
+- **Metric:** their Table 2 "bns_en_heldout", outcome CORRECT on templates now_para_en, now_plain_en and post_edge_en of the test split (n=855 per run), and their "pre_change" (pre_edge_en, pre_hi) to check for harm. Corrected before any translated result was read: the first version assumed now_en, now_para_en, now_plain_en, and the gate caught the mismatch with their published table (4 of 14 runs off by more than 0.5 points).
 - **Gate:** my recomputed untranslated accuracy for every run must match their published `bns_en_heldout` within 0.5 points, or the script stops.
 - **Pre-specified comparison:** each repair before vs after translation; exact McNemar.
 
