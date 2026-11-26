@@ -96,6 +96,11 @@ GROQ_MAX_TOKENS = int(os.getenv("GROQ_MAX_TOKENS", "2048"))
 # ============================================================================
 # STRICT LEGAL SYSTEM PROMPT
 # ============================================================================
+# Rewrite old-code citations in answers into the law in force (llm/citation_translator.py).
+# "0" turns it off, which reproduces the answers of the 393-query rerun.
+USE_CITATION_TRANSLATION = os.getenv("LEXAI_CITATION_TRANSLATION", "1") != "0"
+
+
 def _item_text(item: Dict[str, Any]) -> str:
     """Text of a retrieved item. SmartRetriever stores it under 'document'.
 
@@ -649,6 +654,31 @@ class LegalLLM:
 
         return citations
 
+    _citation_translator = None
+
+    def _translate_citations(self, answer: str, query: str):
+        """Rewrite the answer's old-code citations into the law in force, if enabled.
+
+        The offence date comes from the question text (llm.citation_translator.
+        offence_date_from_text); with none, the law in force today applies.
+
+        Args:
+            answer: The generated answer with its citation footer.
+            query: The user's question.
+
+        Returns:
+            A TranslationResult, or None when translation is switched off.
+
+        Raises:
+            FileNotFoundError: if the NCRB correspondence table is missing.
+        """
+        if not USE_CITATION_TRANSLATION:
+            return None
+        from llm.citation_translator import CitationTranslator, offence_date_from_text
+        if LegalLLM._citation_translator is None:
+            LegalLLM._citation_translator = CitationTranslator()
+        return LegalLLM._citation_translator.translate(answer, offence_date=offence_date_from_text(query))
+
     def _append_citation_footer(self, answer: str, citations: List[Dict[str, str]]) -> str:
         """Append a compact citation footer so generated text and structured fields stay aligned."""
         if not citations:
@@ -741,6 +771,9 @@ class LegalLLM:
         # Build structured citations from retrieval (transition-aware) and align answer footer.
         citations = self._build_structured_citations(retrieval_result, query=query)
         llm_answer = self._append_citation_footer(llm_answer, citations)
+        translation = self._translate_citations(llm_answer, query)
+        if translation is not None:
+            llm_answer = translation.text
         
         # Step 6: Collect warnings
         warnings = []

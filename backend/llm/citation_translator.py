@@ -38,6 +38,41 @@ NUM_LIST = rf"{NUM}(?:\s*(?:,|and|&|or)\s*{NUM})*"
 ALREADY_CURRENT_WINDOW = 80
 
 
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                      "september", "october", "november", "december"], start=1)}
+
+
+def offence_date_from_text(text: str) -> Optional[date]:
+    """The date an offence happened, if the question states one; None otherwise.
+
+    Reads ISO dates ("2018-03-09"), written dates ("9 March 2018", "March 9, 2018")
+    and a bare year ("in 2022"), taking the first one found. A bare year becomes
+    1 June of that year, except 2024, the year the new codes commenced, which is
+    ambiguous and returns None.
+
+    Args:
+        text: The question.
+
+    Returns:
+        The offence date, or None when the question gives none or only 2024.
+    """
+    low = text.lower()
+    candidates = []
+    for m in re.finditer(r"\b(19\d\d|20\d\d)-(\d\d)-(\d\d)\b", low):
+        candidates.append((m.start(), date(int(m.group(1)), int(m.group(2)), int(m.group(3)))))
+    month = "|".join(MONTHS)
+    for m in re.finditer(rf"\b(\d{{1,2}})\s+({month})\s*,?\s+(19\d\d|20\d\d)\b", low):
+        candidates.append((m.start(), date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))))
+    for m in re.finditer(rf"\b({month})\s+(\d{{1,2}}),?\s+(19\d\d|20\d\d)\b", low):
+        candidates.append((m.start(), date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))))
+    if candidates:
+        return min(candidates)[1]
+    year = re.search(r"\b(19[5-9]\d|20[0-4]\d)\b", low)
+    if year and int(year.group(1)) != COMMENCEMENT.year:
+        return date(int(year.group(1)), 6, 1)
+    return None
+
+
 @dataclass
 class Change:
     """One rewritten old-code citation."""
