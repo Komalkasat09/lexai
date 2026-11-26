@@ -136,6 +136,7 @@ Added 27 Nov 2026, 00:15 IST, before any Hindi pattern was written. In E2b, tran
 - **Rewrite in Hindi:** a Devanagari citation is rewritten in Hindi ("भारतीय न्याय संहिता की धारा 103 (पूर्व में भारतीय दंड संहिता की धारा 302)"); CrPC/BNSS and IEA/BSA likewise. English behaviour must not change: all existing unit tests pass and E2b English results are unchanged.
 - **Frozen, then evaluated once** on the test split: E2b re-run (Hindi current and pre groups, Statute Drift's parser, which reads Devanagari) and E2d (sanhita, whose classifier reads Devanagari). Report Hindi before/after and the change from the English-only translator; exact McNemar.
 - **Any regression** in English or in pre-commencement (IPC-expected) questions is reported, not tuned away on the test split.
+- **Amendment, 27 Nov 2026 00:35 IST, before any test-split run:** dev-split misses showed forms that are not Hindi-specific (an abbreviation in brackets after the Act's name, "Indian Penal Code (IPC), धारा 302"; a colon after the section word). Fixing them also changes English answers, so "English results unchanged" is replaced by: the English change on the test split is reported separately (gained and lost answers), and the unit tests must still pass.
 
 ## Todo
 
