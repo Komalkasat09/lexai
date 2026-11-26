@@ -1,0 +1,83 @@
+# Citation translation: plan and todo
+
+Written 26 Nov 2026, before any translation result exists. Results are reported against this plan; any change to it is a new commit with a reason.
+
+## The idea
+
+Models trained before 2024 know the IPC/CrPC/Evidence Act numbering well and the 2023 codes badly. In the rerun, gpt-oss-120b answered 0 of 16 mapped transition questions with the right BNS section, but it routinely cites the right IPC section. So instead of fighting stale knowledge, use it:
+
+1. The model answers as it normally would, citing whatever it knows (usually IPC/CrPC/IEA sections).
+2. A deterministic resolver maps every old-code citation to the provision in force, using an official correspondence table. It handles splits (one old section to several new ones), repeals with no successor, and the date of the offence (before 1 July 2024 the old code still governs, via BNS s.358 and BNSS s.531).
+3. The answer is rewritten in place ("Section 103 BNS (formerly Section 302 IPC)"), and every citation is checked to exist in the act it is attributed to. Impossible citations are flagged, e.g. "BNS 480", which is BNSS numbering.
+
+## What already exists (see related work below)
+
+- **sanhita** flags stale citations and lists the new sections; it does not rewrite answers or measure the effect on accuracy.
+- **Statute Drift** tested prompting, retrieval, steering and LoRA on 7B models, but not translation.
+- **Hu et al., COLING 2025** revise answers against the most similar real statute, but to build training data, for Chinese law, by semantic similarity.
+- **RARR and CiteFix** do generic post-hoc revision.
+
+Claimable contribution, provisional: deterministic inference-time translation of the model's own old-code citations via an official table, compared head to head with retrieval on the same model and benchmarks. Before claiming novelty, re-check the Statute Drift paper once it is public, and search again for citation rewriting in other legal systems.
+
+## Experiments
+
+### E1. Offline translation on stored answers (no API calls)
+
+- **Table:** the Dhara IPC/CrPC/IEA to BNS/BNSS/BSA correspondence (CC-BY-4.0, built from NCRB tables). Validate it against the section texts in our index and against our hand-written map; report the agreement rate.
+- **Input:** the stored answers of the 393-query rerun (`backend/evaluation/results_rerun_full/`, gpt-oss-120b), for NoRAG, SimpleRAG and LexAI.
+- **Systems scored:** each original system, and the same system with translation (X+T).
+- **Date rule:** our benchmark questions give no offence date, so every question is resolved to the code in force today (BNS/BNSS/BSA). Date handling is tested only on external benchmarks with dated questions (E3).
+- **Scoring:** the fixed rules of `backend/scripts/sensitivity_report.py`. Rule A is any acceptable citation; rule B is the first new citation correct. Both on non-echo rows, plus rule A on the full benchmark. Paired exact McNemar tests, with discordant counts reported.
+- **Pre-specified comparisons:**
+  1. NoRAG+T vs NoRAG.
+  2. NoRAG+T vs LexAI: translation vs retrieval.
+  3. LexAI+T vs LexAI.
+  4. Each on overall, statute, case-law and transition rows, and on the transition split by map coverage.
+- **Validity checks:**
+  - Invented sections before and after translation, using `evaluation/citation_validity.py`.
+  - How many citations translation changed.
+  - A guard against inflation: translation only appends or replaces citations, so also report rule B, which cannot be gamed by appending.
+
+### E2. Echo analysis on external benchmarks (no API calls)
+
+- Download the sanhita benchmark (740 questions; MIT code, CC-BY data) and the Statute Drift test split (CC BY 4.0).
+- Measure the share of questions whose gold answer is already written in the question, and the share of conversion versus scenario questions.
+
+### E3. External benchmarks with translation (API calls)
+
+- NoRAG, NoRAG+T, LexAI and LexAI+T on the Statute Drift test questions and the sanhita questions.
+- **Caveat:** sanhita's gold answers come from the same NCRB table as Dhara, so translation on its conversion questions is close to a table lookup. Report it, but weight the scenario and free-text questions. Statute Drift's offence table comes from two independent sources' agreement, so it is the fairer external test.
+- Dated questions (sanhita "2022 offence -> IPC", "2025 offence -> BNS") test the date rule.
+
+### E4. Structured citation slot and router (API calls, one run each)
+
+- **Structured slot:** prompt the model to emit its citations in a fixed slot so translation does not depend on parsing prose.
+- **Router:** send case-law questions to the no-retrieval path using LexAI's existing query classifier, not the benchmark's category labels. Deciding when to retrieve is well studied (Self-Routing RAG, Adaptive-RAG), so this is an application, not a contribution.
+
+## Todo
+
+- [x] Verify related work and licences (sanhita, Statute Drift, Dhara, IEEE DataPort, Hu et al. 2025, RARR, CiteFix, Prior et al. 2026, Huang et al. 2026, Self-Routing RAG)
+- [x] Write this plan
+- [ ] E1: download Dhara; inspect format; build the resolver (splits, repeals, date)
+- [ ] E1: validate the resolver against index texts and the hand-written map
+- [ ] E1: implement in-place translation and the existence check; unit tests
+- [ ] E1: commit the E1 analysis script before running it; run on stored answers; report
+- [ ] E2: download the sanhita and Statute Drift benchmarks; echo analysis
+- [ ] E3: run external benchmarks (needs API quota)
+- [ ] E4: structured-slot and router runs (needs API quota)
+- [ ] Related-work section citing everything above
+- [ ] Re-check novelty once the Statute Drift paper is public
+
+## Related work (verified 26 Nov 2026)
+
+- sanhita, https://github.com/rishikeshn-eng/sanhita (MIT; data credited to Dhara, CC-BY-4.0)
+- Statute Drift / "Section 302 No Longer Means Murder" (Sahay et al., submitted to ICCIDSDT-2027), https://zenodo.org/records/23333395 (CC BY 4.0, code MIT)
+- Dhara, https://github.com/Arav-Arun/Dhara ; data: https://huggingface.co/datasets/AravArun/dhara-indian-criminal-law
+- Indian criminal law transition mapping dataset, IEEE DataPort, https://ieee-dataport.org/documents/indian-criminal-law-transition-mapping-dataset-ipc-bns-crpc-bnss-and-iea-bsa
+- Hu et al., "Fine-tuning LLMs for Improving Factuality in Legal QA", COLING 2025, https://aclanthology.org/2025.coling-main.298/
+- Gao et al., "RARR", ACL 2023, https://arxiv.org/abs/2210.08726
+- CiteFix, https://arxiv.org/abs/2504.15629
+- Prior, Schultz, Grabmair, "Asking For An Old Friend", ICAIL 2026, https://arxiv.org/abs/2605.23497
+- Huang et al., "When Do LLMs Apply the Wrong Law?", arXiv 2608.14610
+- Wu et al., "Self-Routing RAG", arXiv 2504.01018; Jeong et al., "Adaptive-RAG", 2024
+- Temporal legal benchmarks: NitiBench+ (arXiv 2611.03576), LexKairos (arXiv 2608.09106), French tax versioned RAG (arXiv 2608.09393)
