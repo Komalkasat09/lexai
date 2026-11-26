@@ -141,3 +141,39 @@ So translation is the limiting step in under 1% of answers; the model's recall o
 | **All** | **5.23** | **39.77** | 440 | 152 / 0 |
 
 The date rule holds: the 2022 offences keep their IPC answer and lose nothing.
+
+## E2e: Hindi citations (translator v3)
+
+Run 27 Nov 2026, 01:00 IST. Plan: `citation_translation_plan.md`, section E2e (`05a66d8`, amended `7efa176` before the test run). Patterns written from the **dev** split's Hindi answers only, frozen in `1ecb328`, then evaluated once on the test split. Full numbers: `results/e2b_v3/`, `results/e2d_v3/`.
+
+What changed in the translator:
+- Hindi act names (भारतीय दंड संहिता, आईपीसी, आई.पी.सी., इंडियन पेनल कोड, दंड प्रक्रिया संहिता, भारतीय न्याय संहिता, बीएनएस, ...), धारा/धाराएँ, की/के/का/में, और/तथा/या, and Devanagari digits.
+- The Indian Evidence Act and the Bharatiya Sakshya Adhiniyam share the Hindi name भारतीय साक्ष्य अधिनियम, so each is read only with its year.
+- A Hindi citation is rewritten in Hindi: "भारतीय न्याय संहिता की धारा 103 (पूर्व में भारतीय दंड संहिता की धारा 302)".
+- Forms found on the dev split that are not Hindi-specific: a gloss in brackets after the act name ("Indian Penal Code (IPC), Section 302"), a colon after the section word, and template placeholders filled literally ("<Indian Penal Code>, Section <302>", which phi-4-style answers use often).
+
+### Statute Drift, test split, 15 models (their parser), current-law accuracy %
+
+| Group | Original | v2 (English only) | **v3** | v3 vs original: gained / lost |
+|---|---|---|---|---|
+| current, English | 1.10 | 17.66 | **20.15** | 4,073 / 2 |
+| current, Hindi | 0.19 | 0.76 | **10.21** | 857 / 0 |
+| map, English | 0.14 | 5.10 | 5.10 | 212 / 0 |
+| map, Hindi | 0.09 | 0.09 | **9.19** | 389 / 0 |
+| pre (IPC expected), English | 20.19 | 20.15 | 20.15 | 0 / 3 |
+| pre (IPC expected), Hindi | 11.49 | 11.49 | 11.39 | 0 / 4 (p = 0.125) |
+
+The 4 Hindi pre-commencement losses:
+- 3 are a grader effect: the answer names the act as "ईंडियन पेनल कोड", which Statute Drift's parser does not recognise, so it reads the bare "धारा 340" as unlabelled (correct). After translation the only act name it recognises is the BNS in our date note, so it labels the section BNS.
+- 1 is an interaction: the answer cites "भारतीय दंड संहिता, 304B" without the word धारा, which the parser does not count as a citation, so the first citation it finds is the "अब ... धारा 80" inside our note.
+
+On the dev split the same two effects caused the only Hindi loss (1 of 1,830).
+
+### sanhita, six models (their classifier)
+
+Unchanged except temporal 2025: 10.0% (v2) to 13.33% (v3), 24 gained, 0 lost. sanhita's prompts are English, so the Hindi patterns rarely apply there.
+
+### Reading
+
+- Hindi current-law accuracy goes from 0.76% to 10.21%. Hindi answers now gain about half as much as English ones (English 1.1% to 20.15%). The remaining gap is mostly models citing the wrong IPC section, as in English.
+- The English gain from v2 to v3 (17.66% to 20.15%) comes from forms found on the dev split, mainly literal template placeholders. It counts as a translator improvement, not a Hindi result.

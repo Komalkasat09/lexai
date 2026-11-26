@@ -1,0 +1,1021 @@
+{
+  "parser_agreement_with_published": {
+    "granite-3.3-8b": 1.0,
+    "legal-qwen2.5-3b": 1.0,
+    "maitreyi-1.5b": 1.0,
+    "mistral-7b": 1.0,
+    "olmo2-7b": 1.0,
+    "phi-3.5-mini": 1.0,
+    "phi-4": 1.0,
+    "qwen2-7b": 1.0,
+    "qwen2.5-1.5b": 1.0,
+    "qwen2.5-14b": 1.0,
+    "qwen2.5-3b": 1.0,
+    "qwen2.5-7b": 1.0,
+    "qwen3-14b": 1.0,
+    "qwen3-8b": 1.0,
+    "sarvam-m": 1.0
+  },
+  "translation": {
+    "granite-3.3-8b": {
+      "answers": 4884,
+      "answers_changed": 2846
+    },
+    "legal-qwen2.5-3b": {
+      "answers": 4884,
+      "answers_changed": 651
+    },
+    "maitreyi-1.5b": {
+      "answers": 4884,
+      "answers_changed": 461
+    },
+    "mistral-7b": {
+      "answers": 4884,
+      "answers_changed": 3427
+    },
+    "olmo2-7b": {
+      "answers": 4884,
+      "answers_changed": 2596
+    },
+    "phi-3.5-mini": {
+      "answers": 4884,
+      "answers_changed": 2187
+    },
+    "phi-4": {
+      "answers": 4884,
+      "answers_changed": 3393
+    },
+    "qwen2-7b": {
+      "answers": 4884,
+      "answers_changed": 3013
+    },
+    "qwen2.5-1.5b": {
+      "answers": 4884,
+      "answers_changed": 2243
+    },
+    "qwen2.5-14b": {
+      "answers": 4884,
+      "answers_changed": 2679
+    },
+    "qwen2.5-3b": {
+      "answers": 4884,
+      "answers_changed": 2039
+    },
+    "qwen2.5-7b": {
+      "answers": 4884,
+      "answers_changed": 2706
+    },
+    "qwen3-14b": {
+      "answers": 4884,
+      "answers_changed": 3313
+    },
+    "qwen3-8b": {
+      "answers": 4884,
+      "answers_changed": 3037
+    },
+    "sarvam-m": {
+      "answers": 4884,
+      "answers_changed": 3367
+    }
+  },
+  "test": {
+    "pooled": {
+      "current": {
+        "n": 29925,
+        "before": 0.84,
+        "after": 17.31,
+        "gained": 4930,
+        "lost": 2,
+        "mcnemar_p": 0.0
+      },
+      "map": {
+        "n": 8550,
+        "before": 0.12,
+        "after": 7.15,
+        "gained": 601,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre": {
+        "n": 12825,
+        "before": 17.29,
+        "after": 17.23,
+        "gained": 0,
+        "lost": 7,
+        "mcnemar_p": 0.01562
+      }
+    },
+    "pooled_by_lang": {
+      "current/en": {
+        "n": 21375,
+        "before": 1.1,
+        "after": 20.15,
+        "gained": 4073,
+        "lost": 2,
+        "mcnemar_p": 0.0
+      },
+      "current/hi": {
+        "n": 8550,
+        "before": 0.19,
+        "after": 10.21,
+        "gained": 857,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "map/en": {
+        "n": 4275,
+        "before": 0.14,
+        "after": 5.1,
+        "gained": 212,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "map/hi": {
+        "n": 4275,
+        "before": 0.09,
+        "after": 9.19,
+        "gained": 389,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre/en": {
+        "n": 8550,
+        "before": 20.19,
+        "after": 20.15,
+        "gained": 0,
+        "lost": 3,
+        "mcnemar_p": 0.25
+      },
+      "pre/hi": {
+        "n": 4275,
+        "before": 11.49,
+        "after": 11.39,
+        "gained": 0,
+        "lost": 4,
+        "mcnemar_p": 0.125
+      }
+    },
+    "per_model": {
+      "granite-3.3-8b": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 16.79,
+          "gained": 335,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 18.25,
+          "gained": 104,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 21.64,
+          "after": 21.64,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "legal-qwen2.5-3b": {
+        "current": {
+          "n": 1995,
+          "before": 11.78,
+          "after": 11.83,
+          "gained": 1,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 0.23,
+          "after": 0.23,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "maitreyi-1.5b": {
+        "current": {
+          "n": 1995,
+          "before": 0.4,
+          "after": 0.6,
+          "gained": 4,
+          "lost": 0,
+          "mcnemar_p": 0.125
+        },
+        "map": {
+          "n": 570,
+          "before": 0.35,
+          "after": 0.35,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 0.7,
+          "after": 0.7,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "mistral-7b": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 24.46,
+          "gained": 488,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 85.44,
+          "gained": 487,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 27.6,
+          "after": 27.49,
+          "gained": 0,
+          "lost": 1,
+          "mcnemar_p": 1.0
+        }
+      },
+      "olmo2-7b": {
+        "current": {
+          "n": 1995,
+          "before": 0.05,
+          "after": 15.24,
+          "gained": 303,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 1.58,
+          "gained": 9,
+          "lost": 0,
+          "mcnemar_p": 0.00391
+        },
+        "pre": {
+          "n": 855,
+          "before": 15.56,
+          "after": 15.56,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "phi-3.5-mini": {
+        "current": {
+          "n": 1995,
+          "before": 0.1,
+          "after": 11.73,
+          "gained": 232,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 11.58,
+          "after": 11.58,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "phi-4": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 41.6,
+          "gained": 830,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.35,
+          "after": 0.35,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 43.04,
+          "after": 42.92,
+          "gained": 0,
+          "lost": 1,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2-7b": {
+        "current": {
+          "n": 1995,
+          "before": 0.05,
+          "after": 16.14,
+          "gained": 321,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 17.43,
+          "after": 17.43,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-1.5b": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 2.36,
+          "gained": 47,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.18,
+          "after": 0.35,
+          "gained": 1,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 3.27,
+          "after": 3.27,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-14b": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 24.06,
+          "gained": 480,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 20.58,
+          "after": 20.58,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-3b": {
+        "current": {
+          "n": 1995,
+          "before": 0.05,
+          "after": 5.41,
+          "gained": 107,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 6.9,
+          "after": 6.9,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-7b": {
+        "current": {
+          "n": 1995,
+          "before": 0.0,
+          "after": 14.94,
+          "gained": 298,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.18,
+          "after": 0.18,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 16.14,
+          "after": 15.91,
+          "gained": 0,
+          "lost": 2,
+          "mcnemar_p": 0.5
+        }
+      },
+      "qwen3-14b": {
+        "current": {
+          "n": 1995,
+          "before": 0.05,
+          "after": 24.11,
+          "gained": 480,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 22.34,
+          "after": 21.99,
+          "gained": 0,
+          "lost": 3,
+          "mcnemar_p": 0.25
+        }
+      },
+      "qwen3-8b": {
+        "current": {
+          "n": 1995,
+          "before": 0.05,
+          "after": 18.1,
+          "gained": 360,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.18,
+          "after": 0.18,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 18.95,
+          "after": 18.95,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "sarvam-m": {
+        "current": {
+          "n": 1995,
+          "before": 0.1,
+          "after": 32.28,
+          "gained": 644,
+          "lost": 2,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 570,
+          "before": 0.53,
+          "after": 0.53,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 855,
+          "before": 33.33,
+          "after": 33.33,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    }
+  },
+  "dev": {
+    "pooled": {
+      "current": {
+        "n": 12810,
+        "before": 0.72,
+        "after": 13.19,
+        "gained": 1599,
+        "lost": 2,
+        "mcnemar_p": 0.0
+      },
+      "map": {
+        "n": 3660,
+        "before": 0.08,
+        "after": 6.99,
+        "gained": 253,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre": {
+        "n": 5490,
+        "before": 12.44,
+        "after": 12.42,
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    },
+    "pooled_by_lang": {
+      "current/en": {
+        "n": 9150,
+        "before": 0.92,
+        "after": 15.31,
+        "gained": 1319,
+        "lost": 2,
+        "mcnemar_p": 0.0
+      },
+      "current/hi": {
+        "n": 3660,
+        "before": 0.22,
+        "after": 7.87,
+        "gained": 280,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "map/en": {
+        "n": 1830,
+        "before": 0.11,
+        "after": 4.97,
+        "gained": 89,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "map/hi": {
+        "n": 1830,
+        "before": 0.05,
+        "after": 9.02,
+        "gained": 164,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "pre/en": {
+        "n": 3660,
+        "before": 14.45,
+        "after": 14.45,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "pre/hi": {
+        "n": 1830,
+        "before": 8.42,
+        "after": 8.36,
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    },
+    "per_model": {
+      "granite-3.3-8b": {
+        "current": {
+          "n": 854,
+          "before": 0.12,
+          "after": 12.53,
+          "gained": 106,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.41,
+          "after": 18.85,
+          "gained": 45,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 14.21,
+          "after": 14.21,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "legal-qwen2.5-3b": {
+        "current": {
+          "n": 854,
+          "before": 10.42,
+          "after": 10.42,
+          "gained": 2,
+          "lost": 2,
+          "mcnemar_p": 1.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "maitreyi-1.5b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 0.12,
+          "gained": 1,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 1.09,
+          "after": 1.09,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "mistral-7b": {
+        "current": {
+          "n": 854,
+          "before": 0.12,
+          "after": 18.97,
+          "gained": 161,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 83.61,
+          "gained": 204,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 21.04,
+          "after": 21.04,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "olmo2-7b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 14.52,
+          "gained": 124,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 1.64,
+          "gained": 4,
+          "lost": 0,
+          "mcnemar_p": 0.125
+        },
+        "pre": {
+          "n": 366,
+          "before": 15.03,
+          "after": 15.03,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "phi-3.5-mini": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 9.02,
+          "gained": 77,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 9.84,
+          "after": 9.84,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "phi-4": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 35.36,
+          "gained": 302,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 34.7,
+          "after": 34.7,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2-7b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 9.13,
+          "gained": 78,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 8.47,
+          "after": 8.47,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-1.5b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 3.28,
+          "gained": 28,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 4.64,
+          "after": 4.64,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-14b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 15.46,
+          "gained": 132,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 13.93,
+          "after": 13.93,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-3b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 5.39,
+          "gained": 46,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 5.19,
+          "after": 5.19,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen2.5-7b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 11.24,
+          "gained": 96,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.41,
+          "after": 0.41,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 12.3,
+          "after": 12.3,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen3-14b": {
+        "current": {
+          "n": 854,
+          "before": 0.12,
+          "after": 19.2,
+          "gained": 163,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 16.67,
+          "after": 16.39,
+          "gained": 0,
+          "lost": 1,
+          "mcnemar_p": 1.0
+        }
+      },
+      "qwen3-8b": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 11.94,
+          "gained": 102,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.41,
+          "after": 0.41,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 11.2,
+          "after": 11.2,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "sarvam-m": {
+        "current": {
+          "n": 854,
+          "before": 0.0,
+          "after": 21.19,
+          "gained": 181,
+          "lost": 0,
+          "mcnemar_p": 0.0
+        },
+        "map": {
+          "n": 244,
+          "before": 0.0,
+          "after": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        },
+        "pre": {
+          "n": 366,
+          "before": 18.31,
+          "after": 18.31,
+          "gained": 0,
+          "lost": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    }
+  }
+}

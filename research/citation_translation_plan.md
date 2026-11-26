@@ -140,7 +140,7 @@ Added 27 Nov 2026, 00:15 IST, before any Hindi pattern was written. In E2b, tran
 
 ## Todo
 
-- [ ] E2e: Hindi citations (plan above)
+- [x] E2e: Hindi citations (`e2_results.md`: Statute Drift Hindi current law 0.76% -> 10.21%, 857 gained / 0 lost)
 - [x] E6: rewrite vs append vs drop (`e6_results.md`: rewrite beats append under first-citation grading, ties under any-citation)
 - [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
 - [ ] Lawyer review: blind sample of rewritten vs appended answers for legal correctness and clarity
@@ -157,7 +157,7 @@ Added 27 Nov 2026, 00:15 IST, before any Hindi pattern was written. In E2b, tran
 - [x] E2c: translation on top of Statute Drift's repairs (RAG+T 92.6% on Qwen2.5-7B, above their best LoRA)
 - [x] E2d: translation on sanhita's six published models (no losses; scenario 0 -> 12.7%)
 - [ ] E3: gpt-oss-120b on Statute Drift (855) and sanhita (440): running
-- [ ] Translator: Devanagari (Hindi) citations
+- [x] Translator: Devanagari (Hindi) citations (E2e)
 - [ ] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)
 - [ ] Related-work section citing everything above

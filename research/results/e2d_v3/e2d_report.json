@@ -1,0 +1,299 @@
+{
+  "gate": "all models and tasks reproduce llm_report.json",
+  "per_model": {
+    "gemma-3-1b-it": {
+      "convert": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.33,
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 1.25,
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "llama-3.2-3b-instruct": {
+      "convert": {
+        "n": 300,
+        "before": 0.33,
+        "after": 0.33,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 17.5,
+        "gained": 14,
+        "lost": 0,
+        "mcnemar_p": 0.00012
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 23.33,
+        "after": 23.33,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 36.67,
+        "gained": 11,
+        "lost": 0,
+        "mcnemar_p": 0.00098
+      }
+    },
+    "phi-4-mini-instruct": {
+      "convert": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 12.5,
+        "gained": 10,
+        "lost": 0,
+        "mcnemar_p": 0.00195
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 20.0,
+        "after": 20.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 10.0,
+        "gained": 3,
+        "lost": 0,
+        "mcnemar_p": 0.25
+      }
+    },
+    "qwen3-1.7b": {
+      "convert": {
+        "n": 300,
+        "before": 1.0,
+        "after": 1.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 2.5,
+        "gained": 2,
+        "lost": 0,
+        "mcnemar_p": 0.5
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 3.33,
+        "after": 3.33,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen3-1.7b+lora-adapters-qwen3-1.7b": {
+      "convert": {
+        "n": 300,
+        "before": 10.0,
+        "after": 10.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.33,
+        "after": 1.33,
+        "gained": 3,
+        "lost": 0,
+        "mcnemar_p": 0.25
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "qwen3-8b": {
+      "convert": {
+        "n": 300,
+        "before": 0.0,
+        "after": 16.0,
+        "gained": 48,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "current": {
+        "n": 300,
+        "before": 0.0,
+        "after": 8.33,
+        "gained": 25,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "scenario": {
+        "n": 80,
+        "before": 0.0,
+        "after": 42.5,
+        "gained": 34,
+        "lost": 0,
+        "mcnemar_p": 0.0
+      },
+      "temporal_2022": {
+        "n": 30,
+        "before": 33.33,
+        "after": 33.33,
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "temporal_2025": {
+        "n": 30,
+        "before": 0.0,
+        "after": 33.33,
+        "gained": 10,
+        "lost": 0,
+        "mcnemar_p": 0.00195
+      }
+    }
+  },
+  "pooled": {
+    "convert": {
+      "n": 1800,
+      "before": 1.89,
+      "after": 4.56,
+      "gained": 48,
+      "lost": 0,
+      "mcnemar_p": 0.0
+    },
+    "current": {
+      "n": 1800,
+      "before": 0.06,
+      "after": 1.67,
+      "gained": 29,
+      "lost": 0,
+      "mcnemar_p": 0.0
+    },
+    "scenario": {
+      "n": 480,
+      "before": 0.0,
+      "after": 12.71,
+      "gained": 61,
+      "lost": 0,
+      "mcnemar_p": 0.0
+    },
+    "temporal_2022": {
+      "n": 180,
+      "before": 13.33,
+      "after": 13.33,
+      "gained": 0,
+      "lost": 0,
+      "mcnemar_p": 1.0
+    },
+    "temporal_2025": {
+      "n": 180,
+      "before": 0.0,
+      "after": 13.33,
+      "gained": 24,
+      "lost": 0,
+      "mcnemar_p": 0.0
+    }
+  }
+}
