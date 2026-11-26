@@ -138,6 +138,24 @@ Committed in `05a66d8` (26 Nov 2026, 23:57 IST), before any Hindi pattern was wr
 - **Any regression** in English or in pre-commencement (IPC-expected) questions is reported, not tuned away on the test split.
 - **Amendment (`7efa176`, 26 Nov 2026, 23:59 IST), before any test-split run:** dev-split misses showed forms that are not Hindi-specific (an abbreviation in brackets after the Act's name, "Indian Penal Code (IPC), धारा 302"; a colon after the section word). Fixing them also changes English answers, so "English results unchanged" is replaced by: the English change on the test split is reported separately (gained and lost answers), and the unit tests must still pass.
 
+### E5. LexAI v3 on the transition and punishment queries (API calls)
+
+Committed before any E5 call. Runs after E3 finishes, because both use the same Groq keys (`~/Desktop/legal-website/backend/.env`).
+
+- **Questions:** the 90 queries in the categories "IPC to BNS Transition" (50) and "Punishment Queries" (40) of the 393-query key.
+- **Settings, as in the 393-query rerun:** gpt-oss-120b, 4,096 output tokens, forced-answer, index `legal_research_db_v2`, LexAI variant "full". `run_config.json` records the transition table and translation switch each run loaded.
+- **Three runs, in this order** (each resumes until all 90 are answered):
+  1. **v3:** NCRB table in the middleware and built-in translation (`LEXAI_TRANSITION_TABLE=ncrb`, `LEXAI_CITATION_TRANSLATION=1`).
+  2. **Control:** the stored rerun's configuration (`hand`, `0`), the same day, to measure run-to-run variation.
+  3. **Table only:** `ncrb`, `0`, to separate the table's effect on retrieval and the middleware from translation.
+- **Scoring:** the fixed rules (A full, A non-echo, B non-echo), on transition rows, punishment rows and both together. Offline translation (E1's) is applied to the control and table-only answers to give Control+T and Table+T.
+- **Pre-specified comparisons** (exact McNemar):
+  1. v3 vs Control: the whole system change.
+  2. v3 vs Control+T: building translation into the system (with the NCRB table) vs translating its output afterwards.
+  3. Table only vs Control: the NCRB table alone.
+  4. Control vs stored LexAI: run-to-run variation; the size of differences to expect by chance.
+- **Reading:** a difference in comparisons 1–3 smaller than the variation seen in 4 is reported as not distinguishable from run noise.
+
 ## Todo
 
 - [x] E2e: Hindi citations (`e2_results.md`: Statute Drift Hindi current law 0.76% -> 10.21%, 857 gained / 0 lost)
