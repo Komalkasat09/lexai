@@ -404,6 +404,64 @@ REPLACEMENT_ACTS = {
     "BNSS": "Bharatiya Nagarik Suraksha Sanhita 2023",
 }
 
+# Which old-to-new table the middleware uses: "ncrb" (NCRB's official
+# correspondence, transition/ncrb_correspondence.json) or "hand" (the
+# hand-written IPC_BNS_MAP / CRPC_BNSS_MAP the 393-query rerun used, kept so
+# those runs stay reproducible). The hand map disagrees with NCRB on 21 entries.
+TRANSITION_TABLE = os.getenv("LEXAI_TRANSITION_TABLE", "ncrb")
+_ncrb_translator = None
+
+
+def _ncrb():
+    """The NCRB correspondence table, loaded once."""
+    global _ncrb_translator
+    if _ncrb_translator is None:
+        from llm.citation_translator import CitationTranslator
+        _ncrb_translator = CitationTranslator()
+    return _ncrb_translator
+
+
+def transition_entry(old_act: str, section: str) -> Optional[Dict[str, str]]:
+    """What replaced an IPC or CrPC section, from the configured table.
+
+    Args:
+        old_act: "IPC" or "CRPC".
+        section: Section number as stored, e.g. "302" or "498A".
+
+    Returns:
+        {"replaced_by", "changes", "note", "mention"} for the middleware, or None
+        when the table has no entry for the section.
+    """
+    new_act, label = ("BNS", "IPC") if old_act == "IPC" else ("BNSS", "CrPC")
+    if TRANSITION_TABLE == "hand":
+        table, key = (IPC_BNS_MAP, "bns") if old_act == "IPC" else (CRPC_BNSS_MAP, "bnss")
+        info = table.get(section)
+        if info is None:
+            return None
+        target = info[key]
+        if old_act == "IPC" and target == "removed":
+            return {"replaced_by": "Removed in BNS", "changes": info["changes"],
+                    "note": f"⚠️ Note: IPC Section {section} has been removed in Bharatiya Nyaya Sanhita 2023.",
+                    "mention": f"IPC {section} → BNS {target}"}
+        return {"replaced_by": f"{new_act} Section {target}", "changes": info["changes"],
+                "note": f"⚠️ Note: {label} Section {section} has been replaced by {new_act} Section {target}. "
+                        f"Changes: {info['changes']}",
+                "mention": f"{label} {section} → {new_act} {target}"}
+
+    relation, targets = _ncrb().resolve(old_act, section)
+    if relation == "unknown":
+        return None
+    numbers = [t.split(":")[1] for t in targets]
+    if not numbers:
+        return {"replaced_by": f"Removed in {new_act}", "changes": "omitted (NCRB correspondence table)",
+                "note": f"⚠️ Note: {label} Section {section} has no successor in the {new_act} (omitted).",
+                "mention": f"{label} {section} → omitted in the {new_act}"}
+    plural = "Sections" if len(numbers) > 1 else "Section"
+    joined = " and ".join(numbers)
+    return {"replaced_by": f"{new_act} {plural} {joined}", "changes": f"{relation} (NCRB correspondence table)",
+            "note": f"⚠️ Note: {label} Section {section} has been replaced by {new_act} {plural} {joined} ({relation}).",
+            "mention": f"{label} {section} → {new_act} {joined}"}
+
 
 def apply_bns_bnss_middleware(results: List[Dict], result_type: str) -> List[Dict]:
     """
@@ -442,16 +500,14 @@ def apply_bns_bnss_middleware(results: List[Dict], result_type: str) -> List[Dic
                         }
                         learned_applied = True
 
-            if not learned_applied and section_number in IPC_BNS_MAP:
-                bns_info = IPC_BNS_MAP[section_number]
-                
-                # Add transition note to metadata
+            entry = transition_entry("IPC", section_number) if not learned_applied else None
+            if entry:
                 result["bns_transition"] = {
                     "original": f"IPC Section {section_number}",
-                    "replaced_by": f"BNS Section {bns_info['bns']}" if bns_info['bns'] != 'removed' else "Removed in BNS",
-                    "changes": bns_info["changes"],
-                    "note": f"⚠️ Note: IPC Section {section_number} has been replaced by BNS Section {bns_info['bns']}. Changes: {bns_info['changes']}" if bns_info['bns'] != 'removed' else f"⚠️ Note: IPC Section {section_number} has been removed in Bharatiya Nyaya Sanhita 2023.",
-                    "source": "rule_map"
+                    "replaced_by": entry["replaced_by"],
+                    "changes": entry["changes"],
+                    "note": entry["note"],
+                    "source": "rule_map" if TRANSITION_TABLE == "hand" else "ncrb_table",
                 }
         
         # Check if this is CrPC section
@@ -472,16 +528,14 @@ def apply_bns_bnss_middleware(results: List[Dict], result_type: str) -> List[Dic
                         }
                         learned_applied = True
 
-            if not learned_applied and section_number in CRPC_BNSS_MAP:
-                bnss_info = CRPC_BNSS_MAP[section_number]
-                
-                # Add transition note to metadata
+            entry = transition_entry("CRPC", section_number) if not learned_applied else None
+            if entry:
                 result["bnss_transition"] = {
                     "original": f"CrPC Section {section_number}",
-                    "replaced_by": f"BNSS Section {bnss_info['bnss']}",
-                    "changes": bnss_info["changes"],
-                    "note": f"⚠️ Note: CrPC Section {section_number} has been replaced by BNSS Section {bnss_info['bnss']}. Changes: {bnss_info['changes']}",
-                    "source": "rule_map"
+                    "replaced_by": entry["replaced_by"],
+                    "changes": entry["changes"],
+                    "note": entry["note"],
+                    "source": "rule_map" if TRANSITION_TABLE == "hand" else "ncrb_table",
                 }
         
         # Also check document text for IPC/CrPC mentions
@@ -492,9 +546,9 @@ def apply_bns_bnss_middleware(results: List[Dict], result_type: str) -> List[Dic
         if ipc_sections:
             ipc_notes = []
             for sec in set(ipc_sections):
-                if sec in IPC_BNS_MAP:
-                    bns_info = IPC_BNS_MAP[sec]
-                    ipc_notes.append(f"IPC {sec} → BNS {bns_info['bns']}")
+                entry = transition_entry("IPC", sec)
+                if entry:
+                    ipc_notes.append(entry["mention"])
             
             if ipc_notes:
                 result["ipc_sections_mentioned"] = ipc_notes
@@ -504,9 +558,9 @@ def apply_bns_bnss_middleware(results: List[Dict], result_type: str) -> List[Dic
         if crpc_sections:
             crpc_notes = []
             for sec in set(crpc_sections):
-                if sec in CRPC_BNSS_MAP:
-                    bnss_info = CRPC_BNSS_MAP[sec]
-                    crpc_notes.append(f"CrPC {sec} → BNSS {bnss_info['bnss']}")
+                entry = transition_entry("CRPC", sec)
+                if entry:
+                    crpc_notes.append(entry["mention"])
             
             if crpc_notes:
                 result["crpc_sections_mentioned"] = crpc_notes
@@ -974,33 +1028,49 @@ class SmartRetriever:
                 info = result.get(key)
                 if not isinstance(info, dict):
                     continue
-                match = re.search(r"\b(BNSS|BNS)\s+Section\s+(\d+[A-Z]*)", str(info.get("replaced_by", "")))
+                # "BNS Section 103" or, for a split section, "BNS Sections 85 and 86".
+                match = re.search(r"\b(BNSS|BNS)\s+Sections?\s+(\d+[A-Z]*(?:\s*(?:,|and)\s*\d+[A-Z]*)*)",
+                                  str(info.get("replaced_by", "")))
                 if not match:
                     continue
                 act = REPLACEMENT_ACTS[match.group(1)]
-                section = match.group(2)
-                if (act, section) in have or len(added) >= limit:
-                    continue
-                try:
-                    got = collection.get(where={"$and": [{"act_name": {"$eq": act}},
-                                                         {"section_number": {"$eq": section}}]},
-                                         include=["documents", "metadatas"])
-                except Exception:
-                    continue
-                if not got.get("ids"):
-                    continue
-                have.add((act, section))
-                added.append({
-                    "id": got["ids"][0],
-                    "document": got["documents"][0],
-                    "metadata": got["metadatas"][0],
-                    "distance": result.get("distance"),
-                    "type": "bare_act",
-                    "confidence_level": result.get("confidence_level"),
-                    "confidence_score": result.get("confidence_score", 0),
-                    "replaces": info.get("original"),
-                })
+                for section in re.findall(r"\d+[A-Z]*", match.group(2)):
+                    if (act, section) in have or len(added) >= limit:
+                        continue
+                    try:
+                        got = collection.get(where={"$and": [{"act_name": {"$eq": act}},
+                                                             {"section_number": {"$eq": section}}]},
+                                             include=["documents", "metadatas"])
+                    except Exception:
+                        continue
+                    if not got.get("ids"):
+                        continue
+                    have.add((act, section))
+                    added.append(self._replacement_result(got, result, info))
         return added
+
+    @staticmethod
+    def _replacement_result(got: Dict, source: Dict, info: Dict) -> Dict:
+        """A retrieved-result dict for a fetched replacement section.
+
+        Args:
+            got: Chroma get() result for the replacement section.
+            source: The retrieved old-code result it replaces.
+            info: That result's bns_transition / bnss_transition note.
+
+        Returns:
+            The replacement as a bare-act result carrying the source's confidence.
+        """
+        return {
+            "id": got["ids"][0],
+            "document": got["documents"][0],
+            "metadata": got["metadatas"][0],
+            "distance": source.get("distance"),
+            "type": "bare_act",
+            "confidence_level": source.get("confidence_level"),
+            "confidence_score": source.get("confidence_score", 0),
+            "replaces": info.get("original"),
+        }
 
     def _format_results(self, raw_results: Dict, result_type: str) -> List[Dict]:
         """
