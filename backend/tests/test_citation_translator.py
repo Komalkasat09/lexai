@@ -9,7 +9,9 @@ import pytest
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from llm.citation_translator import CitationTranslator, find_citations, NEW_PATTERNS, OLD_PATTERNS  # noqa: E402
+from llm.citation_translator import (  # noqa: E402
+    CitationTranslator, find_citations, NEW_PATTERNS, OLD_PATTERNS, offence_date_from_text,
+)
 
 
 @pytest.fixture(scope="module")
@@ -111,6 +113,20 @@ def test_offence_before_commencement_keeps_old_code(translator):
 def test_offence_after_commencement_translates(translator):
     result = translator.translate("Section 302 IPC applies.", offence_date=date(2025, 1, 1))
     assert result.text == "BNS Section 103 (formerly Section 302 IPC) applies."
+
+
+@pytest.mark.parametrize("text, expected", [
+    ('A case concerns an act committed in India on 9 March 2018. Under which Act?', date(2018, 3, 9)),
+    ("This happened on March 9, 2018 in Delhi", date(2018, 3, 9)),
+    ("The FIR was lodged on 2025-01-15.", date(2025, 1, 15)),
+    ("Someone stole my phone. This happened in 2022 in India.", date(2022, 6, 1)),
+    ("This happened in 2025 in India.", date(2025, 6, 1)),
+    ("This happened in 2024.", None),
+    ("What is the punishment for murder?", None),
+    ("Explain Section 302 of the IPC, 1860", None),
+])
+def test_offence_date_from_text(text, expected):
+    assert offence_date_from_text(text) == expected
 
 
 def test_find_citations_prefers_longest_non_overlapping():

@@ -129,6 +129,63 @@ def test_replacement_respects_limit():
     assert len(retriever._fetch_replacement_sections(results, limit=3)) == 3
 
 
+# --- transition table -----------------------------------------------------------
+
+@pytest.mark.parametrize("mode, section, expected", [
+    ("ncrb", "302", "BNS Section 103"),
+    ("ncrb", "498A", "BNS Sections 85 and 86"),
+    ("ncrb", "377", "Removed in BNS"),
+    ("ncrb", "396", "BNS Section 310"),
+    ("hand", "396", "BNS Section 311"),
+    ("hand", "498A", "BNS Section 85"),
+])
+def test_transition_entry_uses_the_configured_table(monkeypatch, mode, section, expected):
+    import retrieval.smart_retriever as sr
+    monkeypatch.setattr(sr, "TRANSITION_TABLE", mode)
+    assert sr.transition_entry("IPC", section)["replaced_by"] == expected
+
+
+def test_transition_entry_crpc_and_unknown(monkeypatch):
+    import retrieval.smart_retriever as sr
+    monkeypatch.setattr(sr, "TRANSITION_TABLE", "ncrb")
+    assert sr.transition_entry("CRPC", "436")["replaced_by"] == "BNSS Section 478"
+    assert sr.transition_entry("IPC", "9999") is None
+
+
+def test_hand_mode_reproduces_the_rerun_note_text(monkeypatch):
+    import retrieval.smart_retriever as sr
+    monkeypatch.setattr(sr, "TRANSITION_TABLE", "hand")
+    entry = sr.transition_entry("IPC", "302")
+    assert entry["note"] == ("⚠️ Note: IPC Section 302 has been replaced by BNS Section 103. "
+                             f"Changes: {sr.IPC_BNS_MAP['302']['changes']}")
+    assert entry["mention"] == "IPC 302 → BNS 103"
+
+
+def test_split_successors_are_all_fetched(monkeypatch):
+    retriever = _retriever(0.9)
+    retriever.db.bare_acts_collection = StubCollection({(BNS_ACT, "85"): "85 ...", (BNS_ACT, "86"): "86 ..."})
+    added = retriever._fetch_replacement_sections([_ipc_result("498A", "BNS Sections 85 and 86")])
+    assert [a["metadata"]["section_number"] for a in added] == ["85", "86"]
+
+
+# --- translation inside LexAI ------------------------------------------------------
+
+def test_lexai_translates_answers_with_the_question_date(monkeypatch):
+    import llm.legal_llm as ll
+    monkeypatch.setattr(ll, "USE_CITATION_TRANSLATION", True)
+    llm_obj = ll.LegalLLM.__new__(ll.LegalLLM)
+    now = llm_obj._translate_citations("Murder: Section 302 IPC.", "What is the punishment for murder?")
+    assert now.text == "Murder: BNS Section 103 (formerly Section 302 IPC)."
+    old = llm_obj._translate_citations("Section 302 IPC applies.", "The act was committed on 9 March 2018.")
+    assert old.text.startswith("Section 302 IPC (governs offences before 1 July 2024")
+
+
+def test_lexai_translation_can_be_switched_off(monkeypatch):
+    import llm.legal_llm as ll
+    monkeypatch.setattr(ll, "USE_CITATION_TRANSLATION", False)
+    assert ll.LegalLLM.__new__(ll.LegalLLM)._translate_citations("Section 302 IPC", "q") is None
+
+
 # --- LLM context ---------------------------------------------------------------
 
 def test_llm_context_carries_section_text_transition_note_and_amendment():
