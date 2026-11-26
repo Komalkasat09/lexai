@@ -146,3 +146,63 @@ def test_full_ncrb_table_known_entries():
     assert t.resolve("IPC", "377")[0] == "omitted"
     assert t.resolve("CRPC", "436") == ("equivalent", ["BNSS:478"])
     assert t.section_exists("BNS", "358") and not t.section_exists("BNS", "359")
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("भारतीय दंड संहिता, 1860 की धारा 302 के तहत", "भारतीय न्याय संहिता की धारा 103 (पूर्व में भारतीय दंड संहिता, 1860 की धारा 302) के तहत"),
+    ("आई.पी.सी., धारा 302 लागू", "भारतीय न्याय संहिता की धारा 103 (पूर्व में आई.पी.सी., धारा 302) लागू"),
+    ("आईपीसी की धारा ३०२", "भारतीय न्याय संहिता की धारा 103 (पूर्व में आईपीसी की धारा ३०२)"),
+    ("धारा 302 आईपीसी के अंतर्गत", "भारतीय न्याय संहिता की धारा 103 (पूर्व में धारा 302 आईपीसी) के अंतर्गत"),
+    ("भारतीय दंड संहिता में धारा 420", "भारतीय न्याय संहिता की धारा 318 (पूर्व में भारतीय दंड संहिता में धारा 420)"),
+    ("IPC, धारा 302 और 420", "भारतीय न्याय संहिता की धाराएँ 103 और 318 (पूर्व में IPC, धारा 302 और 420)"),
+    ("दंड प्रक्रिया संहिता की धारा 438", "भारतीय नागरिक सुरक्षा संहिता की धारा 482 (पूर्व में दंड प्रक्रिया संहिता की धारा 438)"),
+    ("भारतीय साक्ष्य अधिनियम, 1872 की धारा 65B", "भारतीय साक्ष्य अधिनियम, 2023 की धारा 63 (पूर्व में भारतीय साक्ष्य अधिनियम, 1872 की धारा 65B)"),
+])
+def test_hindi_citation_is_rewritten_in_hindi(translator, text, expected):
+    assert translator.translate(text).text == expected
+
+
+def test_hindi_evidence_act_without_year_is_ambiguous_and_left_alone(translator):
+    # भारतीय साक्ष्य अधिनियम names both the Indian Evidence Act and the Bharatiya Sakshya Adhiniyam.
+    text = "भारतीय साक्ष्य अधिनियम की धारा 65B"
+    result = translator.translate(text)
+    assert result.text == text and not result.changes
+
+
+def test_hindi_new_code_citation_is_left_alone(translator):
+    for text in ("BNS धारा 103 लागू होती है।", "भारतीय न्याय संहिता की धारा 103"):
+        result = translator.translate(text)
+        assert result.text == text and not result.changes
+
+
+def test_hindi_omitted_and_pre_commencement_notes_are_hindi(translator):
+    omitted = translator.translate("भारतीय दंड संहिता की धारा 377").text
+    assert omitted == ("भारतीय दंड संहिता की धारा 377 (भारतीय दंड संहिता की धारा 377 भारतीय न्याय संहिता में हटा दी गई है, "
+                       "इसका कोई उत्तराधिकारी प्रावधान नहीं है)")
+    old = translator.translate("आईपीसी की धारा 302", offence_date=date(2022, 6, 1)).text
+    assert old == "आईपीसी की धारा 302 (1 जुलाई 2024 से पहले के अपराधों पर लागू; अब भारतीय न्याय संहिता की धारा 103)"
+
+
+def test_devanagari_digits_are_read_as_section_numbers():
+    assert find_citations("धारा ४९८A आईपीसी", OLD_PATTERNS)[0][2:] == ("IPC", ["498A"])
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("<Indian Penal Code>, Section <302>", "BNS Section 103 (formerly <Indian Penal Code>, Section <302>)"),
+    ("<IPC>, Section 420", "BNS Section 318 (formerly <IPC>, Section 420)"),
+    ('Under "The Indian Penal Code, 1860", Section 302.', 'Under BNS Section 103 (formerly "The Indian Penal Code, 1860", Section 302).'),
+    ("Indian Penal Code (IPC), Section 302", "BNS Section 103 (formerly Indian Penal Code (IPC), Section 302)"),
+    ("Indian Penal Code (IPC)  धारा: 302", "भारतीय न्याय संहिता की धारा 103 (पूर्व में Indian Penal Code (IPC)  धारा: 302)"),
+])
+def test_placeholder_quote_and_gloss_forms(translator, text, expected):
+    assert translator.translate(text).text == expected
+
+
+@pytest.mark.parametrize("text", [
+    'He said "IPC 302 applies"',
+    "The Indian Penal Code (1860) was replaced; the accused was 42 years old.",
+])
+def test_quotes_stay_balanced_and_bracketed_years_are_not_sections(translator, text):
+    out = translator.translate(text).text
+    assert out.count('"') == text.count('"')
+    assert "42" not in "".join(c.original for c in translator.translate(text).changes)
