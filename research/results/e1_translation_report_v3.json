@@ -1,0 +1,535 @@
+{
+  "table": "transition/ncrb_correspondence.json",
+  "translation": {
+    "NoRAG": {
+      "answers": 393,
+      "answers_changed": 212,
+      "citations_rewritten": 936,
+      "already_current": 1,
+      "unknown_old_sections": 725,
+      "nonexistent_new_sections": 0,
+      "relations": {
+        "equivalent": 518,
+        "merged": 330,
+        "split": 50,
+        "omitted": 38
+      }
+    },
+    "SimpleRAG": {
+      "answers": 393,
+      "answers_changed": 172,
+      "citations_rewritten": 403,
+      "already_current": 11,
+      "unknown_old_sections": 4,
+      "nonexistent_new_sections": 10,
+      "relations": {
+        "merged": 151,
+        "equivalent": 203,
+        "split": 19,
+        "omitted": 28,
+        "partial": 2
+      }
+    },
+    "LexAI": {
+      "answers": 393,
+      "answers_changed": 227,
+      "citations_rewritten": 930,
+      "already_current": 233,
+      "unknown_old_sections": 4,
+      "nonexistent_new_sections": 11,
+      "relations": {
+        "merged": 373,
+        "equivalent": 441,
+        "split": 43,
+        "omitted": 72,
+        "partial": 1
+      }
+    }
+  },
+  "citation_validity": {
+    "NoRAG": {
+      "section_claims": 711,
+      "invented": 7
+    },
+    "NoRAG+T": {
+      "section_claims": 1121,
+      "invented": 6
+    },
+    "SimpleRAG": {
+      "section_claims": 544,
+      "invented": 12
+    },
+    "SimpleRAG+T": {
+      "section_claims": 728,
+      "invented": 12
+    },
+    "LexAI": {
+      "section_claims": 1292,
+      "invented": 21
+    },
+    "LexAI+T": {
+      "section_claims": 1497,
+      "invented": 20
+    }
+  },
+  "comparisons": {
+    "overall (full benchmark)": {
+      "A_full": {
+        "NoRAG+T vs NoRAG": {
+          "n": 378,
+          "NoRAG+T": 85.7,
+          "NoRAG": 83.1,
+          "NoRAG+T_only": 10,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.002
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 378,
+          "NoRAG+T": 85.7,
+          "LexAI": 82.5,
+          "NoRAG+T_only": 30,
+          "LexAI_only": 18,
+          "mcnemar_p": 0.1114
+        },
+        "LexAI+T vs LexAI": {
+          "n": 378,
+          "LexAI+T": 83.1,
+          "LexAI": 82.5,
+          "LexAI+T_only": 2,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.5
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 378,
+          "SimpleRAG+T": 76.7,
+          "SimpleRAG": 75.7,
+          "SimpleRAG+T_only": 4,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.125
+        }
+      }
+    },
+    "overall (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 231,
+          "NoRAG+T": 74.9,
+          "NoRAG": 57.6,
+          "NoRAG+T_only": 40,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 231,
+          "NoRAG+T": 74.9,
+          "LexAI": 63.2,
+          "NoRAG+T_only": 45,
+          "LexAI_only": 18,
+          "mcnemar_p": 0.0009
+        },
+        "LexAI+T vs LexAI": {
+          "n": 231,
+          "LexAI+T": 69.3,
+          "LexAI": 63.2,
+          "LexAI+T_only": 14,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0001
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 231,
+          "SimpleRAG+T": 59.3,
+          "SimpleRAG": 44.2,
+          "SimpleRAG+T_only": 35,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0
+        }
+      }
+    },
+    "statute (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 163,
+          "NoRAG+T": 82.8,
+          "NoRAG": 58.3,
+          "NoRAG+T_only": 40,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 163,
+          "NoRAG+T": 82.8,
+          "LexAI": 74.8,
+          "NoRAG+T_only": 29,
+          "LexAI_only": 16,
+          "mcnemar_p": 0.0725
+        },
+        "LexAI+T vs LexAI": {
+          "n": 163,
+          "LexAI+T": 83.4,
+          "LexAI": 74.8,
+          "LexAI+T_only": 14,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0001
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 163,
+          "SimpleRAG+T": 72.4,
+          "SimpleRAG": 50.9,
+          "SimpleRAG+T_only": 35,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0
+        }
+      },
+      "B_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 163,
+          "NoRAG+T": 58.9,
+          "NoRAG": 37.4,
+          "NoRAG+T_only": 36,
+          "NoRAG_only": 1,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 163,
+          "NoRAG+T": 58.9,
+          "LexAI": 41.1,
+          "NoRAG+T_only": 54,
+          "LexAI_only": 25,
+          "mcnemar_p": 0.0015
+        },
+        "LexAI+T vs LexAI": {
+          "n": 163,
+          "LexAI+T": 55.2,
+          "LexAI": 41.1,
+          "LexAI+T_only": 25,
+          "LexAI_only": 2,
+          "mcnemar_p": 0.0
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 163,
+          "SimpleRAG+T": 53.4,
+          "SimpleRAG": 34.4,
+          "SimpleRAG+T_only": 32,
+          "SimpleRAG_only": 1,
+          "mcnemar_p": 0.0
+        }
+      }
+    },
+    "case law (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 68,
+          "NoRAG+T": 55.9,
+          "NoRAG": 55.9,
+          "NoRAG+T_only": 0,
+          "NoRAG_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 68,
+          "NoRAG+T": 55.9,
+          "LexAI": 35.3,
+          "NoRAG+T_only": 16,
+          "LexAI_only": 2,
+          "mcnemar_p": 0.0013
+        },
+        "LexAI+T vs LexAI": {
+          "n": 68,
+          "LexAI+T": 35.3,
+          "LexAI": 35.3,
+          "LexAI+T_only": 0,
+          "LexAI_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 68,
+          "SimpleRAG+T": 27.9,
+          "SimpleRAG": 27.9,
+          "SimpleRAG+T_only": 0,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "IPC to BNS transition (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 46,
+          "NoRAG+T": 93.5,
+          "NoRAG": 47.8,
+          "NoRAG+T_only": 21,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 46,
+          "NoRAG+T": 93.5,
+          "LexAI": 76.1,
+          "NoRAG+T_only": 10,
+          "LexAI_only": 2,
+          "mcnemar_p": 0.0386
+        },
+        "LexAI+T vs LexAI": {
+          "n": 46,
+          "LexAI+T": 95.7,
+          "LexAI": 76.1,
+          "LexAI+T_only": 9,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0039
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 46,
+          "SimpleRAG+T": 91.3,
+          "SimpleRAG": 45.7,
+          "SimpleRAG+T_only": 21,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0
+        }
+      },
+      "B_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 46,
+          "NoRAG+T": 69.6,
+          "NoRAG": 28.3,
+          "NoRAG+T_only": 19,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 46,
+          "NoRAG+T": 69.6,
+          "LexAI": 56.5,
+          "NoRAG+T_only": 15,
+          "LexAI_only": 9,
+          "mcnemar_p": 0.3075
+        },
+        "LexAI+T vs LexAI": {
+          "n": 46,
+          "LexAI+T": 78.3,
+          "LexAI": 56.5,
+          "LexAI+T_only": 10,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.002
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 46,
+          "SimpleRAG+T": 76.1,
+          "SimpleRAG": 32.6,
+          "SimpleRAG+T_only": 20,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0
+        }
+      }
+    },
+    "transition, in map (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 16,
+          "NoRAG+T": 100.0,
+          "NoRAG": 0.0,
+          "NoRAG+T_only": 16,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 16,
+          "NoRAG+T": 100.0,
+          "LexAI": 62.5,
+          "NoRAG+T_only": 6,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0312
+        },
+        "LexAI+T vs LexAI": {
+          "n": 16,
+          "LexAI+T": 100.0,
+          "LexAI": 62.5,
+          "LexAI+T_only": 6,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0312
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 16,
+          "SimpleRAG+T": 100.0,
+          "SimpleRAG": 6.2,
+          "SimpleRAG+T_only": 15,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0001
+        }
+      },
+      "B_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 16,
+          "NoRAG+T": 93.8,
+          "NoRAG": 0.0,
+          "NoRAG+T_only": 15,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0001
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 16,
+          "NoRAG+T": 93.8,
+          "LexAI": 56.2,
+          "NoRAG+T_only": 7,
+          "LexAI_only": 1,
+          "mcnemar_p": 0.0703
+        },
+        "LexAI+T vs LexAI": {
+          "n": 16,
+          "LexAI+T": 93.8,
+          "LexAI": 56.2,
+          "LexAI+T_only": 6,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.0312
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 16,
+          "SimpleRAG+T": 93.8,
+          "SimpleRAG": 6.2,
+          "SimpleRAG+T_only": 14,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0001
+        }
+      }
+    },
+    "transition, not in map (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 6,
+          "NoRAG+T": 100.0,
+          "NoRAG": 16.7,
+          "NoRAG+T_only": 5,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.0625
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 6,
+          "NoRAG+T": 100.0,
+          "LexAI": 50.0,
+          "NoRAG+T_only": 3,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.25
+        },
+        "LexAI+T vs LexAI": {
+          "n": 6,
+          "LexAI+T": 100.0,
+          "LexAI": 50.0,
+          "LexAI+T_only": 3,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.25
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 6,
+          "SimpleRAG+T": 100.0,
+          "SimpleRAG": 0.0,
+          "SimpleRAG+T_only": 6,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0312
+        }
+      },
+      "B_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 6,
+          "NoRAG+T": 66.7,
+          "NoRAG": 0.0,
+          "NoRAG+T_only": 4,
+          "NoRAG_only": 0,
+          "mcnemar_p": 0.125
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 6,
+          "NoRAG+T": 66.7,
+          "LexAI": 33.3,
+          "NoRAG+T_only": 3,
+          "LexAI_only": 1,
+          "mcnemar_p": 0.625
+        },
+        "LexAI+T vs LexAI": {
+          "n": 6,
+          "LexAI+T": 83.3,
+          "LexAI": 33.3,
+          "LexAI+T_only": 3,
+          "LexAI_only": 0,
+          "mcnemar_p": 0.25
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 6,
+          "SimpleRAG+T": 100.0,
+          "SimpleRAG": 0.0,
+          "SimpleRAG+T_only": 6,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 0.0312
+        }
+      }
+    },
+    "transition, no section named (non-echo)": {
+      "A_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 24,
+          "NoRAG+T": 87.5,
+          "NoRAG": 87.5,
+          "NoRAG+T_only": 0,
+          "NoRAG_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 24,
+          "NoRAG+T": 87.5,
+          "LexAI": 91.7,
+          "NoRAG+T_only": 1,
+          "LexAI_only": 2,
+          "mcnemar_p": 1.0
+        },
+        "LexAI+T vs LexAI": {
+          "n": 24,
+          "LexAI+T": 91.7,
+          "LexAI": 91.7,
+          "LexAI+T_only": 0,
+          "LexAI_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 24,
+          "SimpleRAG+T": 83.3,
+          "SimpleRAG": 83.3,
+          "SimpleRAG+T_only": 0,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 1.0
+        }
+      },
+      "B_new": {
+        "NoRAG+T vs NoRAG": {
+          "n": 24,
+          "NoRAG+T": 54.2,
+          "NoRAG": 54.2,
+          "NoRAG+T_only": 0,
+          "NoRAG_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "NoRAG+T vs LexAI": {
+          "n": 24,
+          "NoRAG+T": 54.2,
+          "LexAI": 62.5,
+          "NoRAG+T_only": 5,
+          "LexAI_only": 7,
+          "mcnemar_p": 0.7744
+        },
+        "LexAI+T vs LexAI": {
+          "n": 24,
+          "LexAI+T": 66.7,
+          "LexAI": 62.5,
+          "LexAI+T_only": 1,
+          "LexAI_only": 0,
+          "mcnemar_p": 1.0
+        },
+        "SimpleRAG+T vs SimpleRAG": {
+          "n": 24,
+          "SimpleRAG+T": 58.3,
+          "SimpleRAG": 58.3,
+          "SimpleRAG+T_only": 0,
+          "SimpleRAG_only": 0,
+          "mcnemar_p": 1.0
+        }
+      }
+    }
+  }
+}
