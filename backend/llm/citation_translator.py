@@ -40,6 +40,7 @@ NEW_ACT_ALIASES: Dict[str, List[str]] = {
     "BSA": [r"Bharatiya\s+Sakshya\s+Adhiniyam(?:,?\s*2023)?", r"BSA",
             r"भारतीय\s*साक्ष्य\s*अधिनियम\s*,?\s*2023", r"बीएसए"],
 }
+OLD_DISPLAY: Dict[str, str] = {"IPC": "IPC", "CRPC": "CrPC", "IEA": "Indian Evidence Act"}
 HINDI_NAMES: Dict[str, str] = {"BNS": "भारतीय न्याय संहिता", "BNSS": "भारतीय नागरिक सुरक्षा संहिता",
                                "BSA": "भारतीय साक्ष्य अधिनियम, 2023", "IPC": "भारतीय दंड संहिता",
                                "CRPC": "दंड प्रक्रिया संहिता", "IEA": "भारतीय साक्ष्य अधिनियम, 1872"}
@@ -220,14 +221,18 @@ class CitationTranslator:
                     ) if numbers else ""
         omitted_note = (f"{act if act != 'CRPC' else 'CrPC'} {', '.join(omitted)} omitted in the {new_act}, "
                         "no successor provision") if omitted else ""
-        if offence_date is not None and offence_date < COMMENCEMENT:
+        pre_commencement = offence_date is not None and offence_date < COMMENCEMENT
+        # Substantive liability for an earlier offence stays under the IPC (BNS s.358); procedure and
+        # evidence follow the new codes except for proceedings already pending (BNSS s.531(2)).
+        if pre_commencement and act == "IPC":
             note = "; ".join(x for x in [f"governs offences before 1 July 2024; now {new_text}" if new_text else "",
                                          omitted_note] if x)
             return f"{original} ({note})", relation
+        pending = f"; proceedings pending on 1 July 2024 continue under the {OLD_DISPLAY[act]}" if pre_commencement else ""
         if not numbers:
-            return f"{original} ({omitted_note})", relation
+            return f"{original} ({omitted_note}{pending})", relation
         tail = f"; {omitted_note}" if omitted_note else ""
-        return f"{new_text} (formerly {original}{tail})", relation
+        return f"{new_text} (formerly {original}{tail}{pending})", relation
 
     @staticmethod
     def _hindi_replacement(original: str, act: str, new_act: str, numbers: List[str], omitted: List[str],
@@ -251,14 +256,16 @@ class CitationTranslator:
         new_text = f"{HINDI_NAMES[new_act]} की {'धाराएँ' if len(numbers) > 1 else 'धारा'} {joined}" if numbers else ""
         omitted_note = (f"{HINDI_NAMES[act]} की धारा {', '.join(omitted)} {HINDI_NAMES[new_act]} में हटा दी गई है, "
                         "इसका कोई उत्तराधिकारी प्रावधान नहीं है") if omitted else ""
-        if offence_date is not None and offence_date < COMMENCEMENT:
+        pre_commencement = offence_date is not None and offence_date < COMMENCEMENT
+        if pre_commencement and act == "IPC":
             note = "; ".join(x for x in [f"1 जुलाई 2024 से पहले के अपराधों पर लागू; अब {new_text}" if new_text else "",
                                          omitted_note] if x)
             return f"{original} ({note})"
+        pending = f"; 1 जुलाई 2024 को लंबित कार्यवाहियाँ {HINDI_NAMES[act]} के अधीन जारी रहेंगी" if pre_commencement else ""
         if not numbers:
-            return f"{original} ({omitted_note})"
+            return f"{original} ({omitted_note}{pending})"
         tail = f"; {omitted_note}" if omitted_note else ""
-        return f"{new_text} (पूर्व में {original}{tail})"
+        return f"{new_text} (पूर्व में {original}{tail}{pending})"
 
     def translate(self, text: str, offence_date: Optional[date] = None) -> TranslationResult:
         """Rewrite every old-code citation in text and check new-code citations exist.
