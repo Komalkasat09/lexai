@@ -1,0 +1,31 @@
+diff --git a/dhara/config.py b/dhara/config.py
+--- a/dhara/config.py
++++ b/dhara/config.py
+@@ -21,6 +21,7 @@ class Settings(BaseSettings):
+     kaggle_username: str = "aravarun"
+
+     dhara_llm_model: str = "gpt-6-luna"
++    dhara_max_completion_tokens: int = 1_000_000  # hard cap on any one model call, retries included
+     dhara_daily_usd: float = 1.0  # what the public site may spend on the model per day
+     dhara_allowed_origins: str = "*"  # comma-separated; set to the site's address in production
+     dhara_preload: bool = False  # load the index and models at start-up instead of on the first question
+diff --git a/dhara/llm.py b/dhara/llm.py
+--- a/dhara/llm.py
++++ b/dhara/llm.py
+@@ -45,7 +45,8 @@ def json_call(
+     Empty or cut-off output (the model can spend its budget thinking) is retried with more room.
+     With `on_text` the reply is streamed, and the JSON written so far is passed on after every chunk.
+     """
+-    budget = max_tokens
++    cap = settings.dhara_max_completion_tokens
++    budget = min(max_tokens, cap)
+     api = client()  # a missing key fails here, at once, rather than as four silent retries
+     for attempt in range(4):
+         try:
+@@ -79,5 +80,5 @@ def json_call(
+         except Exception as e:  # network, rate limit, server: wait and retry; logged so it isn't invisible
+             log.warning("model call for %s failed (attempt %d): %s", purpose, attempt + 1, e)
+             time.sleep(2**attempt)
+-        budget *= 2
++        budget = min(budget * 2, cap)
+     return {}
