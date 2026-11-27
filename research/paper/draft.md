@@ -1,5 +1,7 @@
 # Rewrite, Don't Flag: Deterministic Translation of Repealed Criminal-Code Citations in LLM Answers
 
+*Superseded: the INDIACom submission is `indiacom/main.tex`; this draft predates mock reviews 1–2 and has known errors.*
+
 *Draft 1, 27 Nov 2026. Target: ICAIL 2027 (ACM; long ≤10 pp or short ≤5 pp including references; deadline 28 Jan 2027). Results marked [PENDING] are still running (E7). Every number here is from `research/final_translator_results.md` and the results files it points to; check before submission.*
 
 ---
