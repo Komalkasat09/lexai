@@ -228,3 +228,11 @@ Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal p
 ### Post-hoc analysis after mock review 1 (28 Nov 2026)
 
 Not pre-registered; reported as post hoc. `scripts/e1b_table_answerable.py` re-scores E1 and E5 without statute questions whose non-echo target is the table successor of an old section the question names (the same reason sanhita's convert task was excluded). Result: the LexEval and E5 gains are almost entirely on those questions (statute non-echo NoRAG+T vs LexAI 79.1 vs 77.5; E5 v3 vs Control 50.9 vs 50.9). Statute Drift (0 of 855 questions name an old section) and sanhita (1 of 440) are unaffected. Findings and actions: `paper/mock_review_1.md`.
+
+### E7 amendment before any rating (28 Nov 2026)
+
+Made after mock review 1 and before the sheet was sent to any rater; no ratings exist. Same seed and the same 60 items.
+- **A third version, flag only:** the original answer with each stale old-code citation marked "[repealed with effect from 1 July 2024]" and no successor given (what a detector that only flags would produce). Each item now shows rewrite, append and flag as A, B and C in an order randomised per item.
+- **A content question per version:** "Is every statement the answer makes about the provision now in force (its punishment, elements or scope) correct under the BNS/BNSS/BSA?" (Yes / No / Not applicable). This measures the risk that rewriting attaches the new code's authority to old-law content (e.g. IPC 304A → BNS 106, whose maximum rose from two to five years).
+- **Preference:** which version the rater would give a client or court (A / B / C / No preference).
+- **Analysis:** Cohen's kappa per question plus raw agreement; preference counts per version, with exact sign tests for rewrite vs append and rewrite vs flag on items where the rater chose one of the pair; share rated Correct and share with a content error per version; every flagged error listed.
