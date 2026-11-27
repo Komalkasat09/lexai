@@ -1,0 +1,397 @@
+{
+  "post_hoc": true,
+  "statute_drift": {
+    "per_model": {
+      "granite-3.3-8b": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 16.8,
+        "after_ci95": [
+          15.2,
+          18.5
+        ],
+        "ceiling_right_old_section": 19.1,
+        "stale_ipc_answers": 381,
+        "stale_recovered": 332,
+        "recovery_rate": 87.1,
+        "gained": 335,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "legal-qwen2.5-3b": {
+        "n": 1995,
+        "before": 11.8,
+        "after": 11.8,
+        "after_ci95": [
+          10.5,
+          13.3
+        ],
+        "ceiling_right_old_section": 12.0,
+        "stale_ipc_answers": 4,
+        "stale_recovered": 1,
+        "recovery_rate": 25.0,
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0,
+        "holm_p": 1.0
+      },
+      "maitreyi-1.5b": {
+        "n": 1995,
+        "before": 0.4,
+        "after": 0.6,
+        "after_ci95": [
+          0.3,
+          1.0
+        ],
+        "ceiling_right_old_section": 0.6,
+        "stale_ipc_answers": 3,
+        "stale_recovered": 3,
+        "recovery_rate": 100.0,
+        "gained": 4,
+        "lost": 0,
+        "mcnemar_p": 0.125,
+        "holm_p": 0.25
+      },
+      "mistral-7b": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 24.5,
+        "after_ci95": [
+          22.6,
+          26.4
+        ],
+        "ceiling_right_old_section": 25.8,
+        "stale_ipc_answers": 514,
+        "stale_recovered": 487,
+        "recovery_rate": 94.7,
+        "gained": 488,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "olmo2-7b": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 15.2,
+        "after_ci95": [
+          13.7,
+          16.9
+        ],
+        "ceiling_right_old_section": 15.3,
+        "stale_ipc_answers": 304,
+        "stale_recovered": 303,
+        "recovery_rate": 99.7,
+        "gained": 303,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "phi-3.5-mini": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 11.7,
+        "after_ci95": [
+          10.4,
+          13.2
+        ],
+        "ceiling_right_old_section": 11.8,
+        "stale_ipc_answers": 234,
+        "stale_recovered": 232,
+        "recovery_rate": 99.1,
+        "gained": 232,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "phi-4": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 41.6,
+        "after_ci95": [
+          39.5,
+          43.8
+        ],
+        "ceiling_right_old_section": 43.6,
+        "stale_ipc_answers": 870,
+        "stale_recovered": 825,
+        "recovery_rate": 94.8,
+        "gained": 830,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen2-7b": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 16.1,
+        "after_ci95": [
+          14.6,
+          17.8
+        ],
+        "ceiling_right_old_section": 16.5,
+        "stale_ipc_answers": 328,
+        "stale_recovered": 321,
+        "recovery_rate": 97.9,
+        "gained": 321,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen2.5-1.5b": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 2.4,
+        "after_ci95": [
+          1.8,
+          3.1
+        ],
+        "ceiling_right_old_section": 2.4,
+        "stale_ipc_answers": 48,
+        "stale_recovered": 47,
+        "recovery_rate": 97.9,
+        "gained": 47,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen2.5-14b": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 24.1,
+        "after_ci95": [
+          22.2,
+          26.0
+        ],
+        "ceiling_right_old_section": 24.5,
+        "stale_ipc_answers": 488,
+        "stale_recovered": 480,
+        "recovery_rate": 98.4,
+        "gained": 480,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen2.5-3b": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 5.4,
+        "after_ci95": [
+          4.5,
+          6.5
+        ],
+        "ceiling_right_old_section": 5.5,
+        "stale_ipc_answers": 108,
+        "stale_recovered": 107,
+        "recovery_rate": 99.1,
+        "gained": 107,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen2.5-7b": {
+        "n": 1995,
+        "before": 0.0,
+        "after": 14.9,
+        "after_ci95": [
+          13.4,
+          16.6
+        ],
+        "ceiling_right_old_section": 16.0,
+        "stale_ipc_answers": 319,
+        "stale_recovered": 296,
+        "recovery_rate": 92.8,
+        "gained": 298,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen3-14b": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 24.1,
+        "after_ci95": [
+          22.3,
+          26.0
+        ],
+        "ceiling_right_old_section": 23.7,
+        "stale_ipc_answers": 472,
+        "stale_recovered": 466,
+        "recovery_rate": 98.7,
+        "gained": 480,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "qwen3-8b": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 18.1,
+        "after_ci95": [
+          16.5,
+          19.8
+        ],
+        "ceiling_right_old_section": 18.8,
+        "stale_ipc_answers": 375,
+        "stale_recovered": 360,
+        "recovery_rate": 96.0,
+        "gained": 360,
+        "lost": 0,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      },
+      "sarvam-m": {
+        "n": 1995,
+        "before": 0.1,
+        "after": 32.3,
+        "after_ci95": [
+          30.3,
+          34.4
+        ],
+        "ceiling_right_old_section": 32.4,
+        "stale_ipc_answers": 644,
+        "stale_recovered": 644,
+        "recovery_rate": 100.0,
+        "gained": 644,
+        "lost": 2,
+        "mcnemar_p": 0.0,
+        "holm_p": 0.0
+      }
+    },
+    "by_relation": {
+      "equivalent": {
+        "answers": 9172,
+        "gained": 1574,
+        "gain_rate": 17.2
+      },
+      "merged": {
+        "answers": 8542,
+        "gained": 3300,
+        "gain_rate": 38.6
+      },
+      "omitted": {
+        "answers": 200,
+        "gained": 0,
+        "gain_rate": 0.0
+      },
+      "split": {
+        "answers": 225,
+        "gained": 43,
+        "gain_rate": 19.1
+      },
+      "partial": {
+        "answers": 31,
+        "gained": 13,
+        "gain_rate": 41.9
+      }
+    }
+  },
+  "content_exposure": {
+    "lexeval NoRAG": {
+      "rewritten_citations": 936,
+      "sharing_sentence_with_punishment": 159,
+      "share": 17.0,
+      "answers_affected": 83
+    },
+    "lexeval LexAI": {
+      "rewritten_citations": 930,
+      "sharing_sentence_with_punishment": 147,
+      "share": 15.8,
+      "answers_affected": 68
+    },
+    "statute_drift NoRAG": {
+      "rewritten_citations": 765,
+      "sharing_sentence_with_punishment": 0,
+      "share": 0.0,
+      "answers_affected": 0
+    },
+    "statute_drift LexAI": {
+      "rewritten_citations": 3153,
+      "sharing_sentence_with_punishment": 600,
+      "share": 19.0,
+      "answers_affected": 409
+    },
+    "sanhita NoRAG": {
+      "rewritten_citations": 551,
+      "sharing_sentence_with_punishment": 35,
+      "share": 6.4,
+      "answers_affected": 25
+    },
+    "sanhita LexAI": {
+      "rewritten_citations": 1027,
+      "sharing_sentence_with_punishment": 148,
+      "share": 14.4,
+      "answers_affected": 93
+    }
+  },
+  "e3_intervals": {
+    "statute_drift": {
+      "NoRAG": {
+        "n": 855,
+        "accuracy": 0.0,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "NoRAG+T": {
+        "n": 855,
+        "accuracy": 39.2,
+        "ci95": [
+          36.0,
+          42.5
+        ]
+      },
+      "LexAI": {
+        "n": 855,
+        "accuracy": 28.5,
+        "ci95": [
+          25.6,
+          31.7
+        ]
+      },
+      "LexAI+T": {
+        "n": 855,
+        "accuracy": 86.5,
+        "ci95": [
+          84.1,
+          88.7
+        ]
+      }
+    },
+    "sanhita": {
+      "NoRAG": {
+        "n": 440,
+        "accuracy": 5.2,
+        "ci95": [
+          3.5,
+          7.7
+        ]
+      },
+      "NoRAG+T": {
+        "n": 440,
+        "accuracy": 40.9,
+        "ci95": [
+          36.4,
+          45.6
+        ]
+      },
+      "LexAI": {
+        "n": 440,
+        "accuracy": 36.4,
+        "ci95": [
+          32.0,
+          41.0
+        ]
+      },
+      "LexAI+T": {
+        "n": 440,
+        "accuracy": 76.6,
+        "ci95": [
+          72.4,
+          80.3
+        ]
+      }
+    }
+  }
+}
