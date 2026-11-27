@@ -110,6 +110,35 @@ def test_offence_before_commencement_keeps_old_code(translator):
     assert result.text == "Section 302 IPC (governs offences before 1 July 2024; now BNS Section 103) applies."
 
 
+def test_procedure_before_commencement_follows_new_code_with_pending_note(translator):
+    result = translator.translate("Apply under Section 438 CrPC.", offence_date=date(2022, 5, 1))
+    assert result.text == ("Apply under BNSS Section 482 (formerly Section 438 CrPC; "
+                           "proceedings pending on 1 July 2024 continue under the CrPC).")
+
+
+def test_evidence_before_commencement_follows_new_code_with_pending_note(translator):
+    result = translator.translate("Section 65B IEA governs it.", offence_date=date(2022, 5, 1))
+    assert result.text == ("BSA Section 63 (formerly Section 65B IEA; "
+                           "proceedings pending on 1 July 2024 continue under the Indian Evidence Act) governs it.")
+
+
+def test_mixed_codes_before_commencement(translator):
+    result = translator.translate("Section 302 IPC; bail under Section 438 CrPC.", offence_date=date(2022, 5, 1))
+    assert result.text == ("Section 302 IPC (governs offences before 1 July 2024; now BNS Section 103); bail under "
+                           "BNSS Section 482 (formerly Section 438 CrPC; proceedings pending on 1 July 2024 continue "
+                           "under the CrPC).")
+
+
+def test_procedure_today_has_no_pending_note(translator):
+    assert translator.translate("Section 438 CrPC").text == "BNSS Section 482 (formerly Section 438 CrPC)"
+
+
+def test_hindi_procedure_before_commencement(translator):
+    out = translator.translate("दंड प्रक्रिया संहिता की धारा 438", offence_date=date(2022, 6, 1)).text
+    assert out == ("भारतीय नागरिक सुरक्षा संहिता की धारा 482 (पूर्व में दंड प्रक्रिया संहिता की धारा 438; "
+                   "1 जुलाई 2024 को लंबित कार्यवाहियाँ दंड प्रक्रिया संहिता के अधीन जारी रहेंगी)")
+
+
 def test_offence_after_commencement_translates(translator):
     result = translator.translate("Section 302 IPC applies.", offence_date=date(2025, 1, 1))
     assert result.text == "BNS Section 103 (formerly Section 302 IPC) applies."
