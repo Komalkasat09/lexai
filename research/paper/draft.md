@@ -1,6 +1,6 @@
 # Rewrite, Don't Flag: Deterministic Translation of Repealed Criminal-Code Citations in LLM Answers
 
-*Draft 1, 27 Nov 2026. Target: ICAIL 2027 (ACM; long ≤10 pp or short ≤5 pp including references; deadline 28 Jan 2027). Results marked [PENDING] are still running (E3 LexAI arm, E5, E7). Every number here is from `research/final_translator_results.md` and the results files it points to; check before submission.*
+*Draft 1, 27 Nov 2026. Target: ICAIL 2027 (ACM; long ≤10 pp or short ≤5 pp including references; deadline 28 Jan 2027). Results marked [PENDING] are still running (E5, E7). Every number here is from `research/final_translator_results.md` and the results files it points to; check before submission.*
 
 ---
 
@@ -17,7 +17,9 @@ We evaluate it on three benchmarks, each graded with its own code:
 
 Rewriting in place beats appending the same correction whenever the grader reads the answer's first citation. The two tie when any citation counts. Dropping stale statements never helps.
 
-[PENDING: E3 retrieval + translation result on the external benchmarks; E5; lawyer evaluation with inter-annotator agreement.]
+Translation is additive to retrieval: with our hybrid retrieval pipeline, gpt-oss-120b reaches 86.6% on Statute Drift (from 28.5%) and 76.6% on sanhita (from 36.4%), and loses no answer to translation.
+
+[PENDING: E5; lawyer evaluation with inter-annotator agreement.]
 
 ---
 
@@ -196,13 +198,20 @@ All three variants come from the same translator pass, so they carry the same in
 - **The difference is where the correct law appears, not whether it appears.** An appended answer still states the repealed provision first, and contradicts its own footnote.
 - **Dropping** never adds the right provision. It deletes useful text, and emptied 40% of the 15 models' answers (17,305 of 42,750).
 
-### 5.5 Our model with retrieval on the external benchmarks [PENDING: LexAI arm of E3]
-gpt-oss-120b without retrieval:
-- **Statute Drift:** 0.0% to 39.2% with translation (335/0).
-- **sanhita:** 5.2% to 40.9% (v3).
-- **Why translated answers still fail:** of the 520 Statute Drift answers still wrong after translation, 419 cite the wrong IPC section and 94 cite none. Translation itself is the limiting step in under 1%.
+### 5.5 Translation and retrieval on the external benchmarks
+We ran gpt-oss-120b with and without LexAI's retrieval on both external benchmarks and graded every answer with the benchmark's own code.
 
-That points to retrieval: if retrieval supplies the right old provision, translation can carry it to the new one. An interim reading on the first 219 Statute Drift questions put LexAI+T at 90.0%, against 30.6% for LexAI and 26.0% for NoRAG+T on the same questions. [PENDING: full 855 and sanhita 440; the paired comparisons NoRAG+T vs LexAI and LexAI+T vs LexAI.]
+| System (gpt-oss-120b) | Statute Drift, English current law (n=855) | sanhita, all tasks (n=440) |
+|---|---|---|
+| NoRAG | 0.0 | 5.2 |
+| NoRAG+T | 39.2 | 40.9 |
+| LexAI | 28.5 | 36.4 |
+| **LexAI+T** | **86.6** | **76.6** |
+
+- **Translation is additive to retrieval.** LexAI+T vs LexAI: 496 gained / 0 lost on Statute Drift, 177 / 0 on sanhita (both p < 0.001). On Statute Drift, 86.6% is above both of Statute Drift's BM25 repairs (71.9–77.4) and below only one LoRA run (96.7), with no training.
+- **Translation alone vs retrieval alone.** NoRAG+T beats LexAI on Statute Drift (233 / 142, p < 0.001) and ties it on sanhita (111 / 91, p = 0.18).
+- **Why translated answers still fail without retrieval.** Of the 517 NoRAG+T answers Statute Drift grades wrong, 419 cite the wrong IPC section and 94 cite none. So the model's recall of the old provision is the limit, not translation, and retrieval supplies the missing recall.
+- **Retrieval over the new codes hurts pre-commencement questions.** On sanhita's 2022 offences, where the IPC is correct, LexAI scores 26.7% against 76.7% for the model alone. All 16 questions it loses to the plain model cite the BNS despite the 2022 date. Translation neither causes nor repairs this; we report it as a limitation of the retrieval design (§6).
 
 ### 5.6 Building translation into the system [PENDING: E5]
 LexAI v3 changes two things: the NCRB table replaces the hand-written map in query handling, and translation is built in.
@@ -232,6 +241,7 @@ Design:
 - **Automatic graders.** The graders read citations, not legal reasoning. The lawyer evaluation addresses part of this [PENDING].
 - **Scope.** One jurisdiction and one transition, though the method applies to any codified renumbering with an official correspondence table.
 - **Benchmarks.** LexEval-India's key was reviewed by one advocate. sanhita's gold answers derive from the same NCRB table, so its convert task is close to a table lookup; we weight Statute Drift, whose offence table comes from two independent sources.
+- **Retrieval and the commencement date.** Our retrieval indexes only the new codes, so for offences before 1 July 2024 it pulls answers towards the BNS (sanhita 2022 offences: 26.7% vs 76.7% without retrieval). A date-aware retriever that also indexes the old codes would be needed; translation's date rule cannot undo a BNS answer.
 - **Single LLM for the RAG comparison.** Retrieval comparisons use one model (gpt-oss-120b). The 21 published answer sets cover smaller open models without retrieval.
 
 ## 7 Ethics

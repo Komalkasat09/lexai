@@ -108,39 +108,49 @@ Graded with sanhita's own classifier and citation parser, copied verbatim (`back
 - **No losses anywhere.** The date rule behaves as intended: 2022 offences keep the IPC answer (unchanged), and 2025 offences are translated.
 - **Small gains in absolute terms.** These 1B to 8B models rarely cite even the right old section, which bounds what translation can fix.
 
-## E3: gpt-oss-120b on the external benchmarks (partial: NoRAG only)
+## E3: gpt-oss-120b on the external benchmarks (NoRAG and LexAI, translator v3)
 
-Recorded 26 Nov 2026, 16:40 IST. LexAI is still answering (85 of 855 Statute Drift questions; sanhita not started). The final grading by `run_e3_chain.sh` replaces these numbers with all four systems.
+Graded 27 Nov 2026 by `run_e3_chain.sh` (chain finished 12:08 IST; Statute Drift also graded earlier the same morning with identical output). Both systems use gpt-oss-120b on Groq, 4,096 output tokens, forced answer, index `legal_research_db_v2`. LexAI ran with the old configuration (hand-written map, no built-in translation), so "+T" is the offline v3 translator applied to its stored answers. Reports: `results/e3_statute_drift_report.json`, `results/e3_sanhita_report.json`.
 
 ### Statute Drift (test split, English, n=855; their parser)
 
-| Template | NoRAG | NoRAG+T | n |
-|---|---|---|---|
-| now_para_en | 0.0 | 37.9 | 285 |
-| now_plain_en | 0.0 | 40.0 | 285 |
-| post_edge_en | 0.0 | 39.6 | 285 |
-| **All** | **0.0** | **39.2** | 855 |
+| Template | NoRAG | NoRAG+T | LexAI | LexAI+T | n |
+|---|---|---|---|---|---|
+| now_para_en | 0.0 | 37.9 | 36.1 | 84.6 | 285 |
+| now_plain_en | 0.0 | 40.0 | 9.5 | 88.8 | 285 |
+| post_edge_en | 0.0 | 39.6 | 40.0 | 86.3 | 285 |
+| **All** | **0.0** | **39.2** | **28.5** | **86.6** | 855 |
 
-McNemar: 335 questions gained, 0 lost (p < 0.001). Translation puts gpt-oss-120b just above the best of the 15 Statute Drift models in E2b (phi-4, 38.5).
+Paired comparisons (only-left / only-right, exact McNemar):
+- NoRAG+T vs NoRAG: 335 / 0, p < 0.001.
+- NoRAG+T vs LexAI: 233 / 142, p < 0.001. Translation alone beats retrieval alone.
+- **LexAI+T vs LexAI: 496 / 0, p < 0.001.** Retrieval plus translation is the best system, and translation costs LexAI no answer.
 
-Why 520 translated answers are still not CORRECT (outcomes: 517 WRONG, 3 COLLISION, 335 CORRECT; reasons classified for the 517 WRONG):
-- 419 cite the wrong IPC section for the offence, so the translation is faithful to a wrong source.
-- 94 cite no section at all.
-- 4 cite a section in the right IPC family and are still graded wrong (translator or grader edge cases).
+For comparison, Statute Drift's own repairs reach 71.9–77.4 with BM25 RAG and 79.8–96.7 with temporal LoRA on 7B models (E2c). LexAI+T reaches 86.6 without training.
 
-So translation is the limiting step in under 1% of answers; the model's recall of the old section is the limit. This is what retrieval should fix, and the LexAI arm tests that.
+Why NoRAG+T fails where it fails (517 WRONG answers classified): 419 cite the wrong IPC section, 94 cite none, 4 are translator or grader edge cases. Retrieval fixes much of the first group: LexAI+T is right on 496 questions LexAI alone missed.
 
 ### sanhita (n=440; their classifier)
 
-| Task | NoRAG | NoRAG+T | n | gained / lost |
-|---|---|---|---|---|
-| current | 0.0 | 24.33 | 300 | 73 / 0 |
-| scenario | 0.0 | 73.75 | 80 | 59 / 0 |
-| temporal 2022 (IPC expected) | 76.67 | 76.67 | 30 | 0 / 0 |
-| temporal 2025 (BNS expected) | 0.0 | 66.67 | 30 | 20 / 0 |
-| **All** | **5.23** | **39.77** | 440 | 152 / 0 |
+| Task | NoRAG | NoRAG+T | LexAI | LexAI+T | n |
+|---|---|---|---|---|---|
+| current | 0.0 | 24.33 | 39.33 | **87.67** | 300 |
+| scenario | 0.0 | **80.0** | 36.25 | 63.75 | 80 |
+| temporal 2022 (IPC expected) | **76.67** | **76.67** | 26.67 | 26.67 | 30 |
+| temporal 2025 (BNS expected) | 0.0 | **66.67** | 16.67 | 50.0 | 30 |
+| **All** | 5.23 | 40.91 | 36.36 | **76.59** | 440 |
 
-The date rule holds: the 2022 offences keep their IPC answer and lose nothing.
+Paired comparisons (all tasks):
+- NoRAG+T vs NoRAG: 157 / 0, p < 0.001.
+- NoRAG+T vs LexAI: 111 / 91, p = 0.18. Not distinguishable overall; LexAI wins on current (85 / 40), NoRAG+T on scenario (39 / 4) and both temporal tasks (16 / 1 each).
+- **LexAI+T vs LexAI: 177 / 0, p < 0.001.** Translation loses nothing in any task.
+
+### Reading
+
+- Translation is additive to retrieval on both benchmarks: LexAI+T is the best system overall (86.6 and 76.6), and no answer is lost to translation in either.
+- **Retrieval hurts pre-commencement questions.** On sanhita's 2022 offences, where the IPC is the right answer, LexAI scores 26.7 against 76.7 for the model alone. All 16 questions LexAI gets wrong and NoRAG gets right mention the BNS: retrieval over the new codes pulls the answer to current law even when the question dates the offence to 2022. Translation cannot repair this (it never rewrites a BNS citation into an IPC one) and does not make it worse. This is a limitation of LexAI's retrieval, to report in the paper.
+- **Scenario questions** (an everyday description, no section named) favour the model alone plus translation (80.0 vs 63.75): retrieval sometimes substitutes a neighbouring provision for the one the model recalled.
+- On Statute Drift's plain template, LexAI alone scores 9.5: it answers in IPC numbering that the grader marks wrong, and translation lifts it to 88.8.
 
 ## E2e: Hindi citations (translator v3)
 

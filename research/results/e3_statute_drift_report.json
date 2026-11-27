@@ -1,0 +1,70 @@
+{
+  "accuracy": {
+    "heldout_en": {
+      "NoRAG": 0.0,
+      "NoRAG+T": 39.18,
+      "LexAI": 28.54,
+      "LexAI+T": 86.55
+    },
+    "all": {
+      "NoRAG": 0.0,
+      "NoRAG+T": 39.18,
+      "LexAI": 28.54,
+      "LexAI+T": 86.55
+    }
+  },
+  "comparisons": {
+    "heldout_en": {
+      "NoRAG+T vs NoRAG": {
+        "n": 855,
+        "NoRAG+T": 39.18,
+        "NoRAG": 0.0,
+        "NoRAG+T_only": 335,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 855,
+        "NoRAG+T": 39.18,
+        "LexAI": 28.54,
+        "NoRAG+T_only": 233,
+        "LexAI_only": 142,
+        "mcnemar_p": 0.0
+      },
+      "LexAI+T vs LexAI": {
+        "n": 855,
+        "LexAI+T": 86.55,
+        "LexAI": 28.54,
+        "LexAI+T_only": 496,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.0
+      }
+    },
+    "all": {
+      "NoRAG+T vs NoRAG": {
+        "n": 855,
+        "NoRAG+T": 39.18,
+        "NoRAG": 0.0,
+        "NoRAG+T_only": 335,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 855,
+        "NoRAG+T": 39.18,
+        "LexAI": 28.54,
+        "NoRAG+T_only": 233,
+        "LexAI_only": 142,
+        "mcnemar_p": 0.0
+      },
+      "LexAI+T vs LexAI": {
+        "n": 855,
+        "LexAI+T": 86.55,
+        "LexAI": 28.54,
+        "LexAI+T_only": 496,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.0
+      }
+    }
+  }
+}

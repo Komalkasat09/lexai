@@ -42,3 +42,14 @@ Accuracy (v3, %), first-citation / any-citation reading:
 | sanhita, gpt-oss NoRAG (n=440) | 3.64 / 5.23 | **30.23** / 40.91 | 4.77 / 40.91 | 3.64 / 5.23 |
 | LexEval NoRAG, statute non-echo (n=163; B / A) | 37.4 / 58.3 | **58.9** / 82.8 | 42.9 / 82.2 | 20.9 / 42.9 |
 | LexEval LexAI, statute non-echo (n=163; B / A) | 41.1 / 74.8 | **55.2** / 83.4 | 41.7 / 83.4 | 33.1 / 71.8 |
+
+## E3 (gpt-oss-120b, graded with v3)
+
+Full tables and reading in `e2_results.md`, section E3.
+
+| Benchmark | NoRAG | NoRAG+T | LexAI | LexAI+T | LexAI+T vs LexAI |
+|---|---|---|---|---|---|
+| Statute Drift, English current law (n=855) | 0.0 | 39.2 | 28.5 | **86.6** | 496 / 0 |
+| sanhita, all tasks (n=440) | 5.2 | 40.9 | 36.4 | **76.6** | 177 / 0 |
+
+NoRAG+T vs LexAI: 233 / 142 on Statute Drift (p < 0.001); 111 / 91 on sanhita (p = 0.18). On sanhita's 2022 offences (IPC expected) LexAI scores 26.7 against 76.7 for NoRAG: retrieval over the new codes pulls the answer to BNS.

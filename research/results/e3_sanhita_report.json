@@ -1,0 +1,166 @@
+{
+  "accuracy": {
+    "current": {
+      "NoRAG": 0.0,
+      "NoRAG+T": 24.33,
+      "LexAI": 39.33,
+      "LexAI+T": 87.67
+    },
+    "scenario": {
+      "NoRAG": 0.0,
+      "NoRAG+T": 80.0,
+      "LexAI": 36.25,
+      "LexAI+T": 63.75
+    },
+    "temporal_2022": {
+      "NoRAG": 76.67,
+      "NoRAG+T": 76.67,
+      "LexAI": 26.67,
+      "LexAI+T": 26.67
+    },
+    "temporal_2025": {
+      "NoRAG": 0.0,
+      "NoRAG+T": 66.67,
+      "LexAI": 16.67,
+      "LexAI+T": 50.0
+    },
+    "all": {
+      "NoRAG": 5.23,
+      "NoRAG+T": 40.91,
+      "LexAI": 36.36,
+      "LexAI+T": 76.59
+    }
+  },
+  "comparisons": {
+    "current": {
+      "NoRAG+T vs NoRAG": {
+        "n": 300,
+        "NoRAG+T": 24.33,
+        "NoRAG": 0.0,
+        "NoRAG+T_only": 73,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 300,
+        "NoRAG+T": 24.33,
+        "LexAI": 39.33,
+        "NoRAG+T_only": 40,
+        "LexAI_only": 85,
+        "mcnemar_p": 7e-05
+      },
+      "LexAI+T vs LexAI": {
+        "n": 300,
+        "LexAI+T": 87.67,
+        "LexAI": 39.33,
+        "LexAI+T_only": 145,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.0
+      }
+    },
+    "scenario": {
+      "NoRAG+T vs NoRAG": {
+        "n": 80,
+        "NoRAG+T": 80.0,
+        "NoRAG": 0.0,
+        "NoRAG+T_only": 64,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 80,
+        "NoRAG+T": 80.0,
+        "LexAI": 36.25,
+        "NoRAG+T_only": 39,
+        "LexAI_only": 4,
+        "mcnemar_p": 0.0
+      },
+      "LexAI+T vs LexAI": {
+        "n": 80,
+        "LexAI+T": 63.75,
+        "LexAI": 36.25,
+        "LexAI+T_only": 22,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.0
+      }
+    },
+    "temporal_2022": {
+      "NoRAG+T vs NoRAG": {
+        "n": 30,
+        "NoRAG+T": 76.67,
+        "NoRAG": 76.67,
+        "NoRAG+T_only": 0,
+        "NoRAG_only": 0,
+        "mcnemar_p": 1.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 30,
+        "NoRAG+T": 76.67,
+        "LexAI": 26.67,
+        "NoRAG+T_only": 16,
+        "LexAI_only": 1,
+        "mcnemar_p": 0.00027
+      },
+      "LexAI+T vs LexAI": {
+        "n": 30,
+        "LexAI+T": 26.67,
+        "LexAI": 26.67,
+        "LexAI+T_only": 0,
+        "LexAI_only": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "temporal_2025": {
+      "NoRAG+T vs NoRAG": {
+        "n": 30,
+        "NoRAG+T": 66.67,
+        "NoRAG": 0.0,
+        "NoRAG+T_only": 20,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 30,
+        "NoRAG+T": 66.67,
+        "LexAI": 16.67,
+        "NoRAG+T_only": 16,
+        "LexAI_only": 1,
+        "mcnemar_p": 0.00027
+      },
+      "LexAI+T vs LexAI": {
+        "n": 30,
+        "LexAI+T": 50.0,
+        "LexAI": 16.67,
+        "LexAI+T_only": 10,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.00195
+      }
+    },
+    "all": {
+      "NoRAG+T vs NoRAG": {
+        "n": 440,
+        "NoRAG+T": 40.91,
+        "NoRAG": 5.23,
+        "NoRAG+T_only": 157,
+        "NoRAG_only": 0,
+        "mcnemar_p": 0.0
+      },
+      "NoRAG+T vs LexAI": {
+        "n": 440,
+        "NoRAG+T": 40.91,
+        "LexAI": 36.36,
+        "NoRAG+T_only": 111,
+        "LexAI_only": 91,
+        "mcnemar_p": 0.18114
+      },
+      "LexAI+T vs LexAI": {
+        "n": 440,
+        "LexAI+T": 76.59,
+        "LexAI": 36.36,
+        "LexAI+T_only": 177,
+        "LexAI_only": 0,
+        "mcnemar_p": 0.0
+      }
+    }
+  }
+}
