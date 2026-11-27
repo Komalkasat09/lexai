@@ -236,3 +236,12 @@ Made after mock review 1 and before the sheet was sent to any rater; no ratings 
 - **A content question per version:** "Is every statement the answer makes about the provision now in force (its punishment, elements or scope) correct under the BNS/BNSS/BSA?" (Yes / No / Not applicable). This measures the risk that rewriting attaches the new code's authority to old-law content (e.g. IPC 304A → BNS 106, whose maximum rose from two to five years).
 - **Preference:** which version the rater would give a client or court (A / B / C / No preference).
 - **Analysis:** Cohen's kappa per question plus raw agreement; preference counts per version, with exact sign tests for rewrite vs append and rewrite vs flag on items where the rater chose one of the pair; share rated Correct and share with a content error per version; every flagged error listed.
+
+### E9. Dhara as a second retrieval baseline (API calls; committed before any Dhara call, 28 Nov 2026)
+
+Mock review 1 asked for a published retrieval system next to our own pipeline. Dhara (github.com/Arav-Arun/Dhara, MIT, commit c99ba43; dataset revision b72c54f) combines BM25, bge-m3 dense and sparse retrieval and a cross-encoder over the six criminal codes and Supreme Court judgments, and a verifier that drops statements presenting a repealed section as current.
+- **Questions:** Statute Drift test split, template `now_plain_en` (n=285; current law, no date in the question). Subset chosen for quota; the same 285 questions have NoRAG and HybridRAG answers from E3.
+- **Setup:** Dhara rebuilt from its public sources at the pinned commit (no prebuilt index is published). Model gpt-oss-120b on Groq, temperature 0 (Dhara sets none; we use our runs' setting), output capped at 4,096 tokens (one-line patch to Dhara's retry budget), Groq keys rotated on rate limits. `as_of` = 2026-10-03, the date Statute Drift's questions treat as today. Scope gate on (Dhara's default); abstentions count as wrong and are reported.
+- **Answers scored:** Dhara with its verifier (as shipped), Dhara without it (the model's answer before the verifier, same run), and both after our translation (+T). Graded with Statute Drift's parser.
+- **Comparisons** (exact McNemar, same 285 questions): Dhara vs HybridRAG; Dhara vs HybridRAG+T; Dhara+T vs Dhara; Dhara with vs without verifier. Descriptive only beyond that.
+- **Gate:** before the full run, check the rebuild against the published counts (2,353 provisions, 1,310 mapping rows, 9,686 judgments) and run 3 questions.
