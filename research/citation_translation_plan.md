@@ -224,3 +224,7 @@ Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal p
   - It would not cover the benchmark's constitutional key cases (Dhara is criminal-only).
   - It gives no signal for which judgments are "landmark".
   Deferred beyond the 7 December deadline; the router covers the case-law gap for now.
+
+### Post-hoc analysis after mock review 1 (28 Nov 2026)
+
+Not pre-registered; reported as post hoc. `scripts/e1b_table_answerable.py` re-scores E1 and E5 without statute questions whose non-echo target is the table successor of an old section the question names (the same reason sanhita's convert task was excluded). Result: the LexEval and E5 gains are almost entirely on those questions (statute non-echo NoRAG+T vs LexAI 79.1 vs 77.5; E5 v3 vs Control 50.9 vs 50.9). Statute Drift (0 of 855 questions name an old section) and sanhita (1 of 440) are unaffected. Findings and actions: `paper/mock_review_1.md`.
