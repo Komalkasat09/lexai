@@ -20,6 +20,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
+from datetime import date
+
 import pandas as pd
 
 BACKEND = Path(__file__).resolve().parent.parent
@@ -28,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from e2b_statute_drift_translation import group_of, offence_date  # noqa: E402
 from evaluation.external.statute_drift_parser import classify  # noqa: E402
-from llm.citation_translator import CitationTranslator  # noqa: E402
+from llm.citation_translator import OLD_PATTERNS, CitationTranslator, find_citations, offence_date_from_text  # noqa: E402
 from score_rerun import mcnemar_exact  # noqa: E402
 
 PUNISHMENT = re.compile(r"(?i)\b(imprison\w*|fine[sd]?|death|punish\w*|years?|life)\b|कारावास|जुर्माना|मृत्युदंड|दंडनीय")
@@ -94,6 +96,8 @@ def statute_drift(sd: Path, translator: CitationTranslator) -> dict:
     base = sd / "outputs" / "results" / "baseline"
     per_model, raw_p = {}, {}
     by_relation = defaultdict(lambda: {"answers": 0, "gained": 0})
+    stale_by = defaultdict(lambda: {"stale": 0, "recovered": 0})
+    failures = Counter()
     for model_dir in sorted(p for p in base.iterdir() if (p / "gen.parquet").exists()):
         gen = pd.read_parquet(model_dir / "gen.parquet")
         gen = gen[gen.qid.isin(qs.index)]
@@ -108,6 +112,12 @@ def statute_drift(sd: Path, translator: CitationTranslator) -> dict:
             if b == "STALE_IPC":
                 stale += 1
                 recovered += a == "CORRECT"
+                lang_rel = [f"lang:{q['lang']}"] + [f"relation:{c.relation}" for c in result.changes[:1]]
+                for key in lang_rel:
+                    stale_by[key]["stale"] += 1
+                    stale_by[key]["recovered"] += a == "CORRECT"
+                if a != "CORRECT":
+                    failures[failure_reason(answer or "", q, result, translator)] += 1
             if result.changes:
                 label = primary_relation([c.relation for c in result.changes])
                 by_relation[label]["answers"] += 1
@@ -126,7 +136,54 @@ def statute_drift(sd: Path, translator: CitationTranslator) -> dict:
         per_model[name]["holm_p"] = adjusted
     for item in by_relation.values():
         item["gain_rate"] = round(100 * item["gained"] / item["answers"], 1) if item["answers"] else None
-    return {"per_model": per_model, "by_relation": dict(by_relation)}
+    for item in stale_by.values():
+        item["recovery_rate"] = round(100 * item["recovered"] / item["stale"], 1) if item["stale"] else None
+    return {"per_model": per_model, "by_relation": dict(by_relation),
+            "right_old_section_recovery_by": dict(stale_by), "unconverted_reasons": dict(failures)}
+
+
+def failure_reason(answer: str, q: dict, result, translator: CitationTranslator) -> str:
+    """Why an answer citing an IPC section of the right offence family still fails after translation.
+
+    @param answer: the original answer.
+    @param q: the Statute Drift question (bns = gold section).
+    @param result: the translation of the answer.
+    @param translator: supplies the table lookup.
+    @returns: "not detected" (no citation rewritten), "table differs from gold" (the table maps the
+              cited section to sections that exclude the benchmark's answer), or "other" (rewritten to
+              the gold section but still graded wrong, e.g. a label or grader issue).
+    """
+    if not result.changes:
+        return "not detected"
+    first = result.changes[0]
+    _, targets = translator.resolve(first.act, first.sections[0]) if first.sections else (None, [])
+    if f"BNS:{q['bns']}" not in targets:
+        return "table differs from gold"
+    return "other"
+
+
+def date_rule_accuracy(sd: Path) -> dict:
+    """How well the translator reads offence dates from Statute Drift's questions, against their date field.
+
+    @param sd: folder with unz/statute_drift_benchmark.
+    @returns: per template group, questions with a date, how many the reader got exactly, and how many
+              it put on the wrong side of 1 July 2024.
+    """
+    qs = pd.read_parquet(sd / "unz" / "statute_drift_benchmark" / "questions.parquet")
+    out = {}
+    for template, rows in qs.groupby("template"):
+        dated = rows[rows.date.notna()]
+        if dated.empty:
+            continue
+        exact = wrong_side = missed = 0
+        for text, gold in zip(dated.text, dated.date):
+            gold = offence_date(gold)
+            got = offence_date_from_text(text)
+            missed += got is None
+            exact += got == gold
+            wrong_side += got is not None and (got < date(2024, 7, 1)) != (gold < date(2024, 7, 1))
+        out[template] = {"dated": int(len(dated)), "exact": exact, "missed": missed, "wrong_side_of_commencement": wrong_side}
+    return out
 
 
 def content_exposure(translator: CitationTranslator) -> dict:
@@ -179,7 +236,8 @@ def main():
     args = ap.parse_args()
     translator = CitationTranslator()
     report = {"post_hoc": True, "statute_drift": statute_drift(args.sd, translator),
-              "content_exposure": content_exposure(translator), "e3_intervals": e3_intervals()}
+              "content_exposure": content_exposure(translator), "e3_intervals": e3_intervals(),
+              "date_rule": date_rule_accuracy(args.sd)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))

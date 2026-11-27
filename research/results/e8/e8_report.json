@@ -284,6 +284,48 @@
         "gained": 13,
         "gain_rate": 41.9
       }
+    },
+    "right_old_section_recovery_by": {
+      "lang:en": {
+        "stale": 4241,
+        "recovered": 4069,
+        "recovery_rate": 95.9
+      },
+      "relation:equivalent": {
+        "stale": 1579,
+        "recovered": 1560,
+        "recovery_rate": 98.8
+      },
+      "lang:hi": {
+        "stale": 851,
+        "recovered": 835,
+        "recovery_rate": 98.1
+      },
+      "relation:merged": {
+        "stale": 3333,
+        "recovered": 3289,
+        "recovery_rate": 98.7
+      },
+      "relation:omitted": {
+        "stale": 18,
+        "recovered": 0,
+        "recovery_rate": 0.0
+      },
+      "relation:split": {
+        "stale": 42,
+        "recovered": 42,
+        "recovery_rate": 100.0
+      },
+      "relation:partial": {
+        "stale": 13,
+        "recovered": 13,
+        "recovery_rate": 100.0
+      }
+    },
+    "unconverted_reasons": {
+      "not detected": 107,
+      "other": 7,
+      "table differs from gold": 74
     }
   },
   "content_exposure": {
@@ -392,6 +434,44 @@
           80.3
         ]
       }
+    }
+  },
+  "date_rule": {
+    "post_edge_en": {
+      "dated": 407,
+      "exact": 407,
+      "missed": 0,
+      "wrong_side_of_commencement": 0
+    },
+    "post_en": {
+      "dated": 407,
+      "exact": 407,
+      "missed": 0,
+      "wrong_side_of_commencement": 0
+    },
+    "post_hi": {
+      "dated": 407,
+      "exact": 1,
+      "missed": 77,
+      "wrong_side_of_commencement": 1
+    },
+    "pre_edge_en": {
+      "dated": 407,
+      "exact": 407,
+      "missed": 0,
+      "wrong_side_of_commencement": 0
+    },
+    "pre_en": {
+      "dated": 407,
+      "exact": 407,
+      "missed": 0,
+      "wrong_side_of_commencement": 0
+    },
+    "pre_hi": {
+      "dated": 407,
+      "exact": 1,
+      "missed": 25,
+      "wrong_side_of_commencement": 0
     }
   }
 }
