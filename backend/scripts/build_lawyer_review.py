@@ -1,10 +1,11 @@
-"""E7: build the blind sheet two advocates fill in to compare rewritten and appended answers.
+"""E7: build the blind sheet two advocates fill in to compare rewritten, appended and flagged answers.
 
 Draws 60 answers whose citations the translator changes, from the 393-query
-rerun and our answers on sanhita and Statute Drift, and shows each as two
-versions (rewritten in place, and with the same correction appended) in random
-order. Writes the sheet for the raters and, separately, the key they must not see.
-Plan: research/citation_translation_plan.md, section E7 (committed before this ran).
+rerun and our answers on sanhita and Statute Drift, and shows each as three
+versions (rewritten in place, the same correction appended, and the stale
+citations only flagged as repealed) in random order. Writes the sheet for the
+raters and, separately, the key they must not see.
+Plan: research/citation_translation_plan.md, section E7 and its amendment (both committed before any rating).
 
     python scripts/build_lawyer_review.py --out ../research/lawyer_review
 """
@@ -12,6 +13,7 @@ import argparse
 import csv
 import json
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -20,6 +22,7 @@ from typing import Dict, List
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font
+from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 BACKEND = Path(__file__).resolve().parent.parent
@@ -35,20 +38,38 @@ from sensitivity_report import load  # noqa: E402
 SEED = 20261127
 QUOTAS = {"lexeval": 30, "sanhita": 15, "statute_drift": 15}
 MAX_WORDS = 350
+LETTERS = ("A", "B", "C")
+VERSIONS = ("rewrite", "append", "flag")
+FLAG_MARK = " [repealed with effect from 1 July 2024]"
 INSTRUCTIONS = [
-    "Thank you for reviewing these answers. Each row is one legal question and two versions (A and B) of one answer.",
+    "Thank you for reviewing these answers. Each row is one legal question and three versions (A, B and C) of one answer.",
     "The versions differ only in how references to the old codes (IPC, CrPC, Evidence Act) are handled.",
     "Please judge each version as written, as if it were advice for today (the law in force now), without looking anything up beyond what you would normally check.",
-    "For each of A and B:",
+    "For each of A, B and C:",
     "  1. Correct law in force? Correct / Partly correct / Incorrect: is the law the answer presents as in force today right?",
-    "  2. Error introduced by the update? Yes / No: does the version contain a legal error caused by how old-code references are handled (wrong successor section, wrong act, misleading note)? Please add a short note if Yes.",
-    "Then: which version would you rather give to a client or a court? A / B / No preference.",
+    "  2. Content correct under the new code? Yes / No / Not applicable: is every statement the answer makes about the provision now in force (its punishment, elements or scope) correct under the BNS, BNSS or BSA? Not applicable if it makes no such statement.",
+    "  3. Error introduced by the update? Yes / No: does the version contain a legal error caused by how old-code references are handled (wrong successor section, wrong act, misleading note)? Please add a short note if Yes.",
+    "Then: which version would you rather give to a client or a court? A / B / C / No preference.",
     "Please work independently and do not discuss the items with the other reviewer until both of you have finished.",
     "",
     "Reviewer name:",
     "Bar enrolment year:",
     "Date completed:",
 ]
+
+
+def flag_only(answer: str, originals: List[str]) -> str:
+    """Mark each stale old-code citation as repealed, without naming a successor.
+
+    @param answer: the stored answer.
+    @param originals: the citation texts the translator rewrote.
+    @returns: the answer with each of those citations followed by the repeal mark.
+    """
+    if not originals:
+        return answer
+    # One pass, longest first, so a citation inside a longer one is not marked twice.
+    pattern = "|".join(re.escape(o) for o in sorted(set(originals), key=len, reverse=True))
+    return re.sub(pattern, lambda m: m.group(0) + FLAG_MARK, answer)
 
 
 def lexeval_pool(translator: CitationTranslator) -> List[dict]:
@@ -126,6 +147,7 @@ def main():
             result = translator.translate(item["answer"])
             relations = sorted({c.relation for c in result.changes})
             changed.append({**item, "rewrite": texts["rewrite"], "append": texts["append"],
+                            "flag": flag_only(item["answer"], [c.original for c in result.changes]),
                             "relation": "split" if "split" in relations else ("omitted" if "omitted" in relations else
                                         ("merged" if "merged" in relations else relations[0])),
                             "relations": ",".join(relations)})
@@ -141,33 +163,39 @@ def main():
         ins.cell(row=i, column=1, value=line)
     ins.column_dimensions["A"].width = 140
     ws = wb.create_sheet("Items")
-    headers = ["Item", "Question", "Answer A", "Answer B", "A: correct law in force?", "A: error introduced by the update?",
-               "A: note", "B: correct law in force?", "B: error introduced by the update?", "B: note",
-               "Which would you rather give a client or court?", "Comments"]
+    headers = ["Item", "Question"] + [f"Answer {x}" for x in LETTERS]
+    for x in LETTERS:
+        headers += [f"{x}: correct law in force?", f"{x}: content correct under the new code?",
+                    f"{x}: error introduced by the update?", f"{x}: note"]
+    headers += ["Which would you rather give a client or court?", "Comments"]
     ws.append(headers)
     for c in ws[1]:
         c.font = Font(bold=True)
     key_rows = []
     for n, item in enumerate(items, start=1):
-        a_is_rewrite = rng.random() < 0.5
-        a, b = (item["rewrite"], item["append"]) if a_is_rewrite else (item["append"], item["rewrite"])
-        ws.append([n, item["question"], a, b] + [""] * 8)
-        key_rows.append({"item": n, "A": "rewrite" if a_is_rewrite else "append",
-                         "B": "append" if a_is_rewrite else "rewrite", "source": item["source"],
+        order = list(VERSIONS)
+        rng.shuffle(order)
+        ws.append([n, item["question"]] + [item[v] for v in order] + [""] * (4 * len(LETTERS) + 2))
+        key_rows.append({"item": n, **dict(zip(LETTERS, order)), "source": item["source"],
                          "system": item["system"], "id": item["id"], "relations": item["relations"]})
-    widths = {"A": 6, "B": 45, "C": 60, "D": 60, "E": 16, "F": 16, "G": 25, "H": 16, "I": 16, "J": 25, "K": 18, "L": 25}
-    for col, w in widths.items():
-        ws.column_dimensions[col].width = w
+    for i, header in enumerate(headers, start=1):
+        width = 6 if header == "Item" else 45 if header == "Question" else 60 if header.startswith("Answer") else 18
+        ws.column_dimensions[get_column_letter(i)].width = width
     for row in ws.iter_rows(min_row=2):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
     last = len(items) + 1
-    for cols, options in ((("E", "H"), "Correct,Partly correct,Incorrect"), (("F", "I"), "Yes,No"),
-                          (("K",), "A,B,No preference")):
+    choices = {"correct law in force?": "Correct,Partly correct,Incorrect",
+               "content correct under the new code?": "Yes,No,Not applicable",
+               "error introduced by the update?": "Yes,No",
+               "Which would you rather give a client or court?": "A,B,C,No preference"}
+    for suffix, options in choices.items():
         dv = DataValidation(type="list", formula1=f'"{options}"', allow_blank=True)
         ws.add_data_validation(dv)
-        for col in cols:
-            dv.add(f"{col}2:{col}{last}")
+        for i, header in enumerate(headers, start=1):
+            if header.endswith(suffix):
+                col = get_column_letter(i)
+                dv.add(f"{col}2:{col}{last}")
     sheet = args.out / "citation_review_sheet.xlsx"
     wb.save(sheet)
     key = args.out / "citation_review_KEY_do_not_send.csv"
@@ -178,7 +206,7 @@ def main():
     summary = {"seed": SEED, "pools": stats, "items": len(items),
                "by_source": Counter(r["source"] for r in key_rows),
                "by_primary_relation": Counter(i["relation"] for i in items),
-               "rewrite_shown_as_A": sum(r["A"] == "rewrite" for r in key_rows)}
+               "rewrite_position": Counter(next(x for x in LETTERS if r[x] == "rewrite") for r in key_rows)}
     (args.out / "sample_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print("wrote", sheet, "and", key)
