@@ -39,7 +39,7 @@ Translation is additive to retrieval: with our hybrid retrieval pipeline, gpt-os
 
 **Existing remedies:**
 - Retrieval over the new codes [Legal Assist AI; Dhara].
-- Temporal fine-tuning, which works but costs general ability (Statute Drift's LoRA lowers Mistral-7B's MMLU by 28.6 points).
+- Temporal fine-tuning, which works but costs general ability (on Mistral-7B, Statute Drift's temporal LoRA lowers MMLU by 14.4 points and a plain LoRA by 28.6).
 - Prompting with the date or a notice, which barely helps.
 - Verifiers that flag stale citations (sanhita), drop them (Dhara), or veto the answer (IPC2BNS-Verify).
 
@@ -60,7 +60,7 @@ All experiments were planned and their scripts committed before they ran.
 
 **Stale law in LLMs.** Several benchmarks show that models know new law but do not apply it:
 - Statute Drift [Sahay et al. 2026] and sanhita [2026] measure the Indian transition directly.
-- TALD [Huang et al. 2026] finds Chinese models apply the wrong version of the Civil Code even when probes show they know both.
+- TALD [Huang et al. 2026] finds LLMs apply the wrong version of China's Civil Code even when probes show they know both.
 - Prior, Schultz and Grabmair [ICAIL 2026] show date-filtered retrieval repairs post-cutoff German statute questions.
 - FiscalQA Pro [Cymbler et al. 2026] reports that current-version RAG does not fix temporal misgrounding in French tax law, while a multi-version retriever does.
 - NitiBench+ [2026] notes that none of 53 legal benchmarks grades the version of the law.
@@ -77,8 +77,9 @@ All experiments were planned and their scripts committed before they ran.
   - Dhara's verifier drops statements presenting a repealed section as current;
   - IPC2BNS-Verify vetoes or abstains;
   - Pratik2207's agent flags contradictions, and lists automatic repair as future work.
-- *Fine-tuning instead:* Hu et al. [COLING 2025] replace statutes in model answers with the most similar database statute, but only to build fine-tuning data.
-- *What none of these does:* rewrite citations at inference time, or measure accuracy after correction. We do both, and compare rewriting with appending and dropping directly (§5.4).
+- *Other places the table is used:* Dhara annotates old sections in court judgments with current numbers; Pratik2207's agent maps IPC sections in the user's question.
+- *Fine-tuning instead:* Hu et al. [COLING 2025] replace statutes in model answers with the most similar database statute, mainly to build fine-tuning data, and have lawyers check the replacements.
+- *What none of these does:* rewrite the citations in a model's answer at inference time and measure benchmark accuracy after the rewrite. We do both, and compare rewriting with appending and dropping directly (§5.4).
 
 **Deciding when to retrieve.** Adaptive-RAG and Self-RAG cover this. We use a simple router only as an application (§5.6).
 
@@ -259,4 +260,4 @@ Design:
 - Prior, Schultz, Grabmair. Asking for an old friend. ICAIL 2026.
 - Huang et al. When do LLMs apply the wrong law? arXiv 2608.14610. Cymbler, Guez, Fabre. Temporal misgrounding (FiscalQA Pro), arXiv 2608.09393. NitiBench+, arXiv 2611.03576. LexKairos, arXiv 2608.09106.
 - Legal Assist AI, arXiv 2505.22003. IL-TUR, ACL 2024. IL-PCSR, EMNLP 2025. ILSIC, EACL 2026.
-- Jeong et al. Adaptive-RAG, NAACL 2024. Asai et al. Self-RAG, ICLR 2024. Wu et al. SR-RAG, arXiv 2504.01018.
+- (Full verified list: latex/refs.bib and latex/reference_check.md.) Jeong et al. Adaptive-RAG, NAACL 2024. Asai et al. Self-RAG, ICLR 2024. Wu et al. SR-RAG, arXiv 2504.01018.
