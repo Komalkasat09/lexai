@@ -192,7 +192,7 @@ Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal p
 - [x] E2b: translation on Statute Drift's stored answers of 15 models, scored with their parser (results in `e2_results.md`)
 - [x] E2c: translation on top of Statute Drift's repairs (RAG+T 92.6% on Qwen2.5-7B, above their best LoRA)
 - [x] E2d: translation on sanhita's six published models (no losses; scenario 0 -> 12.7%)
-- [x] E3: gpt-oss-120b on Statute Drift (855) and sanhita (440): LexAI+T best on both (86.6 / 76.6), 496/0 and 177/0 over LexAI; retrieval hurts sanhita's 2022 offences (`e2_results.md`)
+- [x] E3: gpt-oss-120b on Statute Drift (855) and sanhita (440): LexAI+T best on both (86.5 / 76.6), 496/0 and 177/0 over LexAI; retrieval hurts sanhita's 2022 offences (`e2_results.md`)
 - [x] Translator: Devanagari (Hindi) citations (E2e)
 - [x] E3: run external benchmarks (needs API quota)
 - [ ] E4: structured-slot and router runs (needs API quota)

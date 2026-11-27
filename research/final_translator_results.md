@@ -49,7 +49,7 @@ Full tables and reading in `e2_results.md`, section E3.
 
 | Benchmark | NoRAG | NoRAG+T | LexAI | LexAI+T | LexAI+T vs LexAI |
 |---|---|---|---|---|---|
-| Statute Drift, English current law (n=855) | 0.0 | 39.2 | 28.5 | **86.6** | 496 / 0 |
+| Statute Drift, English current law (n=855) | 0.0 | 39.2 | 28.5 | **86.5** | 496 / 0 |
 | sanhita, all tasks (n=440) | 5.2 | 40.9 | 36.4 | **76.6** | 177 / 0 |
 
 NoRAG+T vs LexAI: 233 / 142 on Statute Drift (p < 0.001); 111 / 91 on sanhita (p = 0.18). On sanhita's 2022 offences (IPC expected) LexAI scores 26.7 against 76.7 for NoRAG: retrieval over the new codes pulls the answer to BNS.

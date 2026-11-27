@@ -119,14 +119,14 @@ Graded 27 Nov 2026 by `run_e3_chain.sh` (chain finished 12:08 IST; Statute Drift
 | now_para_en | 0.0 | 37.9 | 36.1 | 84.6 | 285 |
 | now_plain_en | 0.0 | 40.0 | 9.5 | 88.8 | 285 |
 | post_edge_en | 0.0 | 39.6 | 40.0 | 86.3 | 285 |
-| **All** | **0.0** | **39.2** | **28.5** | **86.6** | 855 |
+| **All** | **0.0** | **39.2** | **28.5** | **86.5** | 855 |
 
 Paired comparisons (only-left / only-right, exact McNemar):
 - NoRAG+T vs NoRAG: 335 / 0, p < 0.001.
 - NoRAG+T vs LexAI: 233 / 142, p < 0.001. Translation alone beats retrieval alone.
 - **LexAI+T vs LexAI: 496 / 0, p < 0.001.** Retrieval plus translation is the best system, and translation costs LexAI no answer.
 
-For comparison, Statute Drift's own repairs reach 71.9–77.4 with BM25 RAG and 79.8–96.7 with temporal LoRA on 7B models (E2c). LexAI+T reaches 86.6 without training.
+For comparison, Statute Drift's own repairs reach 71.9–77.4 with BM25 RAG and 79.8–96.7 with temporal LoRA on 7B models (E2c). LexAI+T reaches 86.5 without training.
 
 Why NoRAG+T fails where it fails (517 WRONG answers classified): 419 cite the wrong IPC section, 94 cite none, 4 are translator or grader edge cases. Retrieval fixes much of the first group: LexAI+T is right on 496 questions LexAI alone missed.
 
@@ -147,7 +147,7 @@ Paired comparisons (all tasks):
 
 ### Reading
 
-- Translation is additive to retrieval on both benchmarks: LexAI+T is the best system overall (86.6 and 76.6), and no answer is lost to translation in either.
+- Translation is additive to retrieval on both benchmarks: LexAI+T is the best system overall (86.5 and 76.6), and no answer is lost to translation in either.
 - **Retrieval hurts pre-commencement questions.** On sanhita's 2022 offences, where the IPC is the right answer, LexAI scores 26.7 against 76.7 for the model alone. All 16 questions LexAI gets wrong and NoRAG gets right mention the BNS: retrieval over the new codes pulls the answer to current law even when the question dates the offence to 2022. Translation cannot repair this (it never rewrites a BNS citation into an IPC one) and does not make it worse. This is a limitation of LexAI's retrieval, to report in the paper.
 - **Scenario questions** (an everyday description, no section named) favour the model alone plus translation (80.0 vs 63.75): retrieval sometimes substitutes a neighbouring provision for the one the model recalled.
 - On Statute Drift's plain template, LexAI alone scores 9.5: it answers in IPC numbering that the grader marks wrong, and translation lifts it to 88.8.
