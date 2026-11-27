@@ -1,0 +1,206 @@
+%% Rewrite, Don't Flag -- ICAIL 2027 submission (ACM sigconf, anonymised for review).
+%% Every number comes from research/final_translator_results.md and the files it points to.
+%% Build: latexmk -pdf main.tex
+\documentclass[sigconf,review,anonymous]{acmart}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+%% Names that identify the authors under double-blind review are set here only.
+\newcommand{\sys}{HybridRAG}            % our retrieval pipeline
+\newcommand{\bench}{LexEval-India}      % our benchmark
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\newcommand{\T}{{+}T}
+
+\setcopyright{none}
+\acmConference[ICAIL 2027]{Twenty-First International Conference on Artificial Intelligence and Law}{June 2027}{}
+\acmYear{2027}
+
+\begin{document}
+
+\title{Rewrite, Don't Flag: Deterministic Translation of Repealed Criminal-Code Citations in LLM Answers}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{}}
+
+\begin{abstract}
+On 1 July 2024 India replaced the Indian Penal Code (IPC), the Code of Criminal Procedure (CrPC) and the Indian Evidence Act (IEA) with the Bharatiya Nyaya Sanhita (BNS), the Bharatiya Nagarik Suraksha Sanhita (BNSS) and the Bharatiya Sakshya Adhiniyam (BSA), renumbering nearly every provision. Large language models trained mostly on pre-2024 text keep answering in the repealed numbering. Concurrent tools detect such citations and flag them, append a suggested successor, or drop the statement. We instead rewrite each old-code citation in place, deterministically, using the official correspondence table of the National Crime Records Bureau. The resolver handles one-to-one, merged, split and omitted provisions, keeps the old code for offences committed before commencement, and reads English and Hindi citations, with no training and no model calls.
+We evaluate it on three benchmarks, each graded with its own code. On Statute Drift's published answers from 15 open-weight models, every model improves; pooled English current-law accuracy rises from 1.1\% to 20.2\% and Hindi from 0.2\% to 10.2\%, with 2 answers lost out of 42,750. With gpt-oss-120b and a hybrid retrieval pipeline, translation lifts accuracy from 28.5\% to 86.6\% on Statute Drift and from 36.4\% to 76.6\% on sanhita, losing no answer. Rewriting in place beats appending the same correction whenever the grader reads the answer's first citation, and ties when any citation counts; dropping stale statements never helps.
+\pending{E5; lawyer evaluation with inter-annotator agreement.}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10010405.10010455.10010458</concept_id><concept_desc>Applied computing~Law</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010147.10010178.10010179</concept_id><concept_desc>Computing methodologies~Natural language processing</concept_desc><concept_significance>500</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Applied computing~Law}
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\keywords{legal citation, statutory change, retrieval-augmented generation, post-hoc correction, Indian criminal law}
+
+\maketitle
+
+\section{Introduction}
+
+India's new criminal codes came into force on 1 July 2024, and the renumbering is extensive. Murder moved from IPC s.302 to BNS s.103 and cheating from IPC s.420 to BNS s.318; cruelty by a husband or his relatives (IPC s.498A) was split across BNS ss.85 and 86; and some provisions, such as IPC s.377 and the sedition provision s.124A, have no direct successor. Offences committed before commencement are still tried under the old codes (BNSS s.531; Art.~20(1) of the Constitution), so the correct citation depends on when the offence happened as well as on what it was.
+
+Language models answer from training data dominated by the old numbering. Statute Drift~\cite{sahay2026statutedrift} reports a median current-law accuracy of 0\% across 15 open-weight models, with the IPC named in a median 82.5\% of answers, and sanhita~\cite{sanhita2026} finds that none of 1,500 answers named the law in force. Existing remedies retrieve over the new codes~\cite{legalassist2025,dhara2026}; fine-tune on the new law, which works but costs general ability (Statute Drift's temporal LoRA lowers Mistral-7B's MMLU by 28.6 points); add the date or a notice to the prompt, which barely helps; or verify the answer and flag stale citations~\cite{sanhita2026}, drop them~\cite{dhara2026}, or veto it~\cite{ipc2bnsverify2026}.
+
+We take a simpler route. A model may cite the old code, but if it cites the right old provision, the correct new provision is a table lookup away. We therefore rewrite each old-code citation in the answer, in place, into its successor under the official correspondence table, e.g.\ ``BNS Section 103 (formerly Section 302 IPC)''. The rewrite is deterministic, auditable and immediate, and its ceiling is set by whether the model recalls the right old provision.
+
+Our contributions are:
+\begin{enumerate}
+\item A deterministic, inference-time citation resolver for the IPC/CrPC/IEA to BNS/BNSS/BSA transition that handles merged, split and omitted provisions and the commencement date, and reads English and Hindi (Devanagari) citations. Code and table are released.
+\item An evaluation across three benchmarks, 21 published answer sets and gpt-oss-120b, each graded with the benchmark's own code behind reproduction gates, including a head-to-head comparison with retrieval-augmented generation on the same model.
+\item A controlled comparison of rewriting with appending and with dropping, the strategies concurrent tools use, built from the same table lookup.
+\item Smaller findings: our own benchmark leaks its answers (147 of 378 questions contain their own answer); translation is additive to retrieval; and retrieval over the new codes hurts questions about offences committed before commencement.
+\end{enumerate}
+Every experiment's plan and analysis script were committed before it ran.
+
+\section{Related Work}
+
+\paragraph{Stale law in LLMs.} Several benchmarks show that models know new law but do not apply it. Statute Drift~\cite{sahay2026statutedrift} and sanhita~\cite{sanhita2026} measure the Indian transition directly. TALD~\cite{huang2026tald} finds that Chinese models apply the wrong version of the Civil Code even when probes show they know both. Prior et al.~\cite{prior2026oldfriend} show that date-filtered retrieval repairs post-cutoff German statute questions, while FiscalQA Pro~\cite{cymbler2026fiscalqa} reports that current-version retrieval does not fix temporal misgrounding in French tax law but a multi-version retriever does. NitiBench+~\cite{nitibench2026} notes that none of 53 legal benchmarks grades the version of the law.
+
+\paragraph{Indian legal NLP and RAG.} Benchmarks include IL-TUR~\cite{iltur2024}, IL-PCSR~\cite{ilpcsr2025} and ILSIC~\cite{ilsic2026}. Legal Assist AI~\cite{legalassist2025} performs retrieval over the BNS and BNSS; Dhara~\cite{dhara2026} combines BM25, dense retrieval and a cross-encoder with an IPC--BNS citation graph derived from the official table. Our pipeline, \sys, is one more instance of this design, and we claim nothing new for it.
+
+\paragraph{Checking and correcting citations.} RARR~\cite{gao2023rarr} and CiteFix~\cite{citefix2025} revise model output after generation. Concurrent, unpublished tools act on the same table in other ways: sanhita detects stale, omitted, nonexistent and carry-over citations and suggests appending successors; Dhara's verifier drops statements that present a repealed section as current; IPC2BNS-Verify~\cite{ipc2bnsverify2026} vetoes or abstains; and a further agent~\cite{pratik2026agent} flags contradictions and lists automatic repair as future work. Hu et al.~\cite{hu2025coling} replace statutes in model answers with the most similar database statute, but only to build fine-tuning data. None of these rewrites citations at inference time or measures accuracy after correction; we do both, and compare rewriting with appending and dropping directly (§\ref{sec:flag}).
+
+\section{Method}
+
+\paragraph{Correspondence table.} We build the table from the official correspondence from the IPC, CrPC and IEA to the BNS, BNSS and BSA published by the National Crime Records Bureau~\cite{ncrb2024table}, as distributed in the Dhara dataset (CC-BY-4.0, pinned revision). It covers 1,274 old-code sections: 953 equivalent, 274 merged into a broader new section, 7 split across several new sections, 5 partial and 35 omitted. Checking it against the hand-written map our pipeline originally used found 21 disagreements, all errors in the hand-written map (e.g.\ IPC 396 mapped to BNS 311 instead of 310).
+
+\paragraph{Detection.} Regular expressions find citations of both the old and the new codes. English forms include ``Section 302 of the IPC'', ``IPC 302'', ``302 IPC'', ``u/s 498-A'', lists (``Sections 85 and 86''), sub-sections (``2(1)(c)'') and lettered or hyphenated suffixes (``120-B''). Hindi forms include the act names and their abbreviations (e.g.\ \emph{bh\=arat\=iya da\d{n}\d{d} sa\d{m}hit\=a}, \emph{\=a\=ip\=is\=i}), the section marker \emph{dh\=ar\=a} and its plural, possessive particles, conjunctions and Devanagari digits. The IEA and the BSA share the Hindi name \emph{bh\=arat\=iya s\=akshya adhiniyam}, so each is read only together with its year. Two further forms were found on held-out development data: a gloss after the act name (``Indian Penal Code (IPC), Section 302'') and literal template placeholders (``<Indian Penal Code>, Section <302>'').
+
+\paragraph{Resolution and rewriting.} Each detected old section is looked up in the table and the citation is replaced with text naming the successor while keeping the original in brackets: ``BNS Section 103 (formerly Section 302 IPC)'' for a one-to-one relation and ``BNS Sections 85 and 86 (formerly Section 498A IPC)'' for a split. An omitted section is kept and annotated as having no successor. If the question dates the offence before 1 July 2024, the old citation is kept and annotated (``governs offences before 1 July 2024; now BNS Section 103''). Hindi citations are rewritten in Hindi. A citation is left alone if the answer already gives all its successors within 80 characters, and new-code citations to sections that do not exist are flagged. The procedure is deterministic, makes no model calls, and runs in milliseconds per answer.
+
+\section{Experimental Setup}
+
+\paragraph{Benchmarks.} \bench{} is our benchmark of 393 questions in seven categories, of which 378 are scored (300 statute, 78 case law); its answer key was reviewed by a practising advocate. We found that 147 of the 378 questions contain their own answer (e.g.\ ``What does IPC 302 become under the BNS?'' when the key accepts ``IPC 302''), so we report \emph{non-echo} scores ($n=231$) that count only targets not written in the question. Under rule~A any acceptable citation counts; under rule~B the first new-code citation must be correct.
+Statute Drift~\cite{sahay2026statutedrift} has 4,884 English and Hindi questions on 407 offences, split into development and test offences. We use the test split and the published answers of 15 open-weight models, graded with the benchmark's own parser, which reads the first act--section pair in the answer.
+sanhita~\cite{sanhita2026} has 740 questions in four tasks (convert, current, scenario, temporal). We use the published answers of six models, graded with its own classifier, which accepts any correct citation; we exclude the convert task, whose gold answers are the table itself.
+
+\paragraph{Systems.} Where we generate answers, the model is gpt-oss-120b~\cite{openai2025gptoss} (Groq; 4,096 output tokens; forced answer). NoRAG is the model alone; SimpleRAG adds dense retrieval over the new codes; \sys{} uses hybrid BM25, dense and cross-encoder retrieval with keyword rules for transition questions, over an index of 2,604 sections from 11 acts. A learned transition classifier exists in the code base but its weights were never trained, so every run used the keyword rules. ``\T'' denotes the same answers after translation.
+
+\paragraph{Gates and statistics.} On untranslated answers our copies of the graders reproduce the published grades exactly: Statute Drift on 100\% of answers, sanhita for every model and task, and Statute Drift's repair table within 0.5 points. All comparisons are paired and tested with exact McNemar tests; we report counts of questions right only under each system. Each experiment's plan and analysis script were committed before it ran.
+
+\section{Results}
+
+\subsection{Translation versus retrieval on the same model}
+
+\begin{table*}[t]
+\caption{\bench, gpt-oss-120b, accuracy (\%). Parentheses: questions right only under the left system / only under the right.}
+\label{tab:lexeval}
+\small
+\begin{tabular}{lccc}
+\toprule
+& Non-echo, rule A ($n$=231) & Statute non-echo, rule B ($n$=163) & Transition non-echo, rule A ($n$=46) \\
+\midrule
+NoRAG\T{} vs NoRAG & 74.9 vs 57.6 (40/0) & 58.9 vs 37.4 (36/1) & 93.5 vs 47.8 (21/0) \\
+NoRAG\T{} vs \sys & \textbf{74.9 vs 63.2} (45/18, $p<.001$) & 58.9 vs 41.1 (54/25, $p=.002$) & 93.5 vs 76.1 (10/2, $p=.04$) \\
+\sys\T{} vs \sys & 69.3 vs 63.2 (14/0) & 55.2 vs 41.1 (25/2) & 95.7 vs 76.1 (9/0) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:lexeval} compares translation with retrieval on our benchmark. Translation of the plain model's answers outperforms our retrieval pipeline on non-echo questions (74.9\% vs 63.2\%), and translation almost never costs an answer a system originally got right: none under rule~A and at most two under rule~B. As expected it has no effect on case-law questions (NoRAG 55.9\% vs \sys{} 35.3\%). On the full benchmark, including echo questions, NoRAG\T{} scores 85.7\% against 82.5\% for \sys{} ($p=0.11$), which shows how echo questions mask the difference.
+
+\subsection{Published answers of 21 model runs}
+
+On Statute Drift's test split, pooled over 15 models, English current-law accuracy rises from 1.1\% to 20.2\% (4,073 answers gained, 2 lost) and Hindi from 0.2\% to 10.2\% (857/0). On pre-commencement questions, where the IPC is expected, accuracy is unchanged (20.2\% to 20.2\% in English, 0/3; 11.5\% to 11.4\% in Hindi, 0/4); §\ref{sec:errors} explains the losses. All 15 models improve and 13 improve significantly; the largest gains are phi-4 (0.0\% to 40.1\%), sarvam-m (0.1\% to 32.3\%) and Mistral-7B (0.0\% to 30.0\%). The other two are legal-qwen2.5-3b, which already answers in BNS numbers, and maitreyi-1.5b, which rarely cites a section at all. The ceiling for each model is how often it cites the right IPC section.
+On sanhita's six models, scenario accuracy rises from 0.0\% to 12.7\% and temporal-2025 from 0.0\% to 13.3\%; temporal-2022, where the IPC is expected, is unchanged, and no answer is lost.
+
+\subsection{Translation on top of published repairs}
+
+\begin{table}[t]
+\caption{Statute Drift's own repair runs, current-law accuracy (\%) before $\rightarrow$ after translation.}
+\label{tab:repairs}
+\small
+\begin{tabular}{lcc}
+\toprule
+Repair & Qwen2.5-7B & Mistral-7B \\
+\midrule
+Date line in prompt & 0.0 $\rightarrow$ 20.2 & 0.0 $\rightarrow$ 31.0 \\
+BM25 RAG over the table & 77.4 $\rightarrow$ \textbf{92.6} & 71.9 $\rightarrow$ \textbf{88.5} \\
+Temporal LoRA (their best) & 79.8 (unchanged) & 96.7 (unchanged) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:repairs} applies translation to Statute Drift's published repair runs. Retrieval plus translation exceeds every published repair on Qwen2.5-7B and comes within 8 points of the temporal LoRA on Mistral-7B, without training. Translation leaves the LoRA runs unchanged because they already answer in BNS numbering.
+
+\subsection{Rewrite versus append versus drop}
+\label{sec:flag}
+
+\begin{table}[t]
+\caption{Rewrite vs append vs drop, accuracy (\%). All three come from one translator pass and carry the same information.}
+\label{tab:flag}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Answer set & Reading & Orig. & Rewr. & App. & Drop \\
+\midrule
+Statute Drift, & first cit. & 5.8 & \textbf{17.3} & 5.8 & 5.8 \\
+15 models ($n$=42,750) & any cit. & 5.8 & 17.4 & 17.4 & 5.8 \\
+sanhita, & first cit. & 3.6 & \textbf{30.2} & 4.8 & 3.6 \\
+gpt-oss-120b ($n$=440) & any cit. & 5.2 & 40.9 & 40.9 & 5.2 \\
+\bench, \sys, & rule B & 41.1 & \textbf{55.2} & 41.7 & 33.1 \\
+statute non-echo ($n$=163) & rule A & 74.8 & 83.4 & 83.4 & 71.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Concurrent tools append a correction or drop the stale statement rather than rewrite. To compare the three actions with the information held fixed, we derive all three from the same translator pass: \emph{rewrite} replaces citations in place; \emph{append} keeps the original answer and adds a note with exactly the same replacement texts; \emph{drop} deletes sentences that hold a stale citation (Table~\ref{tab:flag}).
+When the grader reads the answer's first citation, rewriting wins everywhere. Counting answers right only under rewrite against only under append: 4,925/3 on Statute Drift, 91/0 on sanhita's six models and 112/0 for gpt-oss-120b, and 24/2 to 27/1 on \bench{} (all $p<0.001$).
+When any citation counts, the two tie, except on Statute Drift's 15 models, where append wins 18 to 2; this is a grader artifact of mislabelled codes (§\ref{sec:errors}). The difference is therefore where the correct law appears, not whether it appears: an appended answer still states the repealed provision first and then contradicts it in a footnote. Dropping never adds the right provision; it deletes useful text, and emptied 40\% of the 15 models' answers (17,305 of 42,750).
+
+\subsection{Translation and retrieval on the external benchmarks}
+
+\begin{table}[t]
+\caption{gpt-oss-120b on the external benchmarks, accuracy (\%), each graded with the benchmark's own code.}
+\label{tab:e3}
+\small
+\begin{tabular}{lcc}
+\toprule
+System & Statute Drift, English & sanhita, \\
+& current law ($n$=855) & all tasks ($n$=440) \\
+\midrule
+NoRAG & 0.0 & 5.2 \\
+NoRAG\T & 39.2 & 40.9 \\
+\sys & 28.5 & 36.4 \\
+\sys\T & \textbf{86.6} & \textbf{76.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:e3} runs gpt-oss-120b with and without retrieval on both external benchmarks. Translation is additive to retrieval: \sys\T{} against \sys{} gains 496 answers and loses none on Statute Drift, and gains 177 and loses none on sanhita (both $p<0.001$). On Statute Drift, 86.6\% is above both of the benchmark's BM25 repairs and below only one LoRA run, with no training. Translation alone beats retrieval alone on Statute Drift (233/142, $p<0.001$) and ties it on sanhita (111/91, $p=0.18$).
+Without retrieval, the model's recall of the old provision is the limit: of the 517 NoRAG\T{} answers Statute Drift grades wrong, 419 cite the wrong IPC section and 94 cite none, so translation is the limiting step in under 1\% of answers. Retrieval supplies much of the missing recall.
+Retrieval over the new codes has a cost, however. On sanhita's offences dated 2022, where the IPC is correct, \sys{} scores 26.7\% against 76.7\% for the model alone, and all 16 questions it loses to the plain model cite the BNS despite the date. Translation neither causes nor repairs this.
+
+\subsection{Building translation into the system}
+
+\pending{E5: \sys{} with the official table in query handling and translation built in, against a same-day run of the old configuration and a table-only run, on the 90 transition and punishment questions.}
+An offline router that sends case-law questions to the plain model and the rest to \sys\T{} scores 85.7\% on the full benchmark, above \sys\T{} (83.1\%, $p=0.006$) and level with NoRAG\T.
+
+\subsection{Error analysis}
+\label{sec:errors}
+
+The dominant failure is a wrong old provision: the model recalls the wrong IPC section and translation faithfully converts it. A second failure is mislabelled codes: a model fine-tuned on the new law (legal-qwen2.5-3b) sometimes writes a correct BNS number labelled ``Indian Penal Code'', and a table-based rewrite trusts the label and mistranslates it. Some losses are grader artifacts. Statute Drift's parser labels a section by the nearest act name, so a bare Hindi ``section 304'' next to our date note can be read as BNS, and it does not recognise one transliteration of ``Indian Penal Code'' in Devanagari; together these cause all 7 pre-commencement losses. Finally, an answer that says ``the database does not contain the BNS provision corresponding to IPC 120B'' becomes self-contradictory once 120B is rewritten. \pending{how often lawyers flag such cases (E7).}
+
+\subsection{Lawyer evaluation}
+
+We drew 60 answers whose citations the translator changes, stratified by relation type (16 equivalent, 18 merged, 14 split, 11 omitted, 1 partial) and by source (30 from \bench, 15 each from sanhita and Statute Drift). Each is shown blind as a rewritten and an appended version in random order. Two practising advocates independently judge, for each version, whether the law presented as in force is correct and whether the update introduced an error, and which version they would give a client or court. We report Cohen's kappa per question and an exact sign test on preference.
+\pending{E7 results.}
+
+\section{Limitations}
+
+Translation cannot fix a wrong old citation, so its ceiling is the model's recall of the old code. It trusts act labels and the official table, so mislabelled codes and errors in the table propagate. The graders read citations, not legal reasoning; the lawyer evaluation addresses part of this. We study one jurisdiction and one transition, though the method applies to any codified renumbering with an official correspondence table. Our benchmark's key was reviewed by one advocate, and sanhita's gold answers derive from the same official table, so we weight Statute Drift, whose offence table comes from two independent sources. Our retrieval indexes only the new codes and pulls answers about pre-commencement offences towards the BNS; a date-aware retriever over both codes would be needed, since translation's date rule cannot undo a BNS answer. Finally, the retrieval comparisons use one model; the 21 published answer sets cover smaller open models without retrieval.
+
+\section{Ethics}
+
+The resolver is deterministic and leaves the original citation visible, so every change can be audited. It is not legal advice; the date rule exists because applying new numbering to old offences would misstate the governing law. The answer-key reviewer and the lawyer raters took part with consent and will be acknowledged by name only with their permission.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
