@@ -47,13 +47,13 @@ ANSWER_DIRS = ["results_rerun_full", "results_e3_statute_drift", "results_e3_san
 # Our committed reports, shipped so a reviewer can diff a re-run against them.
 EXPECTED = {
     "e1_translation_report.json": "research/results/e1_translation_report_v3.json",
-    "e2b_report.json": "research/results/e2b_v3/e2b_report.json",
+    "e2b_report.json": "research/results/e2b_v4/e2b_report.json",
     "e2c_report.json": "research/results/e2c_v3/e2c_report.json",
     "e2d_report.json": "research/results/e2d_v3/e2d_report.json",
     "e3_statute_drift_report.json": "research/results/e3_statute_drift_report.json",
     "e3_sanhita_report.json": "research/results/e3_sanhita_report.json",
     "e5_report.json": "research/results/e5_report.json",
-    "e6_report.json": "research/results/e6_v3/e6_report.json",
+    "e6_report.json": "research/results/e6_v4/e6_report.json",
 }
 EMPTY_PACKAGES = ["llm/__init__.py", "evaluation/__init__.py", "retrieval/__init__.py"]
 MAPS = ("IPC_BNS_MAP", "CRPC_BNSS_MAP")

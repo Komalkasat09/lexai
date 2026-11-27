@@ -57,3 +57,12 @@ NoRAG+T vs LexAI: 233 / 142 on Statute Drift (p < 0.001); 111 / 91 on sanhita (p
 ## E5 (LexAI v3, built-in v3 translation)
 
 Full tables in `e5_results.md`. n=86 transition and punishment questions, rule B non-echo: v3 66.3 vs same-day Control 45.3 (26 / 8, p = 0.003); v3 vs Control+T 8 / 9; Table only vs Control 14 / 14; run noise (Control vs Stored) 8 / 8.
+
+## Translator v4: act-specific date rule (28 Nov 2026)
+
+Mock review 1 noted that the date rule kept every old-code citation for pre-commencement offences, which is legally right only for substantive liability (IPC; BNS s.358, General Clauses Act s.6). Procedure and evidence follow the BNSS and BSA except for proceedings pending on 1 July 2024 (BNSS s.531(2)(a)). v4 keeps the date rule for IPC citations and rewrites CrPC and IEA citations as for today's law, adding "proceedings pending on 1 July 2024 continue under the CrPC / Indian Evidence Act".
+
+Re-running every offline experiment: E1, E2c, E2d, E3 and E5 reports are byte-identical. Only E2b and E6 change, and only on Statute Drift's pre-commencement questions (`results/e2b_v4`, `results/e6_v4`):
+- Pre-commencement losses 7 → 14 (English 3 → 9, Hindi 4 → 5); accuracy 17.23 → 17.18. The 7 new losses are answers that cite the wrong code: e.g. "The Code of Criminal Procedure, 1973, Section 144" for an unlawful-assembly offence (IPC 145). Statute Drift's parser credited the bare "Section 144" as an IPC-family answer; once v4 rewrites it, correctly, to BNSS 163, that credit goes. Grader artifact, not a translation error.
+- Pooled Statute Drift (15 models, n=42,750), first citation: rewrite 17.27 (was 17.29); rewrite vs append 4,925 / 10 (was 4,925 / 3).
+- Total answers lost to translation on Statute Drift's test split: 2 current-law + 14 pre-commencement = 16 of 42,750.
