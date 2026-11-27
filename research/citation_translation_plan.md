@@ -178,7 +178,7 @@ Committed before the sample was drawn. ICAIL 2027 asks for evaluation by legal p
 - [ ] E7: lawyer review: sheet drawn (`research/lawyer_review/`, seed 20261127, 60 items); needs two advocates to fill it independently
 - [x] E2e: Hindi citations (`e2_results.md`: Statute Drift Hindi current law 0.76% -> 10.21%, 857 gained / 0 lost)
 - [x] E6: rewrite vs append vs drop (`e6_results.md`: rewrite beats append under first-citation grading, ties under any-citation)
-- [ ] E5: LexAI v3 on the 90 transition and punishment queries (after E3; needs quota)
+- [x] E5: LexAI v3 on the 90 transition and punishment queries: rule B 66.3 vs 45.3 same-day control (26/8, p=0.003); built-in = offline translation (8/9); table alone no effect (14/14) (`e5_results.md`)
 - [ ] Lawyer review: blind sample of rewritten vs appended answers for legal correctness and clarity
 - [ ] Paper draft and venue (Scopus-indexed)
 - [x] Verify related work and licences (sanhita, Statute Drift, Dhara, IEEE DataPort, Hu et al. 2025, RARR, CiteFix, Prior et al. 2026, Huang et al. 2026, Self-Routing RAG)

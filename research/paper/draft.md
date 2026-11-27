@@ -1,6 +1,6 @@
 # Rewrite, Don't Flag: Deterministic Translation of Repealed Criminal-Code Citations in LLM Answers
 
-*Draft 1, 27 Nov 2026. Target: ICAIL 2027 (ACM; long ≤10 pp or short ≤5 pp including references; deadline 28 Jan 2027). Results marked [PENDING] are still running (E5, E7). Every number here is from `research/final_translator_results.md` and the results files it points to; check before submission.*
+*Draft 1, 27 Nov 2026. Target: ICAIL 2027 (ACM; long ≤10 pp or short ≤5 pp including references; deadline 28 Jan 2027). Results marked [PENDING] are still running (E7). Every number here is from `research/final_translator_results.md` and the results files it points to; check before submission.*
 
 ---
 
@@ -19,7 +19,9 @@ Rewriting in place beats appending the same correction whenever the grader reads
 
 Translation is additive to retrieval: with our hybrid retrieval pipeline, gpt-oss-120b reaches 86.6% on Statute Drift (from 28.5%) and 76.6% on sanhita (from 36.4%), and loses no answer to translation.
 
-[PENDING: E5; lawyer evaluation with inter-annotator agreement.]
+Built into the pipeline, translation raises strict accuracy on transition and punishment questions from 45.3% to 66.3% against a same-day control.
+
+[PENDING: lawyer evaluation with inter-annotator agreement.]
 
 ---
 
@@ -214,10 +216,12 @@ We ran gpt-oss-120b with and without LexAI's retrieval on both external benchmar
 - **Why translated answers still fail without retrieval.** Of the 517 NoRAG+T answers Statute Drift grades wrong, 419 cite the wrong IPC section and 94 cite none. So the model's recall of the old provision is the limit, not translation, and retrieval supplies the missing recall.
 - **Retrieval over the new codes hurts pre-commencement questions.** On sanhita's 2022 offences, where the IPC is correct, LexAI scores 26.7% against 76.7% for the model alone. All 16 questions it loses to the plain model cite the BNS despite the 2022 date. Translation neither causes nor repairs this; we report it as a limitation of the retrieval design (§6).
 
-### 5.6 Building translation into the system [PENDING: E5]
-LexAI v3 changes two things: the NCRB table replaces the hand-written map in query handling, and translation is built in.
-- **Test set:** the 90 transition and punishment questions.
-- **Compared with:** a same-day run of the old configuration, which also measures run-to-run variation, and a table-only run.
+### 5.6 Building translation into the system
+LexAI v3 changes two things: the NCRB table replaces the hand-written map in query handling, and translation is built in. We ran it live on the 86 scored transition and punishment questions, with a same-day run of the old configuration (Control) and a table-only run.
+- **Run noise:** a same-day repeat flips 16 answers under rule B (8 each way) without changing the score.
+- **Whole change:** rule B non-echo 66.3% vs 45.3% for Control (26/8, p=0.003); rule A non-echo 86.0% vs 77.9% (10/3, p=0.09).
+- **Built in vs afterwards:** v3 vs Control+T 8/9. The offline results carry over to the deployed system.
+- **Table alone:** 14/14 vs Control. The gain is from translation; the table matters as its source.
 - **Router (offline):** sending case-law questions to the plain model and the rest to LexAI+T gives 85.7% on the full benchmark. That beats LexAI+T (83.1%, p=0.006) and ties NoRAG+T.
 
 ### 5.7 Error analysis

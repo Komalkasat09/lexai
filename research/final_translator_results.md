@@ -53,3 +53,7 @@ Full tables and reading in `e2_results.md`, section E3.
 | sanhita, all tasks (n=440) | 5.2 | 40.9 | 36.4 | **76.6** | 177 / 0 |
 
 NoRAG+T vs LexAI: 233 / 142 on Statute Drift (p < 0.001); 111 / 91 on sanhita (p = 0.18). On sanhita's 2022 offences (IPC expected) LexAI scores 26.7 against 76.7 for NoRAG: retrieval over the new codes pulls the answer to BNS.
+
+## E5 (LexAI v3, built-in v3 translation)
+
+Full tables in `e5_results.md`. n=86 transition and punishment questions, rule B non-echo: v3 66.3 vs same-day Control 45.3 (26 / 8, p = 0.003); v3 vs Control+T 8 / 9; Table only vs Control 14 / 14; run noise (Control vs Stored) 8 / 8.

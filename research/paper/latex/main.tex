@@ -26,7 +26,7 @@
 \begin{abstract}
 On 1 July 2024 India replaced the Indian Penal Code (IPC), the Code of Criminal Procedure (CrPC) and the Indian Evidence Act (IEA) with the Bharatiya Nyaya Sanhita (BNS), the Bharatiya Nagarik Suraksha Sanhita (BNSS) and the Bharatiya Sakshya Adhiniyam (BSA), renumbering nearly every provision. Large language models trained mostly on pre-2024 text keep answering in the repealed numbering. Concurrent tools detect such citations and flag them, append a suggested successor, or drop the statement. We instead rewrite each old-code citation in place, deterministically, using the official correspondence table of the National Crime Records Bureau. The resolver handles one-to-one, merged, split and omitted provisions, keeps the old code for offences committed before commencement, and reads English and Hindi citations, with no training and no model calls.
 We evaluate it on three benchmarks, each graded with its own code. On Statute Drift's published answers from 15 open-weight models, every model improves; pooled English current-law accuracy rises from 1.1\% to 20.2\% and Hindi from 0.2\% to 10.2\%, with 2 answers lost out of 42,750. With gpt-oss-120b and a hybrid retrieval pipeline, translation lifts accuracy from 28.5\% to 86.6\% on Statute Drift and from 36.4\% to 76.6\% on sanhita, losing no answer. Rewriting in place beats appending the same correction whenever the grader reads the answer's first citation, and ties when any citation counts; dropping stale statements never helps.
-\pending{E5; lawyer evaluation with inter-annotator agreement.}
+Built into the pipeline, translation raises strict accuracy on transition and punishment questions from 45.3\% to 66.3\% against a same-day control. \pending{lawyer evaluation with inter-annotator agreement.}
 \end{abstract}
 
 \begin{CCSXML}
@@ -182,7 +182,7 @@ Retrieval over the new codes has a cost, however. On sanhita's offences dated 20
 \subsection{Building translation into the system}
 \label{sec:e5}
 
-\pending{E5: \sys{} with the official table in query handling and translation built in, against a same-day run of the old configuration and a table-only run, on the 90 transition and punishment questions.}
+We then built translation into \sys{} and replaced its hand-written transition map with the official table, and ran the system live on the 86 scored transition and punishment questions of \bench. To measure run-to-run variation, we also reran the old configuration the same day, and ran a version with the table but without translation. A same-day repeat of the old configuration flips 16 answers under rule~B (8 each way) without changing its score, so we judge differences against that. Under rule~B on non-echo targets, the new system scores 66.3\% against 45.3\% for the same-day control (26/8, $p=0.003$); under rule~A the direction is the same (86.0\% vs 77.9\%, $p=0.09$). Building translation in matches translating the control's answers afterwards (8/9), so the offline results carry over to the deployed system. The official table alone changes nothing measurable (14/14): the gain comes from translation.
 An offline router that sends case-law questions to the plain model and the rest to \sys\T{} scores 85.7\% on the full benchmark, above \sys\T{} (83.1\%, $p=0.006$) and level with NoRAG\T.
 
 \subsection{Error analysis}
