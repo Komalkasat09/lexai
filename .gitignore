@@ -36,3 +36,4 @@ backend/evaluation/results/figures/*
 
 # Optional evaluation result trees
 backend/evaluation/results_*/external_data/
+external_data/dhara_baseline/
