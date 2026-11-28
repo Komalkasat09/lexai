@@ -5,6 +5,9 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 LOG=_arbiter_baseline/run/chain.log
 ENVF=${ENVF:-$HOME/Desktop/legal-website/backend/.env}
+# Dhara defaults to an OpenAI model name and an unbounded token cap; the plan (E9) fixes both.
+export DHARA_LLM_MODEL=${DHARA_LLM_MODEL:-openai/gpt-oss-120b}
+export DHARA_MAX_COMPLETION_TOKENS=${DHARA_MAX_COMPLETION_TOKENS:-4096}
 Q=_arbiter_baseline/run/sd_now_plain_en.jsonl
 OUT=_arbiter_baseline/run/sd_now_plain_en_answers.jsonl
 TRIAL=_arbiter_baseline/run/trial_answers.jsonl
