@@ -3,18 +3,22 @@
 Groq limits tokens per organisation per day. Dhara reads one key and, after four failed tries,
 quietly returns an empty answer. This stands in for its client: on a rate-limit error it moves to
 the next key, and only when every key has just failed does it wait and start again, so a question
-is never answered "empty" because of quota. Key values are never printed.
+is never answered "empty" because of quota. Groq's free tier also refuses any single request whose
+prompt plus output budget passes its per-minute token limit (413); then the output budget is cut to
+fit, the prompt untouched, and the cut is logged. Key values are never printed.
 """
 
 import logging
 import re
 import time
 from pathlib import Path
-from typing import Any, List
+from typing import Any, List, Optional
 
-from openai import OpenAI, RateLimitError
+from openai import APIStatusError, OpenAI, RateLimitError
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+TOO_LARGE = re.compile(r"Limit (\d+), Requested (\d+)")
+MIN_OUTPUT = 1024
 KEY_LINE = re.compile(r"^\s*(GROQ_API_KEY(?:_\d+)?)\s*=\s*['\"]?([^'\"\s#]+)")
 log = logging.getLogger("rotating_client")
 
@@ -37,6 +41,29 @@ def read_keys(env_file: Path) -> List[str]:
     if not keys:
         raise ValueError(f"no GROQ_API_KEY entries in {env_file}")
     return keys
+
+
+def fit_budget(request: dict, err: Exception) -> Optional[dict]:
+    """A copy of the request with its output budget cut so prompt plus budget fit Groq's per-request limit.
+
+    @param request: the completion arguments that were refused.
+    @param err: the refusal; only "Limit L, Requested R" messages are acted on.
+    @returns: the adjusted request, or None when the error is not about request size or the budget
+              left would be under MIN_OUTPUT tokens.
+    @throws Nothing.
+    """
+    m = TOO_LARGE.search(str(err))
+    budget = request.get("max_completion_tokens")
+    if not m or not budget:
+        return None
+    limit, asked = int(m.group(1)), int(m.group(2))
+    if asked <= limit:
+        return None
+    fitted = budget - (asked - limit) - 16
+    if fitted < MIN_OUTPUT:
+        return None
+    log.warning("request %d tokens over the per-request limit; output budget %d -> %d", asked - limit, budget, fitted)
+    return {**request, "max_completion_tokens": fitted}
 
 
 class _Completions:
@@ -91,9 +118,18 @@ class RotatingClient:
                 try:
                     return self.clients[self.current].chat.completions.create(**request)
                 except RateLimitError as err:
+                    fitted = fit_budget(request, err)
+                    if fitted is not None:
+                        request = fitted
+                        continue
                     per_minute = "per minute" in str(err).lower()
                     log.warning("key %d rate-limited (%s); moving on", self.current + 1,
                                 "per minute" if per_minute else "per day")
                     self.current = (self.current + 1) % len(self.clients)
+                except APIStatusError as err:
+                    fitted = fit_budget(request, err) if err.status_code == 413 else None
+                    if fitted is None:
+                        raise
+                    request = fitted
             log.warning("all %d keys rate-limited; waiting %.0f s", len(self.clients), self.wait_all_s)
             time.sleep(self.wait_all_s)
