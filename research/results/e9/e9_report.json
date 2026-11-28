@@ -1,0 +1,65 @@
+{
+  "template": "now_plain_en",
+  "n": 285,
+  "dhara_status": {
+    "answered": 277,
+    "abstained": 4,
+    "declined_before_generation": 0,
+    "llm_failed_or_error": 4,
+    "missing": 0
+  },
+  "accuracy": {
+    "Dhara": 95.4,
+    "Dhara (no verifier)": 96.1,
+    "HybridRAG": 9.5,
+    "NoRAG": 0.0,
+    "Dhara+T": 95.8,
+    "Dhara (no verifier)+T": 96.5,
+    "HybridRAG+T": 88.8,
+    "NoRAG+T": 40.0
+  },
+  "comparisons": {
+    "Dhara vs HybridRAG": {
+      "Dhara": 95.4,
+      "HybridRAG": 9.5,
+      "Dhara_only": 246,
+      "HybridRAG_only": 1,
+      "mcnemar_p": 0.0
+    },
+    "Dhara vs HybridRAG+T": {
+      "Dhara": 95.4,
+      "HybridRAG+T": 88.8,
+      "Dhara_only": 30,
+      "HybridRAG+T_only": 11,
+      "mcnemar_p": 0.004324
+    },
+    "Dhara+T vs Dhara": {
+      "Dhara+T": 95.8,
+      "Dhara": 95.4,
+      "Dhara+T_only": 1,
+      "Dhara_only": 0,
+      "mcnemar_p": 1.0
+    },
+    "Dhara vs Dhara (no verifier)": {
+      "Dhara": 95.4,
+      "Dhara (no verifier)": 96.1,
+      "Dhara_only": 0,
+      "Dhara (no verifier)_only": 2,
+      "mcnemar_p": 0.5
+    },
+    "Dhara+T vs HybridRAG+T": {
+      "Dhara+T": 95.8,
+      "HybridRAG+T": 88.8,
+      "Dhara+T_only": 30,
+      "HybridRAG+T_only": 10,
+      "mcnemar_p": 0.002221
+    },
+    "Dhara (no verifier)+T vs Dhara (no verifier)": {
+      "Dhara (no verifier)+T": 96.5,
+      "Dhara (no verifier)": 96.1,
+      "Dhara (no verifier)+T_only": 1,
+      "Dhara (no verifier)_only": 0,
+      "mcnemar_p": 1.0
+    }
+  }
+}
