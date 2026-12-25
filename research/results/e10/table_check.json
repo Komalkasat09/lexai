@@ -1,0 +1,215 @@
+{
+ "post_hoc": true,
+ "old_sections": 1274,
+ "agree": 1264,
+ "by_relation": {
+  "equivalent | agrees": 950,
+  "equivalent | official row lists more": 3,
+  "merged | agrees": 268,
+  "merged | not on page": 5,
+  "merged | official row lists more": 1,
+  "omitted | agrees": 35,
+  "partial | agrees": 5,
+  "split | agrees": 6,
+  "split | official row lists more": 1
+ },
+ "official_not_in_table": [],
+ "for_review": [
+  {
+   "old": "CRPC:131",
+   "relation": "merged",
+   "ours": [
+    "BNSS:150"
+   ],
+   "verdict": "official row lists more",
+   "unsupported": [],
+   "missing": [
+    "BNSS:131"
+   ],
+   "official": [
+    [
+     "150. Power of certain armed force officers to disperse assembly.",
+     "131. Power of certain armed force officers to disperse assembly."
+    ],
+    [
+     "131. Procedure in respect of person present in Court.",
+     "112. Procedure in respect of person present in Court. 131. Procedure in respect of person present in Court."
+    ],
+    [
+     "150. Power of certain armed force officers to disperse assembly.",
+     "131. Power of certain armed force officers to disperse assembly."
+    ]
+   ]
+  },
+  {
+   "old": "CRPC:132",
+   "relation": "split",
+   "ours": [
+    "BNSS:150",
+    "BNSS:151"
+   ],
+   "verdict": "official row lists more",
+   "unsupported": [],
+   "missing": [
+    "BNSS:132"
+   ],
+   "official": [
+    [
+     "151. Protection against prosecution for acts done under sections 148, 149 and 150.",
+     "132. Protection against prosecution for acts done under preceding sections."
+    ],
+    [
+     "132. Summons or warrant in case of person not so present.",
+     "113. Summons or warrant in case of person not so present. 132. Summons or warrant in case of person not so present."
+    ],
+    [
+     "151. Protection against prosecution for acts done under sections 148, 149 and 150.",
+     "132. Protection against prosecution for acts done under preceding sections."
+    ]
+   ]
+  },
+  {
+   "old": "CRPC:199",
+   "relation": "equivalent",
+   "ours": [
+    "BNSS:222"
+   ],
+   "verdict": "official row lists more",
+   "unsupported": [],
+   "missing": [
+    "BNSS:260"
+   ],
+   "official": [
+    [
+     "222. Prosecution for defamation (Change)",
+     "199. Prosecution for defamation"
+    ],
+    [
+     "260. Procedure in cases instituted under sub-section (2) of section 222.",
+     "237. Procedure in cases instituted under section 199( 2 ) ."
+    ],
+    [
+     "222. Prosecution for defamation (Change)",
+     "199. Prosecution for defamation"
+    ],
+    [
+     "260. Procedure in cases instituted under sub-section (2) of section 222.",
+     "237. Procedure in cases instituted under section 199( 2 ) ."
+    ]
+   ]
+  },
+  {
+   "old": "CRPC:268",
+   "relation": "equivalent",
+   "ours": [
+    "BNSS:303"
+   ],
+   "verdict": "official row lists more",
+   "unsupported": [],
+   "missing": [
+    "BNSS:302"
+   ],
+   "official": [
+    [
+     "303. Power of State Government or Central Government to exclude certain persons from operation of section 302. (Change)",
+     "268. Power of State Government to exclude certain persons from operation of section 267 ."
+    ],
+    [
+     "303. Power of State Government or Central Government to exclude certain persons from operation of section 302. (Change)",
+     "268. Power of State Government to exclude certain persons from operation of section 267 ."
+    ]
+   ]
+  },
+  {
+   "old": "CRPC:326",
+   "relation": "equivalent",
+   "ours": [
+    "BNSS:365"
+   ],
+   "verdict": "official row lists more",
+   "unsupported": [],
+   "missing": [
+    "BNSS:326"
+   ],
+   "official": [
+    [
+     "365. Conviction or commitment on evidence partly recorded by one Magistrate and partly by another.",
+     "326. Conviction or commitment on evidence partly recorded by one Magistrate and partly by another."
+    ],
+    [
+     "326. Deposition of medical witness.",
+     "291. Deposition of medical witness. 326. Deposition of medical witness."
+    ],
+    [
+     "365. Conviction or commitment on evidence partly recorded by one Magistrate and partly by another.",
+     "326. Conviction or commitment on evidence partly recorded by one Magistrate and partly by another."
+    ]
+   ]
+  },
+  {
+   "old": "IPC:142",
+   "relation": "merged",
+   "ours": [
+    "BNS:189"
+   ],
+   "verdict": "not on page",
+   "unsupported": [
+    "BNS:189"
+   ],
+   "missing": [],
+   "official": []
+  },
+  {
+   "old": "IPC:232",
+   "relation": "merged",
+   "ours": [
+    "BNS:178"
+   ],
+   "verdict": "not on page",
+   "unsupported": [
+    "BNS:178"
+   ],
+   "missing": [],
+   "official": []
+  },
+  {
+   "old": "IPC:247",
+   "relation": "merged",
+   "ours": [
+    "BNS:178"
+   ],
+   "verdict": "not on page",
+   "unsupported": [
+    "BNS:178"
+   ],
+   "missing": [],
+   "official": []
+  },
+  {
+   "old": "IPC:249",
+   "relation": "merged",
+   "ours": [
+    "BNS:178"
+   ],
+   "verdict": "not on page",
+   "unsupported": [
+    "BNS:178"
+   ],
+   "missing": [],
+   "official": []
+  },
+  {
+   "old": "IPC:55A",
+   "relation": "merged",
+   "ours": [
+    "BNS:5"
+   ],
+   "verdict": "not on page",
+   "unsupported": [
+    "BNS:5"
+   ],
+   "missing": [],
+   "official": []
+  }
+ ]
+}

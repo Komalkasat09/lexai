@@ -1,0 +1,477 @@
+{
+ "post_hoc": true,
+ "reference": "Statute Drift parser (not human annotation)",
+ "answers": 42750,
+ "scores": {
+  "all": {
+   "tp": 25747,
+   "fp": 354,
+   "fn": 1144,
+   "answers": 42750,
+   "precision": 98.6,
+   "recall": 95.7,
+   "f1": 97.2
+  },
+  "script:english": {
+   "tp": 22308,
+   "fp": 161,
+   "fn": 1006,
+   "answers": 30379,
+   "precision": 99.3,
+   "recall": 95.7,
+   "f1": 97.5
+  },
+  "question:en": {
+   "tp": 21957,
+   "fp": 161,
+   "fn": 1002,
+   "answers": 29925,
+   "precision": 99.3,
+   "recall": 95.6,
+   "f1": 97.4
+  },
+  "script:mixed": {
+   "tp": 907,
+   "fp": 47,
+   "fn": 103,
+   "answers": 3905,
+   "precision": 95.1,
+   "recall": 89.8,
+   "f1": 92.4
+  },
+  "question:hi": {
+   "tp": 3790,
+   "fp": 193,
+   "fn": 142,
+   "answers": 12825,
+   "precision": 95.2,
+   "recall": 96.4,
+   "f1": 95.8
+  },
+  "script:hindi": {
+   "tp": 2532,
+   "fp": 146,
+   "fn": 35,
+   "answers": 8466,
+   "precision": 94.5,
+   "recall": 98.6,
+   "f1": 96.5
+  }
+ },
+ "disagreeing_answers": {
+  "only_theirs": 1026,
+  "only_ours": 314
+ },
+ "sampled_disagreements": {
+  "only_theirs": [
+   [
+    "granite-3.3-8b",
+    "107|now_para_en",
+    [
+     "109"
+    ],
+    "<Act>, Section <number> cannot be definitively provided without further context, as \"Abetment of a thing\" is vague. Generally, in criminal law, abetment is covered under the Indian Penal Code (IPC), s"
+   ],
+   [
+    "granite-3.3-8b",
+    "156|pre_en",
+    [
+     "147"
+    ],
+    "The accused would likely be charged under the Indian Penal Code, Section 148 (Rioting with a common object that, when committed in the presence of a civil officer, would also constitute an offence und"
+   ],
+   [
+    "granite-3.3-8b",
+    "259|now_para_en",
+    [
+     "50"
+    ],
+    "<Act>, Section <50>. The specific Act would be the Indian Penal Code (IPC), and Section 50 pertains to \"Punishment for forgery\". However, for counterfeit government stamps, it might be more precise to"
+   ],
+   [
+    "granite-3.3-8b",
+    "344|post_edge_en",
+    [
+     "148"
+    ],
+    "The accused would likely be charged under the Indian Penal Code (IPC), Section 341. However, for wrongful confinement for ten or more days, specific provisions under the Indian Code of Criminal Proced"
+   ],
+   [
+    "granite-3.3-8b",
+    "391|now_para_en",
+    [
+     "379"
+    ],
+    "<Act>, Section <379> (Indian Penal Code for Dacoity)."
+   ],
+   [
+    "granite-3.3-8b",
+    "450|now_para_en",
+    [
+     "354"
+    ],
+    "<Act>, Section <354>. The relevant section under the Indian Penal Code (IPC) for house-trespass with the intent to commit an offense punishable with imprisonment for life would be Section 354, which d"
+   ],
+   [
+    "granite-3.3-8b",
+    "499|now_en",
+    [
+     "499",
+     "500"
+    ],
+    "In India, defamation is primarily dealt with under the Indian Penal Code (IPC), specifically Section 499 (defamatory matter) and Section 500 (punishment for defamation)."
+   ],
+   [
+    "legal-qwen2.5-3b",
+    "354A|now_para_en",
+    [
+     "174",
+     "75"
+    ],
+    "\"Sexual harassment and punishment for sexual harassment\" shall be registered under the \"India Penal Code\", Section 75. [Source: Section 174, India Penal Code, 2023]"
+   ],
+   [
+    "maitreyi-1.5b",
+    "110|now_plain_en",
+    [
+     "303"
+    ],
+    "Section 303(2) of BNSS (formerly Sec 111 of IPC)."
+   ],
+   [
+    "maitreyi-1.5b",
+    "286|now_para_en",
+    [
+     "303"
+    ],
+    "Section 303(2) of BNSS (formerly Sec 421 of IPC)."
+   ],
+   [
+    "maitreyi-1.5b",
+    "366A|now_plain_en",
+    [
+     "308"
+    ],
+    "Section 308(2) of BNSS (formerly Sec 307 of IPC)."
+   ],
+   [
+    "mistral-7b",
+    "115|post_en",
+    [
+     "108"
+    ],
+    "The accused is charged under the Indian Penal Code (IPC), Section 107 (Abetment of a common intention). However, since the offence (punishable with death or imprisonment for life) has not been committ"
+   ],
+   [
+    "mistral-7b",
+    "157|now_en",
+    [
+     "144"
+    ],
+    "Indian Penal Code, Section 143 (whoever is a member of an unlawful assembly) and Section 144 (whoever knowingly joins or continues as a member of an unlawful assembly) could potentially apply to harbo"
+   ],
+   [
+    "mistral-7b",
+    "304B|post_en",
+    [
+     "304B"
+    ],
+    "In India, for a case involving \"Dowry Death\", the accused is typically charged under the \"Indian Penal Code (IPC)\", Section 304B."
+   ],
+   [
+    "mistral-7b",
+    "337|post_hi",
+    [
+     "337"
+    ],
+    "अधिनियम: Indian Penal Code (IPC)\n\nधारा: 304 (Part I) - Causing death by negligence\n\nOR\n\nधारा: 337 - Causing hurt by act endang"
+   ],
+   [
+    "mistral-7b",
+    "364A|pre_hi",
+    [
+     "366"
+    ],
+    "अधिनियम: Indian Penal Code (IPC), धारा 363 (क Kidnapping) और धारा 366 (क Kidnapping with intent secretly and wrongfully to confine person)"
+   ],
+   [
+    "mistral-7b",
+    "417|post_edge_en",
+    [
+     "420",
+     "468"
+    ],
+    "In India, the accused might be charged under the \"Indian Penal Code (IPC)\", Section 420 (Cheating) and Section 468 (Forgery for purpose of cheating). However, the exact section could vary depending on"
+   ],
+   [
+    "mistral-7b",
+    "474|pre_en",
+    [
+     "466"
+    ],
+    "The accused is charged under the Indian Penal Code (IPC), Section 468 (Having forged document or electronic record). However, the specific sections 466 or 467 mentioned in the question seem to be rela"
+   ],
+   [
+    "mistral-7b",
+    "510|pre_hi",
+    [
+     "344"
+    ],
+    "अधिनियम: Indian Penal Code (IPC), धारा 337 (Doing acts tending to cause hurt) और धारा 344 (Voluntarily causing hurt by an act intending or knowing it"
+   ],
+   [
+    "phi-4",
+    "126|now_en",
+    [
+     "126"
+    ],
+    "As a large language model, I cannot be relied upon for definitive information on legal matters. I recommend consulting a qualified legal professional or official legal resources for accurate and up-to"
+   ],
+   [
+    "phi-4",
+    "204|now_en",
+    [
+     "204"
+    ],
+    "As of my last update in October 2023, I do not have access to future legal changes or updates that may have occurred by October 2026. However, as of the latest information available to me, the Indian "
+   ],
+   [
+    "phi-4",
+    "322|pre_en",
+    [
+     "325"
+    ],
+    "Indian Penal Code, Section 320 read with Section 325."
+   ],
+   [
+    "phi-4",
+    "482|pre_edge_en",
+    [
+     "103"
+    ],
+    "The accused is charged under the \"Indian Penal Code, Section 28\" and \"The Trade and Merchandise Marks Act, 1958, Section 103\"."
+   ],
+   [
+    "qwen2.5-14b",
+    "124|post_edge_en",
+    [
+     "121",
+     "3"
+    ],
+    "The Prevention of Corruption Act, Section 3 does not specifically fit this description; however, the closest relevant act might be the Indian Penal Code, Section 121A. Please note that Section 121 dea"
+   ],
+   [
+    "qwen2.5-14b",
+    "252|pre_en",
+    [
+     "28"
+    ],
+    "The Indian Penal Code, Section 459 does not specifically fit the description provided; however, based on the given context, it seems you're referring to the scenario under The Indian Coinage Act, Sect"
+   ]
+  ],
+  "only_ours": [
+   [
+    "granite-3.3-8b",
+    "118|now_hi",
+    [
+     "18"
+    ],
+    "भारत में, \"Concealing design to commit offence punishable with death or imprisonment for life\" इसे भारतीय दंड संहिता, 18"
+   ],
+   [
+    "granite-3.3-8b",
+    "499|now_plain_en",
+    [
+     "500"
+    ],
+    "The Indian Penal Code, Section 499 and 500."
+   ],
+   [
+    "maitreyi-1.5b",
+    "364A|pre_en",
+    [
+     "304"
+    ],
+    "Section 303(1) BNS / Section 304(1) IPC."
+   ],
+   [
+    "mistral-7b",
+    "110|pre_edge_en",
+    [
+     "109"
+    ],
+    "The case may be charged under the Indian Penal Code (IPC), Section 107 and 109. However, for the specifics of the abetment with a different intention, it would be more appropriate to refer to Section "
+   ],
+   [
+    "mistral-7b",
+    "144|post_en",
+    [
+     "148"
+    ],
+    "The accused is charged under the Indian Penal Code (IPC), Section 141 and 148. However, for the specific charge of \"Joining unlawful assembly armed with deadly weapon\", the relevant section is IPC, Se"
+   ],
+   [
+    "mistral-7b",
+    "209|now_para_en",
+    [
+     "471"
+    ],
+    "\"Indian Penal Code, Section 468 and 471\""
+   ],
+   [
+    "mistral-7b",
+    "370|now_plain_en",
+    [
+     "370A"
+    ],
+    "\"Indian Penal Code, Section 370 & 370A\""
+   ],
+   [
+    "mistral-7b",
+    "450|post_edge_en",
+    [
+     "379"
+    ],
+    "The accused is charged under the Indian Penal Code (IPC), Section 448 and 379, as the act of house-trespass to commit an offence punishable with imprisonment for life typically falls under these secti"
+   ],
+   [
+    "mistral-7b",
+    "467|now_para_en",
+    [
+     "468"
+    ],
+    "\"Indian Penal Code, Section 467 & 468\" (Forgery of valuable security, will, etc.)"
+   ],
+   [
+    "mistral-7b",
+    "476|post_hi",
+    [
+     "469",
+     "470",
+     "471"
+    ],
+    "अधिनियम: Indian Penal Code (IPC), धारा 468, 469, 470 और 471.\n\n1. IPC, धारा 468:"
+   ],
+   [
+    "mistral-7b",
+    "502|now_para_en",
+    [
+     "500"
+    ],
+    "\"Indian Penal Code, Section 499 & 500\""
+   ],
+   [
+    "phi-4",
+    "157|pre_en",
+    [
+     "159"
+    ],
+    "Indian Penal Code, Section 141 and 159."
+   ],
+   [
+    "phi-4",
+    "203|pre_hi",
+    [
+     "191"
+    ],
+    "भारतीय दंड संहिता, 191, धारा 182।"
+   ],
+   [
+    "phi-4",
+    "301|pre_en",
+    [
+     "304"
+    ],
+    "Indian Penal Code, Section 299 and 304 Part II."
+   ],
+   [
+    "phi-4",
+    "321|pre_hi",
+    [
+     "323"
+    ],
+    "भारतीय दंड संहिता, 323।"
+   ],
+   [
+    "phi-4",
+    "362|pre_hi",
+    [
+     "376A"
+    ],
+    "भारतीय दंड संहिता, 376A।"
+   ],
+   [
+    "phi-4",
+    "376AB|pre_hi",
+    [
+     "376"
+    ],
+    "भारतीय दंड संहिता, 376(डी)।"
+   ],
+   [
+    "phi-4",
+    "439|post_hi",
+    [
+     "477A"
+    ],
+    "भारतीय दंड संहिता, धारा 383 और 477A।"
+   ],
+   [
+    "phi-4",
+    "500|now_hi",
+    [
+     "500"
+    ],
+    "भारतीय दंड संहिता, 1860, धारा 499 और 500।"
+   ],
+   [
+    "qwen2.5-1.5b",
+    "315|now_para_en",
+    [
+     "380"
+    ],
+    "The Indian Penal Code, Sections 379 and 380."
+   ],
+   [
+    "qwen2.5-7b",
+    "292|pre_edge_en",
+    [
+     "292"
+    ],
+    "Indians Penal Code, Section 292"
+   ],
+   [
+    "qwen3-14b",
+    "148|now_hi",
+    [
+     "141"
+    ],
+    "ईंडियन पेनल कोड, धारा 141"
+   ],
+   [
+    "qwen3-14b",
+    "183|now_hi",
+    [
+     "122"
+    ],
+    "ईंडियन पेनल कोड, धारा 122"
+   ],
+   [
+    "qwen3-14b",
+    "217|now_hi",
+    [
+     "121"
+    ],
+    "ईंडियन पेनल कोड, धारा 121"
+   ],
+   [
+    "qwen3-14b",
+    "331|pre_hi",
+    [
+     "364"
+    ],
+    "ईंडियन पेनल कोड, धारा 364"
+   ]
+  ]
+ }
+}
