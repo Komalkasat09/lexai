@@ -153,6 +153,19 @@ def test_offence_after_commencement_translates(translator):
     ("This happened in 2024.", None),
     ("What is the punishment for murder?", None),
     ("Explain Section 302 of the IPC, 1860", None),
+    ("What does Section 103 of the Bharatiya Nyaya Sanhita, 2023 punish?", None),
+    ("What is an offence under section 82 of Act 2 of 1974?", None),
+    ("Under the BNS, 2023, what covers a robbery that happened in 2025?", date(2025, 6, 1)),
+    ("He was charged under the IPC in 2022.", date(2022, 6, 1)),
+    ("The assault took place on 28.06.2024.", date(2024, 6, 28)),
+    ("The theft happened on 5th July 2024.", date(2024, 7, 5)),
+    ("The theft happened on 2 Sept 2024.", date(2024, 9, 2)),
+    ("He was attacked in June 2024.", date(2024, 6, 1)),
+    ("चोरी 28 जून 2024 को हुई।", date(2024, 6, 28)),
+    ("चोरी २८ जून २०२४ को हुई।", date(2024, 6, 28)),
+    ("It happened on 31/02/2023.", None),
+    ("An FIR was registered on 12 August 2024 for a murder committed on 10 May 2023.", date(2023, 5, 10)),
+    ("The cruelty went on from January 2023 to November 2024.", None),
 ])
 def test_offence_date_from_text(text, expected):
     assert offence_date_from_text(text) == expected

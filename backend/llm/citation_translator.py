@@ -61,37 +61,83 @@ ALREADY_CURRENT_WINDOW = 80
 
 MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                       "september", "october", "november", "december"], start=1)}
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
+MONTHS["sept"] = 9
+MONTHS.update({"जनवरी": 1, "फरवरी": 2, "फ़रवरी": 2, "मार्च": 3, "अप्रैल": 4, "मई": 5, "जून": 6, "जुलाई": 7,
+               "अगस्त": 8, "सितंबर": 9, "सितम्बर": 9, "अक्टूबर": 10, "अक्तूबर": 10, "नवंबर": 11, "नवम्बर": 11,
+               "दिसंबर": 12, "दिसम्बर": 12})
+_MONTH = "(?:" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")(?![a-z])\.?"
+_YEAR = r"(?:19[5-9]\d|20[0-4]\d)"
+# A year that belongs to the name of a law, not to the offence: "Sanhita, 2023", "BNS 2023", "Act 2 of 1974".
+ACT_YEAR = re.compile(
+    r"(?:\b(?:sanhita|adhiniyam|act|code|rules|constitution|ipc|crpc|iea|bns|bnss|bsa)\b|संहिता|अधिनियम|बीएनएसएस|बीएनएस|बीएसए)"
+    r"\s*(?:\([^()\n]{1,20}\))?\s*,?\s*(?:of\s+)?\(?\s*(?:1[89]\d\d|20\d\d)\b"
+    r"|\bact\s+(?:no\.?\s*)?\d+\s+of\s+(?:1[89]\d\d|20\d\d)\b")
+DATE_FORMS = [
+    re.compile(rf"\b(?P<y>{_YEAR})-(?P<m>\d\d)-(?P<d>\d\d)\b"),
+    re.compile(rf"\b(?P<d>\d{{1,2}})[/.-](?P<m>\d{{1,2}})[/.-](?P<y>{_YEAR})\b"),  # day first, as written in India
+    re.compile(rf"\b(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m>{_MONTH})\s*,?\s*(?P<y>{_YEAR})\b"),
+    re.compile(rf"\b(?P<m>{_MONTH})\s+(?P<d>\d{{1,2}})(?:st|nd|rd|th)?,?\s+(?P<y>{_YEAR})\b"),
+    re.compile(rf"(?<![a-z])(?P<m>{_MONTH})\s*,?\s*(?P<y>{_YEAR})\b"),
+    re.compile(rf"\b(?P<y>{_YEAR})\b"),
+]
+# Words that tie the date after them to the offence rather than to an FIR, trial or birth.
+OFFENCE_CUE = re.compile(r"\b(?:committed|happened|occurred|took place|offence|incident)\b[^.;?!]{0,40}$")
+
+
+def _dates_in(low: str) -> List[Tuple[int, Optional[date]]]:
+    """(position, date) for each date in lower-cased text; the date is None for a bare 2024.
+
+    A month without a day becomes the 1st, and a bare year 1 June. Years in the names
+    of laws are skipped, and so are impossible dates.
+    """
+    low = ACT_YEAR.sub(lambda m: " " * len(m.group()), low)
+    found = []
+    for form in DATE_FORMS:
+        for m in form.finditer(low):
+            parts = m.groupdict()
+            year = int(parts["y"])
+            month = parts.get("m")
+            if month is None:
+                when = None if year == COMMENCEMENT.year else date(year, 6, 1)
+            else:
+                number = int(month) if month.isdigit() else MONTHS[month.rstrip(".")]
+                try:
+                    when = date(year, number, int(parts.get("d") or 1))
+                except ValueError:
+                    continue
+            found.append((m.start(), when))
+        # Blank what this form read, so that a looser form does not read part of it again.
+        low = form.sub(lambda m: " " * len(m.group()), low)
+    return sorted(found, key=lambda f: f[0])
 
 
 def offence_date_from_text(text: str) -> Optional[date]:
-    """The date an offence happened, if the question states one; None otherwise.
+    """The date an offence happened, if the question settles it; None otherwise.
 
-    Reads ISO dates ("2018-03-09"), written dates ("9 March 2018", "March 9, 2018")
-    and a bare year ("in 2022"), taking the first one found. A bare year becomes
-    1 June of that year, except 2024, the year the new codes commenced, which is
-    ambiguous and returns None.
+    Reads ISO, day-first numeric and written dates in English and Hindi, a month
+    with a year, and a bare year (as 1 June). A bare 2024 is ambiguous, because the
+    new codes commenced that July. If the dates in the question fall on both sides of
+    commencement, only those introduced by a word such as "committed" are used;
+    if they still disagree, or there are none, the answer is None.
 
     Args:
         text: The question.
 
     Returns:
-        The offence date, or None when the question gives none or only 2024.
+        The first usable offence date, or None.
     """
-    low = text.lower()
-    candidates = []
-    for m in re.finditer(r"\b(19\d\d|20\d\d)-(\d\d)-(\d\d)\b", low):
-        candidates.append((m.start(), date(int(m.group(1)), int(m.group(2)), int(m.group(3)))))
-    month = "|".join(MONTHS)
-    for m in re.finditer(rf"\b(\d{{1,2}})\s+({month})\s*,?\s+(19\d\d|20\d\d)\b", low):
-        candidates.append((m.start(), date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))))
-    for m in re.finditer(rf"\b({month})\s+(\d{{1,2}}),?\s+(19\d\d|20\d\d)\b", low):
-        candidates.append((m.start(), date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))))
-    if candidates:
-        return min(candidates)[1]
-    year = re.search(r"\b(19[5-9]\d|20[0-4]\d)\b", low)
-    if year and int(year.group(1)) != COMMENCEMENT.year:
-        return date(int(year.group(1)), 6, 1)
-    return None
+    low = text.translate(DEVANAGARI_DIGITS).lower()
+
+    def side(when: Optional[date]) -> Optional[bool]:
+        return None if when is None else when < COMMENCEMENT
+
+    dates = _dates_in(low)
+    if len({side(when) for _, when in dates}) > 1:
+        dates = [(start, when) for start, when in dates if OFFENCE_CUE.search(low[:start])]
+        if len({side(when) for _, when in dates}) != 1:
+            return None
+    return dates[0][1] if dates else None
 
 
 @dataclass

@@ -1,0 +1,53 @@
+{
+ "post_hoc": true,
+ "correct_of_total": {
+  "act_year": [
+   8,
+   8
+  ],
+  "all": [
+   36,
+   38
+  ],
+  "act_year_and_date": [
+   4,
+   4
+  ],
+  "format": [
+   8,
+   8
+  ],
+  "month_only": [
+   4,
+   4
+  ],
+  "boundary": [
+   4,
+   4
+  ],
+  "two_dates": [
+   4,
+   6
+  ],
+  "continuing": [
+   4,
+   4
+  ]
+ },
+ "errors": [
+  {
+   "category": "two_dates",
+   "expected": "post",
+   "got": "undated",
+   "date": "None",
+   "text": "The parties married in 2015. The cruelty began in 2025. Which section applies?"
+  },
+  {
+   "category": "two_dates",
+   "expected": "pre",
+   "got": "undated",
+   "date": "None",
+   "text": "The new codes came into force on 1 July 2024. The theft was on 20 April 2024. Which section applies?"
+  }
+ ]
+}
