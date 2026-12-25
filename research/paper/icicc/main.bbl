@@ -1,0 +1,141 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{nitibench2026}
+Akarajaradwong, P., Nutanong, S., Chaksangchaichot, C.: {NitiBench+}: A
+  temporal {T}hai legal question answering benchmark across 17 domains.
+  arXiv:2611.03576 (2026)
+
+\bibitem{dhara2026}
+Arun, A.: Dhara: A retrieval-augmented research system for {I}ndian criminal
+  law, built for the 2024 change of codes.
+  \url{https://github.com/Arav-Arun/Dhara} (2026), commit c99ba43, dataset
+  revision b72c54f, accessed 27 Nov 2026
+
+\bibitem{cushman2021eyecite}
+Cushman, J., Dahl, M., Lissner, M.: eyecite: A tool for parsing legal
+  citations. Journal of Open Source Software  \textbf{6}(66), ~3617 (2021).
+  \doi{10.21105/joss.03617}
+
+\bibitem{cymbler2026fiscalqa}
+Cymbler, R., Guez, D., Fabre, L.: Temporal misgrounding in legal {RAG}: A
+  versioned-corpus benchmark for {F}rench tax law. In: ICML 2026 Workshop on AI
+  for Law (AI4Law) (2026), \url{https://arxiv.org/abs/2608.09393}
+
+\bibitem{dahl2024fictions}
+Dahl, M., Magesh, V., Suzgun, M., Ho, D.E.: Large legal fictions: Profiling
+  legal hallucinations in large language models. Journal of Legal Analysis
+  \textbf{16}(1),  64--93 (2024). \doi{10.1093/jla/laae003}
+
+\bibitem{gao2023rarr}
+Gao, L., Dai, Z., Pasupat, P., et~al.: {RARR}: Researching and revising what
+  language models say, using language models. In: Proceedings of the 61st
+  Annual Meeting of the ACL (Volume 1: Long Papers). pp. 16477--16508 (2023).
+  \doi{10.18653/v1/2023.acl-long.910}
+
+\bibitem{governatori2010change}
+Governatori, G., Rotolo, A.: Changing legal systems: Legal abrogations and
+  annulments in defeasible logic. Logic Journal of the IGPL  \textbf{18}(1),
+  157--194 (2010). \doi{10.1093/jigpal/jzp075}
+
+\bibitem{grandi2005temporal}
+Grandi, F., Mandreoli, F., Tiberio, P.: Temporal modelling and management of
+  normative documents in {XML} format. Data \& Knowledge Engineering
+  \textbf{54}(3),  327--354 (2005). \doi{10.1016/j.datak.2004.11.002}
+
+\bibitem{legalassist2025}
+Gupta, J., Sharma, A., Singhania, S., Abidi, A.I.: Lightweight domain
+  adaptation of a large language model for legal assistance in the {I}ndian
+  context. arXiv:2505.22003 (2025)
+
+\bibitem{hu2025coling}
+Hu, Y., Gan, L., Xiao, W., Kuang, K., Wu, F.: Fine-tuning large language models
+  for improving factuality in legal question answering. In: Proceedings of
+  COLING 2025. pp. 4410--4427 (2025),
+  \url{https://aclanthology.org/2025.coling-main.298/}
+
+\bibitem{huang2026tald}
+Huang, Y., Zhou, Y., Liu, Q., et~al.: When do {LLMs} apply the wrong law?
+  {D}iagnosing {LLM} failures in temporal legal reasoning. arXiv:2608.14610
+  (2026)
+
+\bibitem{iltur2024}
+Joshi, A., Paul, S., Sharma, A., et~al.: {IL-TUR}: Benchmark for {I}ndian legal
+  text understanding and reasoning. In: Proceedings of the 62nd Annual Meeting
+  of the ACL (Volume 1: Long Papers). pp. 11460--11499 (2024).
+  \doi{10.18653/v1/2024.acl-long.618}
+
+\bibitem{li2026lexkairos}
+Li, C., Feng, Z., Huang, Y., Ye, Y., Xie, H.: {LexKairos}: Benchmarking legal
+  temporal capabilities in {LLMs}. arXiv:2608.09106 (2026)
+
+\bibitem{magesh2025hallucination}
+Magesh, V., Surani, F., Dahl, M., et~al.: Hallucination-free? {A}ssessing the
+  reliability of leading {AI} legal research tools. Journal of Empirical Legal
+  Studies  \textbf{22}(2),  216--242 (2025). \doi{10.1111/jels.12413}
+
+\bibitem{citefix2025}
+Maheshwari, H., Tenneti, S., Nakkiran, A.: {CiteFix}: Enhancing {RAG} accuracy
+  through post-processing citation correction. In: Proceedings of the 63rd
+  Annual Meeting of the ACL (Volume 6: Industry Track). pp. 310--317 (2025).
+  \doi{10.18653/v1/2025.acl-industry.23}
+
+\bibitem{sanhita2026}
+Nair, R.: sanhita. \url{https://github.com/rishikeshn-eng/sanhita} (2026),
+  commit a1439e8, accessed 27 Nov 2026
+
+\bibitem{ncrb2024table}
+{National Crime Records Bureau}: Corresponding section tables: {BNS} with
+  {IPC}, {BNSS} with {CrPC}, and {BSA} with the {I}ndian {E}vidence {A}ct. NCRB
+  Sankalan of New Criminal Laws,
+  \url{https://www.ncrb.gov.in/uploads/SankalanPortal/Index.html} (2024),
+  accessed 27 Nov 2026
+
+\bibitem{openai2025gptoss}
+{OpenAI}: gpt-oss-120b \& gpt-oss-20b model card. arXiv:2508.10925 (2025)
+
+\bibitem{palmirani2011akn}
+Palmirani, M., Vitali, F.: {Akoma-Ntoso} for legal documents. In: Legislative
+  {XML} for the Semantic Web, LGTS, vol.~4, pp. 75--100. Springer (2011).
+  \doi{10.1007/978-94-007-1887-6\_6}
+
+\bibitem{ilsic2026}
+Paul, S., Dogra, R., Goyal, P., Ghosh, S.: {ILSIC}: Corpora for identifying
+  {I}ndian legal statutes from queries by laymen. In: Findings of the ACL: EACL
+  2026. pp. 6725--6746 (2026). \doi{10.18653/v1/2026.findings-eacl.354}
+
+\bibitem{ilpcsr2025}
+Paul, S., Ghumare, D., Goyal, P., Ghosh, S., Modi, A.: {IL-PCSR}: Legal corpus
+  for prior case and statute retrieval. In: Proceedings of EMNLP 2025. pp.
+  14588--14611 (2025). \doi{10.18653/v1/2025.emnlp-main.738}
+
+\bibitem{prior2026oldfriend}
+Prior, M., Schultz, A., Grabmair, M.: Asking for an old friend: Diagnosing and
+  mitigating temporal failure modes in {LLM}-based statutory question
+  answering. In: Proceedings of ICAIL 2026 (2026),
+  \url{https://arxiv.org/abs/2605.23497}
+
+\bibitem{sahay2026statutedrift}
+Sahay, S., Dwivedi, B.N., Sharma, A., Gupta, S.: Statute drift: {IPC}-to-{BNS}
+  offence table, benchmark questions, model answers, parser and colab notebook.
+  Zenodo dataset, version 1.0.0 (Oct 2026). \doi{10.5281/zenodo.23333395}
+
+\bibitem{ipc2bnsverify2026}
+Sharma, M.: {IPC2BNS-Verify}: Temporal reasoning and multi-stage gated
+  verification for {I}ndian criminal law transitions.
+  \url{https://github.com/MS-406/IPC2BNS-Verify} (2026), commit 8d3e770,
+  accessed 27 Nov 2026
+
+\bibitem{pratik2026agent}
+Sonawane, P.R.: Indian criminal law {RAG} agent.
+  \url{https://github.com/Pratik2207/indian-criminal-law-rag-agent} (2026),
+  commit d9d8188, accessed 27 Nov 2026
+
+\bibitem{tran2013reference}
+Tran, O.T., Le~Nguyen, M., Shimazu, A.: Reference resolution in legal texts.
+  In: Proceedings of ICAIL 2013. pp. 101--110. ACM (2013).
+  \doi{10.1145/2514601.2514613}
+
+\end{thebibliography}
