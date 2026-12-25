@@ -31,9 +31,8 @@ Dahl, M., Magesh, V., Suzgun, M., Ho, D.E.: Large legal fictions: Profiling
 
 \bibitem{gao2023rarr}
 Gao, L., Dai, Z., Pasupat, P., et~al.: {RARR}: Researching and revising what
-  language models say, using language models. In: Proceedings of the 61st
-  Annual Meeting of the ACL (Volume 1: Long Papers). pp. 16477--16508 (2023).
-  \doi{10.18653/v1/2023.acl-long.910}
+  language models say, using language models. In: Proceedings of ACL 2023. pp.
+  16477--16508 (2023). \doi{10.18653/v1/2023.acl-long.910}
 
 \bibitem{governatori2010change}
 Governatori, G., Rotolo, A.: Changing legal systems: Legal abrogations and
@@ -63,13 +62,22 @@ Huang, Y., Zhou, Y., Liu, Q., et~al.: When do {LLMs} apply the wrong law?
 
 \bibitem{iltur2024}
 Joshi, A., Paul, S., Sharma, A., et~al.: {IL-TUR}: Benchmark for {I}ndian legal
-  text understanding and reasoning. In: Proceedings of the 62nd Annual Meeting
-  of the ACL (Volume 1: Long Papers). pp. 11460--11499 (2024).
-  \doi{10.18653/v1/2024.acl-long.618}
+  text understanding and reasoning. In: Proceedings of ACL 2024. pp.
+  11460--11499 (2024). \doi{10.18653/v1/2024.acl-long.618}
+
+\bibitem{juvekar2025courtready}
+Juvekar, K., Bhattacharya, A., Khadloya, S., Saxena, U.: Are {LLMs}
+  court-ready? {E}valuating frontier models on {I}ndian legal reasoning. In:
+  Proceedings of NLLP 2025. pp. 359--369 (2025).
+  \doi{10.18653/v1/2025.nllp-1.26}
 
 \bibitem{li2026lexkairos}
 Li, C., Feng, Z., Huang, Y., Ye, Y., Xie, H.: {LexKairos}: Benchmarking legal
   temporal capabilities in {LLMs}. arXiv:2608.09106 (2026)
+
+\bibitem{liu2026citations}
+Liu, P., Stammbach, D., Henderson, P.: Who checks the citations? {B}enchmarking
+  legal hallucination detection. arXiv:2606.21155 (2026)
 
 \bibitem{magesh2025hallucination}
 Magesh, V., Surani, F., Dahl, M., et~al.: Hallucination-free? {A}ssessing the
@@ -78,9 +86,8 @@ Magesh, V., Surani, F., Dahl, M., et~al.: Hallucination-free? {A}ssessing the
 
 \bibitem{citefix2025}
 Maheshwari, H., Tenneti, S., Nakkiran, A.: {CiteFix}: Enhancing {RAG} accuracy
-  through post-processing citation correction. In: Proceedings of the 63rd
-  Annual Meeting of the ACL (Volume 6: Industry Track). pp. 310--317 (2025).
-  \doi{10.18653/v1/2025.acl-industry.23}
+  through post-processing citation correction. In: Proceedings of ACL 2025
+  (Industry Track). pp. 310--317 (2025). \doi{10.18653/v1/2025.acl-industry.23}
 
 \bibitem{sanhita2026}
 Nair, R.: sanhita. \url{https://github.com/rishikeshn-eng/sanhita} (2026),
@@ -137,5 +144,11 @@ Sonawane, P.R.: Indian criminal law {RAG} agent.
 Tran, O.T., Le~Nguyen, M., Shimazu, A.: Reference resolution in legal texts.
   In: Proceedings of ICAIL 2013. pp. 101--110. ACM (2013).
   \doi{10.1145/2514601.2514613}
+
+\bibitem{yao2026lawinforce}
+Yao, Y., Hu, Y., Zhang, K., et~al.: When the correct law still fails: A
+  diagnostic benchmark for law-in-force retrieval in versioned legal {RAG}. In:
+  Proceedings of IJCNLP-AACL 2026. pp. 879--893 (2026).
+  \doi{10.18653/2026.aacl-long.42}
 
 \end{thebibliography}

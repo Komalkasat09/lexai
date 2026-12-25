@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\pt}[1]{\par\smallskip\textbf{#1}\par}
+\begin{document}
+{\large\textbf{Response to reviewers}}
+
+Paper ID 1997, ICICC-2027: \emph{Correcting Outdated IPC and CrPC Citations in LLM Answers after India's 2024 Criminal Law Reform}
+
+We thank both reviewers. The changes are listed below, together with the points we could not complete before the camera-ready deadline, which the paper states as limitations.
+
+\textbf{Reviewer 1}
+
+\pt{1. Verify all 1,274 NCRB mappings.}
+Done (Section 3.1). We compared every row with NCRB's own web pages: 1,269 agree. The other five (IPC ss.\ 55A, 142, 232, 247, 249) are not printed on the official page, and no row contradicts it. All 35 omitted and 5 partial rows were covered.
+
+\pt{2. Detection precision, recall and F1 by language.}
+Added (Section 5.1, Table 2). F1 is 97.5\% for English, 96.5\% for Hindi and 92.4\% for mixed answers over 42,750 answers. The reference is the benchmark authors' parser, not human annotation, and the paper says so.
+
+\pt{3. Date extraction.}
+Added (Section 5.1). Testing exposed faults in our date reader, which we corrected. It now reads all 2,442 dated benchmark questions exactly and places 36 of 38 deliberately difficult questions correctly (10 of 38 before). Those 38 questions are our own. Whether a proceeding was pending on 1 July 2024 is not determined; this is a stated limitation.
+
+\pt{4. Consistency of rewritten citations with punishments.}
+Not measured. Section 6 describes the risk with an example and gives an upper bound on exposure (14\% to 19\% of rewritten citations share a sentence with a statement about punishment). Measuring errors needs expert judgement, and Section 7 says so.
+
+\pt{5. More models, retrieval strategies and index configurations.}
+Partly addressed. We added Dhara, a published retrieval system for the new codes, which scores 95.4\% against 88.8\% for our pipeline with translation on 285 questions (Section 5.4). The translation results cover 21 published answer sets. Retrieval is still tested with one language model and one index configuration per system, which Section 7 states.
+
+\pt{6. Multiple legal experts and inter-rater agreement.}
+Not completed. A blind review of 60 answers is prepared, but we have no ratings and report none. Section 7 lists this as a limitation and Section 8 as the next step.
+
+\textbf{Reviewer 2}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \textbf{Abstract:} now gives sample sizes, answers gained and lost, and the comparison with Dhara.
+\item \textbf{Contributions:} listed as bullet points in the Introduction (also point 9).
+\item \textbf{Recent literature:} four works from 2025 and 2026 added, on versions of law in retrieval, temporal ability, citation checking and Indian legal examinations.
+\item \textbf{Limitations:} now a separate section before the Conclusion.
+\item \textbf{Length:} 12 pages in the Springer format.
+\item \textbf{Image quality:} Fig.\ 1 redrawn as a vector figure with larger text.
+\item \textbf{Tables:} all are editable \LaTeX{} tables.
+\item \textbf{Equations:} the paper contains none.
+\setcounter{enumi}{9}
+\item \textbf{Societal impact:} added as Section 6.1.
+\end{enumerate}
+
+\textbf{Corrections we made ourselves}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The submission said offence dates were read from the question. The benchmark experiments in fact used the dates supplied with the benchmarks (Section 3.3).
+\item Fig.\ 1 named the NCRB table as the source of successor sections during retrieval. The main runs used an earlier hand-written map (Section 4).
+\end{itemize}
+Neither correction changes a reported result.
+\end{document}
