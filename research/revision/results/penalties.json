@@ -1,0 +1,35 @@
+{
+  "source_sha256": "7d25273c0291f8e2a5cffa7e5ce2992bfff6e8b53b85a021e850384d45a1db8d",
+  "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNS.html",
+  "panel": 42,
+  "pool": {
+    "all": 855,
+    "in_panel": 126
+  },
+  "counts": {
+    "months": {
+      "claims": 45,
+      "matches": 36,
+      "answers": 45,
+      "distinct_ipc": 30,
+      "answers_with_mismatch": 9,
+      "discrepancies_passing_grader": 9
+    },
+    "inr": {
+      "claims": 19,
+      "matches": 1,
+      "answers": 19,
+      "distinct_ipc": 14,
+      "answers_with_mismatch": 18,
+      "discrepancies_passing_grader": 18
+    },
+    "all": {
+      "claims": 64,
+      "matches": 37,
+      "answers": 49,
+      "distinct_ipc": 33,
+      "answers_with_mismatch": 26,
+      "discrepancies_passing_grader": 27
+    }
+  }
+}

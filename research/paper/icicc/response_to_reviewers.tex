@@ -1,54 +1,68 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{enumitem}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\pt}[1]{\par\smallskip\textbf{#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\point}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
+\newcommand{\heading}[1]{{\small\bfseries ICICC 2027\hfill Paper 1997}\par\hrule\medskip
+{\Large\bfseries #1}\par\smallskip}
 \begin{document}
-{\large\textbf{Response to reviewers}}
+\heading{Response to Reviewer 1}
+\emph{Correcting Outdated IPC and CrPC Citations in LLM Answers after India's 2024 Criminal Law Reform}
 
-Paper ID 1997, ICICC-2027: \emph{Correcting Outdated IPC and CrPC Citations in LLM Answers after India's 2024 Criminal Law Reform}
+Thank you for asking us to test the legal claims behind the citation scores. The revision separates the original experiments from additional analyses of the same answers. We also identify an outstanding need for independent legal assessments.
 
-We thank both reviewers. The changes are listed below, together with the points we could not complete before the camera-ready deadline, which the paper states as limitations.
+\point{1. Check all 1,274 mappings against the official tables}
+Section 3.1 and Table 1 replace a permissive number check with a comparison of successor headings in both directions of each NCRB table. We found 1,261 matching sets, eight discrepancies and five IPC sections with no printed row. All 35 omissions match. All five partial records, two split records and one merged record differ. For instance, the title of BNSS 151 mentions 150, but CrPC 132 maps to 151 alone. The supplement lists each row, source and decision.
 
-\textbf{Reviewer 1}
+The main results retain the original lookup. Applying the printed targets and withholding the five unlisted entries changes 127 texts and reduces correct grades from 7,383 to 7,365 across 42,750 answers (Section 5.2). We make no claim of legal equivalence from a matching heading.
 
-\pt{1. Verify all 1,274 NCRB mappings.}
-Done (Section 3.1). We compared every row with NCRB's own web pages: 1,269 agree. The other five (IPC ss.\ 55A, 142, 232, 247, 249) are not printed on the official page, and no row contradicts it. All 35 omitted and 5 partial rows were covered.
+\point{2. Report citation detection by language}
+Table 3 reports precision, recall and F1 for English (99.3, 95.7, 97.5\%), Hindi (94.5, 98.6, 96.5\%) and mixed-script answers (95.1, 89.8, 92.4\%). We group answers by script and count distinct IPC sections within each answer. The reference is the Statute Drift parser. Section 5.1 explains disagreements and the absence of human detection labels.
 
-\pt{2. Detection precision, recall and F1 by language.}
-Added (Section 5.1, Table 2). F1 is 97.5\% for English, 96.5\% for Hindi and 92.4\% for mixed answers over 42,750 answers. The reference is the benchmark authors' parser, not human annotation, and the paper says so.
+\point{3. Evaluate exact dates, ambiguity and transitional provisions}
+Section 5.1 distinguishes 2,442 exact matches out of 2,442 supplied dates from 36 correct outcomes in 38 developer-written timeline tests. We added 12 cases under BNS 358, BNSS 531 and BSA 170. The resolver led with the right act in eight. It failed all four pending matters. The main benchmark scores use supplied dates.
 
-\pt{3. Date extraction.}
-Added (Section 5.1). Testing exposed faults in our date reader, which we corrected. It now reads all 2,442 dated benchmark questions exactly and places 36 of 38 deliberately difficult questions correctly (10 of 38 before). Those 38 questions are our own. Whether a proceeding was pending on 1 July 2024 is not determined; this is a stated limitation.
+\point{4. Check the legal claims attached to rewritten citations}
+Section 5.8 and Table 8 check 64 explicit maxima in 49 answers against statutory clauses. Nine of 45 prison terms and 18 of 19 fine amounts disagree. All 26 affected answers passed citation grading. We give examples involving negligence, public nuisance and the value of an animal. This targeted check cannot estimate overall legal correctness or attribute every error to translation.
 
-\pt{4. Consistency of rewritten citations with punishments.}
-Not measured. Section 6 describes the risk with an example and gives an upper bound on exposure (14\% to 19\% of rewritten citations share a sentence with a statement about punishment). Measuring errors needs expert judgement, and Section 7 says so.
+\point{5. Compare models, retrieval methods and statute indexes}
+Sections 5.3--5.5 compare Mistral, Qwen and gpt-oss-120b on the same 855 questions, and Dhara on a shared subset. Table 7 crosses two rankers with three indexes for 285 offence pairs. We also evaluated Gemma 3 4B on 40 of those pairs per configuration. Only Gemma underwent the full six-configuration comparison.
 
-\pt{5. More models, retrieval strategies and index configurations.}
-Partly addressed. We added Dhara, a published retrieval system for the new codes, which scores 95.4\% against 88.8\% for our pipeline with translation on 285 questions (Section 5.4). The translation results cover 21 published answer sets. Retrieval is still tested with one language model and one index configuration per system, which Section 7 states.
+\point{6. Obtain independent legal assessments and inter-rater agreement}
+This request remains open. One advocate reviewed the internal answer key. We prepared a blinded 60-item study and a scorer for raw agreement and Cohen's kappa, but have no completed independent ratings. Section 7 reports this limitation. No expert scores are inferred from the automated checks.
 
-\pt{6. Multiple legal experts and inter-rater agreement.}
-Not completed. A blind review of 60 answers is prepared, but we have no ratings and report none. Section 7 lists this as a limitation and Section 8 as the next step.
+\newpage
+\heading{Response to Reviewer 2}
+Thank you for the recommendations on presentation, context and practical relevance. We address the ten points below in the order received.
 
-\textbf{Reviewer 2}
-\begin{enumerate}[itemsep=1pt,topsep=2pt]
-\item \textbf{Abstract:} now gives sample sizes, answers gained and lost, and the comparison with Dhara.
-\item \textbf{Contributions:} listed as bullet points in the Introduction (also point 9).
-\item \textbf{Recent literature:} four works from 2025 and 2026 added, on versions of law in retrieval, temporal ability, citation checking and Indian legal examinations.
-\item \textbf{Limitations:} now a separate section before the Conclusion.
-\item \textbf{Length:} 12 pages in the Springer format.
-\item \textbf{Image quality:} Fig.\ 1 redrawn as a vector figure with larger text.
-\item \textbf{Tables:} all are editable \LaTeX{} tables.
-\item \textbf{Equations:} the paper contains none.
-\setcounter{enumi}{9}
-\item \textbf{Societal impact:} added as Section 6.1.
-\end{enumerate}
+\point{1. Quantitative abstract}
+The abstract reports paired gains and losses across 42,750 answers, language-specific accuracy, the effect of disputed mappings and retrieval results on both external benchmarks. It also reports the penalties that citation matching missed.
 
-\textbf{Corrections we made ourselves}
-\begin{itemize}[itemsep=1pt,topsep=2pt]
-\item The submission said offence dates were read from the question. The benchmark experiments in fact used the dates supplied with the benchmarks (Section 3.3).
-\item Fig.\ 1 named the NCRB table as the source of successor sections during retrieval. The main runs used an earlier hand-written map (Section 4).
-\end{itemize}
-Neither correction changes a reported result.
+\point{2. Explicit contributions}
+Section 1.1 groups the contributions into three bullets covering the resolver and correspondence audit, comparative experiments, and checks of dates and claims.
+
+\point{3. Recent literature}
+Section 2 relates the study to IL-TUR (2024), Indian legal reasoning and citation revision studies (2025), and work on time-sensitive retrieval and statutory reasoning (2026). We distinguish retrieving the applicable authority from applying its numerical rules correctly. These two questions motivate Sections 5.5 and 5.8.
+
+\point{4. Dedicated limitations section}
+Section 7 immediately precedes the conclusion. It covers the five unlisted mappings, parser-based reference, ambiguous dates, pending proceedings, sampling constraints, limited cross-model coverage and outstanding expert review.
+
+\point{5. Manuscript length}
+The compiled Springer LNCS manuscript has 12 pages including references. This response and the replication material are separate.
+
+\point{6. Figure quality}
+Figure 1 is drawn in TikZ and retains vector lines and text in the PDF. It distinguishes the earlier query-time map from the correspondence table used for translation.
+
+\point{7. Editable tables}
+All eight tables use editable \LaTeX{} tabular environments. The supplement provides the new item-level audit and experiment results in machine-readable files.
+
+\point{8. Equations}
+The paper contains no displayed equations. Statistical symbols, inequalities and transitions in tables use native \LaTeX{} math.
+
+\point{9. Placement of contributions}
+The dedicated contributions list appears within the Introduction, immediately before Related Work.
+
+\point{10. Societal impact}
+Section 6.1 describes how paired citations can help legal-aid workers and Hindi readers trace an authority. It recommends checking pending proceedings and escalating disputed mappings and penalty claims. These are proposed uses. The study did not measure user outcomes.
 \end{document}

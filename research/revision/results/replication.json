@@ -1,0 +1,332 @@
+{
+  "detection": {
+    "all": {
+      "tp": 25747,
+      "fp": 354,
+      "fn": 1144,
+      "answers": 42750,
+      "precision": 98.6,
+      "recall": 95.7,
+      "f1": 97.2
+    },
+    "script:english": {
+      "tp": 22308,
+      "fp": 161,
+      "fn": 1006,
+      "answers": 30379,
+      "precision": 99.3,
+      "recall": 95.7,
+      "f1": 97.5
+    },
+    "script:mixed": {
+      "tp": 907,
+      "fp": 47,
+      "fn": 103,
+      "answers": 3905,
+      "precision": 95.1,
+      "recall": 89.8,
+      "f1": 92.4
+    },
+    "script:hindi": {
+      "tp": 2532,
+      "fp": 146,
+      "fn": 35,
+      "answers": 8466,
+      "precision": 94.5,
+      "recall": 98.6,
+      "f1": 96.5
+    }
+  },
+  "published_15": {
+    "new/en": {
+      "n": 21375,
+      "before": 236,
+      "after": 4307,
+      "checked": 4297,
+      "gained": 4073,
+      "lost": 2,
+      "changed_text": 69,
+      "changed_correct": 10,
+      "stale": 4241,
+      "recovered": 4069
+    },
+    "all": {
+      "n": 42750,
+      "before": 2469,
+      "after": 7383,
+      "checked": 7365,
+      "gained": 4930,
+      "lost": 16,
+      "changed_text": 127,
+      "changed_correct": 18,
+      "stale": 5092,
+      "recovered": 4904
+    },
+    "old/en": {
+      "n": 8550,
+      "before": 1726,
+      "after": 1717,
+      "checked": 1717,
+      "gained": 0,
+      "lost": 9,
+      "changed_text": 27,
+      "changed_correct": 0,
+      "stale": 0,
+      "recovered": 0
+    },
+    "new/hi": {
+      "n": 8550,
+      "before": 16,
+      "after": 873,
+      "checked": 865,
+      "gained": 857,
+      "lost": 0,
+      "changed_text": 22,
+      "changed_correct": 8,
+      "stale": 851,
+      "recovered": 835
+    },
+    "old/hi": {
+      "n": 4275,
+      "before": 491,
+      "after": 486,
+      "checked": 486,
+      "gained": 0,
+      "lost": 5,
+      "changed_text": 9,
+      "changed_correct": 0,
+      "stale": 0,
+      "recovered": 0
+    }
+  },
+  "same_855": {
+    "baseline/granite-3.3-8b": {
+      "n": 855,
+      "before": 0,
+      "after": 180,
+      "checked": 180,
+      "gained": 180,
+      "lost": 0,
+      "changed_text": 2,
+      "changed_correct": 0,
+      "stale": 201,
+      "recovered": 180
+    },
+    "baseline/legal-qwen2.5-3b": {
+      "n": 855,
+      "before": 129,
+      "after": 130,
+      "checked": 130,
+      "gained": 1,
+      "lost": 0,
+      "changed_text": 3,
+      "changed_correct": 0,
+      "stale": 3,
+      "recovered": 1
+    },
+    "baseline/maitreyi-1.5b": {
+      "n": 855,
+      "before": 4,
+      "after": 8,
+      "checked": 8,
+      "gained": 4,
+      "lost": 0,
+      "changed_text": 0,
+      "changed_correct": 0,
+      "stale": 3,
+      "recovered": 3
+    },
+    "baseline/mistral-7b": {
+      "n": 855,
+      "before": 0,
+      "after": 260,
+      "checked": 260,
+      "gained": 260,
+      "lost": 0,
+      "changed_text": 2,
+      "changed_correct": 0,
+      "stale": 269,
+      "recovered": 260
+    },
+    "baseline/olmo2-7b": {
+      "n": 855,
+      "before": 0,
+      "after": 177,
+      "checked": 177,
+      "gained": 177,
+      "lost": 0,
+      "changed_text": 1,
+      "changed_correct": 0,
+      "stale": 178,
+      "recovered": 177
+    },
+    "baseline/phi-3.5-mini": {
+      "n": 855,
+      "before": 0,
+      "after": 130,
+      "checked": 130,
+      "gained": 130,
+      "lost": 0,
+      "changed_text": 0,
+      "changed_correct": 0,
+      "stale": 132,
+      "recovered": 130
+    },
+    "baseline/phi-4": {
+      "n": 855,
+      "before": 0,
+      "after": 382,
+      "checked": 377,
+      "gained": 382,
+      "lost": 0,
+      "changed_text": 10,
+      "changed_correct": 5,
+      "stale": 389,
+      "recovered": 382
+    },
+    "baseline/qwen2-7b": {
+      "n": 855,
+      "before": 0,
+      "after": 171,
+      "checked": 171,
+      "gained": 171,
+      "lost": 0,
+      "changed_text": 1,
+      "changed_correct": 0,
+      "stale": 174,
+      "recovered": 171
+    },
+    "baseline/qwen2.5-1.5b": {
+      "n": 855,
+      "before": 0,
+      "after": 18,
+      "checked": 18,
+      "gained": 18,
+      "lost": 0,
+      "changed_text": 2,
+      "changed_correct": 0,
+      "stale": 19,
+      "recovered": 18
+    },
+    "baseline/qwen2.5-14b": {
+      "n": 855,
+      "before": 0,
+      "after": 253,
+      "checked": 253,
+      "gained": 253,
+      "lost": 0,
+      "changed_text": 7,
+      "changed_correct": 0,
+      "stale": 256,
+      "recovered": 253
+    },
+    "baseline/qwen2.5-3b": {
+      "n": 855,
+      "before": 1,
+      "after": 58,
+      "checked": 58,
+      "gained": 57,
+      "lost": 0,
+      "changed_text": 1,
+      "changed_correct": 0,
+      "stale": 57,
+      "recovered": 57
+    },
+    "baseline/qwen2.5-7b": {
+      "n": 855,
+      "before": 0,
+      "after": 172,
+      "checked": 172,
+      "gained": 172,
+      "lost": 0,
+      "changed_text": 2,
+      "changed_correct": 0,
+      "stale": 185,
+      "recovered": 171
+    },
+    "baseline/qwen3-14b": {
+      "n": 855,
+      "before": 0,
+      "after": 229,
+      "checked": 228,
+      "gained": 229,
+      "lost": 0,
+      "changed_text": 8,
+      "changed_correct": 1,
+      "stale": 231,
+      "recovered": 229
+    },
+    "baseline/qwen3-8b": {
+      "n": 855,
+      "before": 0,
+      "after": 172,
+      "checked": 172,
+      "gained": 172,
+      "lost": 0,
+      "changed_text": 3,
+      "changed_correct": 0,
+      "stale": 181,
+      "recovered": 172
+    },
+    "baseline/sarvam-m": {
+      "n": 855,
+      "before": 1,
+      "after": 270,
+      "checked": 270,
+      "gained": 270,
+      "lost": 1,
+      "changed_text": 0,
+      "changed_correct": 0,
+      "stale": 270,
+      "recovered": 270
+    },
+    "repairs/mistral-7b/rag": {
+      "n": 855,
+      "before": 615,
+      "after": 757,
+      "checked": 757,
+      "gained": 142,
+      "lost": 0,
+      "changed_text": 3,
+      "changed_correct": 0,
+      "stale": 183,
+      "recovered": 142
+    },
+    "repairs/qwen2.5-7b/rag": {
+      "n": 855,
+      "before": 662,
+      "after": 792,
+      "checked": 792,
+      "gained": 130,
+      "lost": 0,
+      "changed_text": 2,
+      "changed_correct": 0,
+      "stale": 130,
+      "recovered": 130
+    },
+    "gpt-oss-120b/lexai": {
+      "n": 855,
+      "before": 244,
+      "after": 740,
+      "checked": 739,
+      "gained": 496,
+      "lost": 0,
+      "changed_text": 17,
+      "changed_correct": 1,
+      "stale": 523,
+      "recovered": 496
+    },
+    "gpt-oss-120b/norag": {
+      "n": 855,
+      "before": 0,
+      "after": 335,
+      "checked": 335,
+      "gained": 335,
+      "lost": 0,
+      "changed_text": 1,
+      "changed_correct": 0,
+      "stale": 336,
+      "recovered": 335
+    }
+  }
+}

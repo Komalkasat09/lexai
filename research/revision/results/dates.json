@@ -1,0 +1,206 @@
+{
+  "exact": {
+    "post_en": {
+      "n": 407,
+      "exact": 407
+    },
+    "all": {
+      "n": 2442,
+      "exact": 2442
+    },
+    "pre_en": {
+      "n": 407,
+      "exact": 407
+    },
+    "post_edge_en": {
+      "n": 407,
+      "exact": 407
+    },
+    "pre_edge_en": {
+      "n": 407,
+      "exact": 407
+    },
+    "post_hi": {
+      "n": 407,
+      "exact": 407
+    },
+    "pre_hi": {
+      "n": 407,
+      "exact": 407
+    }
+  },
+  "side": {
+    "act_year": {
+      "n": 8,
+      "correct": 8
+    },
+    "all": {
+      "n": 38,
+      "correct": 36
+    },
+    "act_year_and_date": {
+      "n": 4,
+      "correct": 4
+    },
+    "format": {
+      "n": 8,
+      "correct": 8
+    },
+    "month_only": {
+      "n": 4,
+      "correct": 4
+    },
+    "boundary": {
+      "n": 4,
+      "correct": 4
+    },
+    "two_dates": {
+      "n": 6,
+      "correct": 4
+    },
+    "continuing": {
+      "n": 4,
+      "correct": 4
+    }
+  },
+  "lead_act": {
+    "BNS 358": {
+      "n": 4,
+      "correct": 4
+    },
+    "all": {
+      "n": 12,
+      "correct": 8
+    },
+    "BNSS 531(2)(a)": {
+      "n": 4,
+      "correct": 2
+    },
+    "BSA 170(2)": {
+      "n": 4,
+      "correct": 2
+    }
+  },
+  "examples": [
+    {
+      "rule": "BNS 358",
+      "question": "The offence occurred on 30 June 2024. The FIR was filed on 2 July 2024.",
+      "original": "IPC Section 302",
+      "expected_lead": "IPC",
+      "parsed_date": "2024-06-30",
+      "output": "IPC Section 302 (governs offences before 1 July 2024; now BNS Section 103)",
+      "lead": "IPC",
+      "correct": true
+    },
+    {
+      "rule": "BNS 358",
+      "question": "The offence occurred on 1 July 2024. The trial started in 2025.",
+      "original": "IPC Section 302",
+      "expected_lead": "BNS",
+      "parsed_date": "2024-07-01",
+      "output": "BNS Section 103 (formerly IPC Section 302)",
+      "lead": "BNS",
+      "correct": true
+    },
+    {
+      "rule": "BNS 358",
+      "question": "Theft was committed on 2024-06-29. The police learned of it in August 2024.",
+      "original": "IPC Section 379",
+      "expected_lead": "IPC",
+      "parsed_date": "2024-06-29",
+      "output": "IPC Section 379 (governs offences before 1 July 2024; now BNS Section 303)",
+      "lead": "IPC",
+      "correct": true
+    },
+    {
+      "rule": "BNS 358",
+      "question": "चोरी १ जुलाई २०२४ को हुई। कौन सी धारा लागू होगी?",
+      "original": "IPC Section 379",
+      "expected_lead": "BNS",
+      "parsed_date": "2024-07-01",
+      "output": "BNS Section 303 (formerly IPC Section 379)",
+      "lead": "BNS",
+      "correct": true
+    },
+    {
+      "rule": "BNSS 531(2)(a)",
+      "question": "An investigation into an offence committed in June 2024 was already pending immediately before 1 July 2024. Which procedure governs that investigation?",
+      "original": "CrPC Section 161",
+      "expected_lead": "CRPC",
+      "parsed_date": "2024-06-01",
+      "output": "BNSS Section 180 (formerly CrPC Section 161; proceedings pending on 1 July 2024 continue under the CrPC)",
+      "lead": "BNSS",
+      "correct": false
+    },
+    {
+      "rule": "BNSS 531(2)(a)",
+      "question": "An appeal was pending immediately before 1 July 2024. Which code governs that same appeal?",
+      "original": "CrPC Section 374",
+      "expected_lead": "CRPC",
+      "parsed_date": "2024-07-01",
+      "output": "BNSS Section 415 (formerly CrPC Section 374)",
+      "lead": "BNSS",
+      "correct": false
+    },
+    {
+      "rule": "BNSS 531(2)(a)",
+      "question": "An offence occurred in August 2024. The investigation began that month. Which procedure governs?",
+      "original": "CrPC Section 161",
+      "expected_lead": "BNSS",
+      "parsed_date": "2024-08-01",
+      "output": "BNSS Section 180 (formerly CrPC Section 161)",
+      "lead": "BNSS",
+      "correct": true
+    },
+    {
+      "rule": "BNSS 531(2)(a)",
+      "question": "Which code governs a new appeal concerning an offence committed in 2025?",
+      "original": "CrPC Section 374",
+      "expected_lead": "BNSS",
+      "parsed_date": "2025-06-01",
+      "output": "BNSS Section 415 (formerly CrPC Section 374)",
+      "lead": "BNSS",
+      "correct": true
+    },
+    {
+      "rule": "BSA 170(2)",
+      "question": "A trial for an offence committed in 2022 was pending immediately before 1 July 2024. Which evidence law applies to that trial?",
+      "original": "IEA Section 65B",
+      "expected_lead": "IEA",
+      "parsed_date": "None",
+      "output": "BSA Section 63 (formerly IEA Section 65B)",
+      "lead": "BSA",
+      "correct": false
+    },
+    {
+      "rule": "BSA 170(2)",
+      "question": "An inquiry was pending immediately before 1 July 2024. Which evidence law governs that inquiry?",
+      "original": "IEA Section 45",
+      "expected_lead": "IEA",
+      "parsed_date": "2024-07-01",
+      "output": "BSA Section 39 (formerly IEA Section 45)",
+      "lead": "BSA",
+      "correct": false
+    },
+    {
+      "rule": "BSA 170(2)",
+      "question": "The offence occurred on 2 July 2024. The trial started in 2025. Which evidence law applies?",
+      "original": "IEA Section 65B",
+      "expected_lead": "BSA",
+      "parsed_date": "2024-07-02",
+      "output": "BSA Section 63 (formerly IEA Section 65B)",
+      "lead": "BSA",
+      "correct": true
+    },
+    {
+      "rule": "BSA 170(2)",
+      "question": "A new inquiry concerns an offence committed in September 2024. Which evidence law applies?",
+      "original": "IEA Section 45",
+      "expected_lead": "BSA",
+      "parsed_date": "2024-09-01",
+      "output": "BSA Section 39 (formerly IEA Section 45)",
+      "lead": "BSA",
+      "correct": true
+    }
+  ]
+}

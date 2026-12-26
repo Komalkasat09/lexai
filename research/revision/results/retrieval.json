@@ -1,0 +1,178 @@
+{
+  "source_sha256": "16d042717a7163f8cffaa6011a59e810d01fe54e66278e63ca59133112c7c853",
+  "corpus": {
+    "BNS": 356,
+    "IPC": 522
+  },
+  "sample_ipc": [
+    "334",
+    "133",
+    "484",
+    "489A",
+    "128",
+    "376DB",
+    "114",
+    "330",
+    "127",
+    "366B",
+    "409",
+    "495",
+    "408",
+    "217",
+    "337",
+    "494",
+    "214",
+    "432",
+    "166",
+    "148",
+    "203",
+    "185",
+    "336",
+    "198",
+    "259",
+    "373",
+    "378",
+    "171F",
+    "411",
+    "376C",
+    "397",
+    "301",
+    "496",
+    "171H",
+    "474",
+    "312",
+    "288",
+    "404",
+    "291",
+    "130"
+  ],
+  "model": "gemma3:4b",
+  "options": {
+    "temperature": 0,
+    "seed": 1997,
+    "num_predict": 40,
+    "num_ctx": 2048
+  },
+  "groups": {
+    "BM25/BNS/new": {
+      "n": 285,
+      "hit1": 243,
+      "hit3": 260,
+      "generated": 40,
+      "before": 35,
+      "after": 36,
+      "gains": 1,
+      "losses": 0
+    },
+    "BM25/BNS/old": {
+      "n": 285,
+      "hit1": 0,
+      "hit3": 0,
+      "generated": 40,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "BM25/both/new": {
+      "n": 285,
+      "hit1": 163,
+      "hit3": 232,
+      "generated": 40,
+      "before": 8,
+      "after": 38,
+      "gains": 30,
+      "losses": 0
+    },
+    "BM25/both/old": {
+      "n": 285,
+      "hit1": 119,
+      "hit3": 283,
+      "generated": 40,
+      "before": 31,
+      "after": 31,
+      "gains": 0,
+      "losses": 0
+    },
+    "BM25/by_date/new": {
+      "n": 285,
+      "hit1": 243,
+      "hit3": 260,
+      "generated": 40,
+      "before": 35,
+      "after": 36,
+      "gains": 1,
+      "losses": 0
+    },
+    "BM25/by_date/old": {
+      "n": 285,
+      "hit1": 280,
+      "hit3": 283,
+      "generated": 40,
+      "before": 39,
+      "after": 39,
+      "gains": 0,
+      "losses": 0
+    },
+    "char/BNS/new": {
+      "n": 285,
+      "hit1": 250,
+      "hit3": 266,
+      "generated": 40,
+      "before": 32,
+      "after": 33,
+      "gains": 1,
+      "losses": 0
+    },
+    "char/BNS/old": {
+      "n": 285,
+      "hit1": 0,
+      "hit3": 0,
+      "generated": 40,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "char/both/new": {
+      "n": 285,
+      "hit1": 149,
+      "hit3": 241,
+      "generated": 40,
+      "before": 10,
+      "after": 39,
+      "gains": 29,
+      "losses": 0
+    },
+    "char/both/old": {
+      "n": 285,
+      "hit1": 131,
+      "hit3": 280,
+      "generated": 40,
+      "before": 29,
+      "after": 29,
+      "gains": 0,
+      "losses": 0
+    },
+    "char/by_date/new": {
+      "n": 285,
+      "hit1": 250,
+      "hit3": 266,
+      "generated": 40,
+      "before": 32,
+      "after": 33,
+      "gains": 1,
+      "losses": 0
+    },
+    "char/by_date/old": {
+      "n": 285,
+      "hit1": 278,
+      "hit3": 283,
+      "generated": 40,
+      "before": 37,
+      "after": 37,
+      "gains": 0,
+      "losses": 0
+    }
+  }
+}
