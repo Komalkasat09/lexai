@@ -1,0 +1,47 @@
+{
+  "sources_sha256": {
+    "SectionTableBNS.html": "16d042717a7163f8cffaa6011a59e810d01fe54e66278e63ca59133112c7c853",
+    "SectionTableBNSS.html": "1572f399c778ba034da4679008f7a8b1018094c47c41af802eca7b7f54bef2f8",
+    "SectionTableBSA.html": "245aa9bdeb3031c47a88bc7c64e859217cc3c1da5599f418debf7122b055729d"
+  },
+  "original_relations": {
+    "equivalent": {
+      "match": 953
+    },
+    "omitted": {
+      "match": 35
+    },
+    "merged": {
+      "match": 268,
+      "different": 1,
+      "absent": 5
+    },
+    "split": {
+      "different": 2,
+      "match": 5
+    },
+    "partial": {
+      "different": 5
+    }
+  },
+  "status": {
+    "match": 1261,
+    "different": 8,
+    "absent": 5
+  },
+  "exceptions": [
+    "CRPC:132",
+    "CRPC:345",
+    "CRPC:350",
+    "CRPC:351",
+    "IEA:2",
+    "IEA:42",
+    "IPC:126",
+    "IPC:127",
+    "IPC:142",
+    "IPC:232",
+    "IPC:247",
+    "IPC:249",
+    "IPC:55A"
+  ]
+}

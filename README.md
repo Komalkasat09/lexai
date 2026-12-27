@@ -2,6 +2,10 @@
 
 This repository is prepared for paper artifact submission and review of LexAI (transition-aware legal QA for Indian law).
 
+## ICICC 2027 · Paper 1997
+
+The [revised manuscript](research/paper/icicc/ICICC-2027_camera_ready_DRAFT.pdf), [LaTeX source](research/paper/icicc/main.tex), [response to reviewers](research/paper/icicc/response_to_reviewers.pdf) and [additional analyses](research/revision/README.md) concern the citation translation study. The independent expert study is pending. The earlier project paper below is separate.
+
 ## Primary Artifacts
 
 - [paper.md](paper.md): Paper source draft.

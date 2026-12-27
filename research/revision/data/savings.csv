@@ -1,0 +1,13 @@
+rule,question,original,expected_lead
+BNS 358,The offence occurred on 30 June 2024. The FIR was filed on 2 July 2024.,IPC Section 302,IPC
+BNS 358,The offence occurred on 1 July 2024. The trial started in 2025.,IPC Section 302,BNS
+BNS 358,Theft was committed on 2024-06-29. The police learned of it in August 2024.,IPC Section 379,IPC
+BNS 358,चोरी १ जुलाई २०२४ को हुई। कौन सी धारा लागू होगी?,IPC Section 379,BNS
+BNSS 531(2)(a),An investigation into an offence committed in June 2024 was already pending immediately before 1 July 2024. Which procedure governs that investigation?,CrPC Section 161,CRPC
+BNSS 531(2)(a),An appeal was pending immediately before 1 July 2024. Which code governs that same appeal?,CrPC Section 374,CRPC
+BNSS 531(2)(a),An offence occurred in August 2024. The investigation began that month. Which procedure governs?,CrPC Section 161,BNSS
+BNSS 531(2)(a),Which code governs a new appeal concerning an offence committed in 2025?,CrPC Section 374,BNSS
+BSA 170(2),A trial for an offence committed in 2022 was pending immediately before 1 July 2024. Which evidence law applies to that trial?,IEA Section 65B,IEA
+BSA 170(2),An inquiry was pending immediately before 1 July 2024. Which evidence law governs that inquiry?,IEA Section 45,IEA
+BSA 170(2),The offence occurred on 2 July 2024. The trial started in 2025. Which evidence law applies?,IEA Section 65B,BSA
+BSA 170(2),A new inquiry concerns an offence committed in September 2024. Which evidence law applies?,IEA Section 45,BSA
