@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[margin=2cm]{geometry}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \newcommand{\point}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
@@ -13,7 +13,7 @@
 Thank you for asking us to test the legal claims behind the citation scores. The revision separates the original experiments from additional analyses of the same answers. We also identify an outstanding need for independent legal assessments.
 
 \point{1. Check all 1,274 mappings against the official tables}
-Section 3.1 and Table 1 replace a permissive number check with a comparison of successor headings in both directions of each NCRB table. We found 1,261 matching sets, eight discrepancies and five IPC sections with no printed row. All 35 omissions match. All five partial records, two split records and one merged record differ. For instance, the title of BNSS 151 mentions 150, but CrPC 132 maps to 151 alone. The supplement lists each row, source and decision.
+Section 3.1 and Table 1 replace a permissive number check with a comparison of successor headings in both directions of each NCRB table. We found 1,261 matching sets, eight discrepancies and five IPC sections with no printed row. All 35 omissions match. All five partial records, two split records and one merged record differ. For instance, the title of BNSS 151 mentions 150, but CrPC 132 maps to 151 alone. The repository directory \texttt{research/\allowbreak revision} lists each row, source and decision.
 
 The main results retain the original lookup. Applying the printed targets and withholding the five unlisted entries changes 127 texts and reduces correct grades from 7,383 to 7,365 across 42,750 answers (Section 5.2). We make no claim of legal equivalence from a matching heading.
 
@@ -55,7 +55,7 @@ The compiled Springer LNCS manuscript has 12 pages including references. This re
 Figure 1 is drawn in TikZ and retains vector lines and text in the PDF. It distinguishes the earlier query-time map from the correspondence table used for translation.
 
 \point{7. Editable tables}
-All eight tables use editable \LaTeX{} tabular environments. The supplement provides the new item-level audit and experiment results in machine-readable files.
+All eight tables use editable \LaTeX{} tabular environments. The repository directory \texttt{research/\allowbreak revision} provides the new item-level audit and experiment results in machine-readable files.
 
 \point{8. Equations}
 The paper contains no displayed equations. Statistical symbols, inequalities and transitions in tables use native \LaTeX{} math.
@@ -65,4 +65,7 @@ The dedicated contributions list appears within the Introduction, immediately be
 
 \point{10. Societal impact}
 Section 6.1 describes how paired citations can help legal-aid workers and Hindi readers trace an authority. It recommends checking pending proceedings and escalating disputed mappings and penalty claims. These are proposed uses. The study did not measure user outcomes.
+
+\point{Corrections we made ourselves}
+The submission said that offence dates were read from the question. The benchmark experiments in fact used the dates supplied with the benchmarks (Section~3.3). Figure 1 of the submission named the NCRB table as the source of successor sections during retrieval. The main runs used an earlier hand-written map (Section~4). Neither correction changes a reported result.
 \end{document}

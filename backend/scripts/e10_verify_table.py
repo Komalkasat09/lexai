@@ -1,4 +1,10 @@
-"""E10a (post hoc, camera-ready): check every row of our correspondence table against NCRB's own pages.
+"""SUPERSEDED by research/revision/audit.py. Kept for the record; do not cite its counts.
+
+This check also accepts section numbers quoted inside headings, so it overstates agreement
+(for example it accepts CrPC 132 -> BNSS 150, which appears only in the title of BNSS 151).
+The audit that replaces it finds 1,261 matches, 8 differences and 5 unlisted sections.
+
+E10a (post hoc, camera-ready): check every row of our correspondence table against NCRB's own pages.
 
 Independent of Dhara's parser: reads the raw NCRB Sankalan SectionTable pages (each prints the table
 new->old and old->new) and asks, for each of our old sections,

@@ -7,4 +7,4 @@ tectonic main.tex
 tectonic response_to_reviewers.tex
 ~~~
 
-Tectonic 0.15.0 produced 12 manuscript pages and two response pages. The journal-style root paper.md describes an older project and is outside this revision. The accompanying research/revision directory records the checks and pending independent review.
+The committed PDFs were built with pdflatex (12 manuscript pages, two response pages). The journal-style root paper.md describes an older project and is outside this revision. The accompanying research/revision directory records the checks and pending independent review.

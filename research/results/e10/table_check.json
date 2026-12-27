@@ -1,4 +1,5 @@
 {
+ "superseded": "Superseded by research/revision/audit.py, whose results are in research/revision/results/mapping_summary.json. This check also accepts section numbers quoted inside headings, so it overstates agreement. Do not cite its counts.",
  "post_hoc": true,
  "old_sections": 1274,
  "agree": 1264,
